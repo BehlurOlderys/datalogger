@@ -43,7 +43,8 @@ class PageHeader(ctypes.LittleEndianStructure):
         ("magicNumber", ctypes.c_uint32),
         ("timestamp", ctypes.c_uint32),
         ("pageIndex", ctypes.c_uint32),
-        ("nextFrameIndex", ctypes.c_uint16),
+        ("flags", ctypes.c_uint8),
+        ("nextFrameIndex", ctypes.c_uint8),
         ("crc16", ctypes.c_uint16)
     ]
 
@@ -52,6 +53,7 @@ class PageHeader(ctypes.LittleEndianStructure):
             f"Page #{self.pageIndex} "
             f"(magic=0x{self.magicNumber:08X}, "
             f"ts={self.timestamp}, "
+            f"FIRST? {"True" if self.flags == 1 else "False"}",
             f"frames={self.nextFrameIndex}/12, "
             f"crc=0x{self.crc16:04X})"
         )
