@@ -49,11 +49,12 @@ class PageHeader(ctypes.LittleEndianStructure):
     ]
 
     def __str__(self):
+        flags_str = "| first: " + ("1" if self.flags == 1 else "0") + " | "
         return (
             f"Page #{self.pageIndex} "
             f"(magic=0x{self.magicNumber:08X}, "
             f"ts={self.timestamp}, "
-            f"FIRST? {"True" if self.flags == 1 else "False"}",
+            f"flags={flags_str}, "
             f"frames={self.nextFrameIndex}/12, "
             f"crc=0x{self.crc16:04X})"
         )

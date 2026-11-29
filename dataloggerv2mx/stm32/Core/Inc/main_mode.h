@@ -19,6 +19,7 @@ typedef enum
     MAIN_MODE_COMMUNICATION = 0x20,
     MAIN_MODE_READ_FLASH    = 0x40,
     MAIN_MODE_ERROR         = 0x80,
+    MAIN_MODE_TEST_WRITE    = 0x87
 } MainMode;
 
 #endif /* INC_MAIN_MODE_H_ */

@@ -13,4 +13,5 @@
 
 void sendStringUart(char *str);
 void sendBytesUart(const void *data, uint16_t len);
+void sendBytesUartHex(const void *data, uint16_t len);
 #endif /* INC_LOGGER_H_ */

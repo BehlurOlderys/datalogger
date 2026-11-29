@@ -15,6 +15,9 @@
 #define FLASH_CS_GPIO_Port GPIOA
 
 #define MX25L32_REG_JEDEC_ID 0x9F
+#define MX25L32_REG_PP       0x02
+#define MX25L32_REG_READOUT  0x03
+#define MX25L32_REG_WREN     0x06
 
 #define MX25L32_VAL_EXPECTED_ID1 0xC2
 #define MX25L32_VAL_EXPECTED_ID2 0x20
@@ -40,4 +43,55 @@ ErrorStatus mx25l32Init()
         (recvOut[2] != MX25L32_VAL_EXPECTED_ID3);
 
     return SUCCESS;
+}
+
+ErrorStatus mx25l32ReadBytes(uint32_t address, uint64_t size, uint8_t* where)
+{
+    const uint8_t addressH = (address >> 16) & 0xFF;
+    const uint8_t addressM = (address >> 8)  & 0xFF;
+    const uint8_t addressL =  address        & 0xFF;
+    LL_GPIO_ResetOutputPin(FLASH_CS_GPIO_Port, FLASH_CS_Pin);
+    readAndWrite1bSPI(MX25L32_REG_READOUT); // JEDEC ID
+    readAndWrite1bSPI(addressH);
+    readAndWrite1bSPI(addressM);
+    readAndWrite1bSPI(addressL);
+
+    for (uint64_t i=0; i<size; ++i)
+    {
+        where[i] = readAndWrite1bSPI(MX25L32_VAL_SPI_DUMMY);
+    }
+
+    while (LL_SPI_IsActiveFlag_BSY(SPI1));
+    LL_GPIO_SetOutputPin(FLASH_CS_GPIO_Port, FLASH_CS_Pin);
+
+    return SUCCESS;
+}
+
+ErrorStatus mx25l32Write256(uint32_t address, uint8_t* data)
+{
+    const uint8_t addressH = (address >> 16) & 0xFF;
+    const uint8_t addressM = (address >> 8)  & 0xFF;
+    const uint8_t addressL =  address        & 0xFF;
+
+    LL_GPIO_ResetOutputPin(FLASH_CS_GPIO_Port, FLASH_CS_Pin);
+    readAndWrite1bSPI(MX25L32_REG_WREN);
+    while (LL_SPI_IsActiveFlag_BSY(SPI1));
+    LL_GPIO_SetOutputPin(FLASH_CS_GPIO_Port, FLASH_CS_Pin);
+
+    __NOP(); __NOP(); __NOP(); __NOP(); // TODO: should be just enough, but it could fail on some fast uC
+
+    LL_GPIO_ResetOutputPin(FLASH_CS_GPIO_Port, FLASH_CS_Pin);
+    readAndWrite1bSPI(MX25L32_REG_PP);
+
+    readAndWrite1bSPI(addressH);
+    readAndWrite1bSPI(addressM);
+    readAndWrite1bSPI(addressL);
+
+    for (uint16_t i=0; i < 256; ++i)
+    {
+        readAndWrite1bSPI(data[i]);
+    }
+
+    while (LL_SPI_IsActiveFlag_BSY(SPI1));
+    LL_GPIO_SetOutputPin(FLASH_CS_GPIO_Port, FLASH_CS_Pin);
 }

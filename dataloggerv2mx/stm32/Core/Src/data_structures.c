@@ -23,12 +23,14 @@ static uint16_t calculateCrc16(const uint8_t *data, size_t length) {
     return crc;
 }
 
-ErrorStatus startNewPage(uint32_t timestamp, uint32_t pageIndex, FlashPage_t* constructed)
+ErrorStatus startNewPage(uint32_t timestamp, uint32_t pageIndex, FlashPage_t* constructed, uint8_t isStart)
 {
     memset(constructed, 0, sizeof(FlashPage_t));
     constructed->header.magicNumber = 0x1ACFFC1D;
 //    constructed->header.nextFrameIndex = 0;
 //    constructed->header.crc16 = 0;  // best if no one touches it
+    // TODO: perhaps more sophisticated flags logic would be needed, but now it's OK:
+    constructed->header.flags = (isStart ? HEADER_FLAG_REGULAR_READOUT : HEADER_FLAG_START_OF_READOUT_BURST);
     constructed->header.pageIndex = pageIndex;
     constructed->header.timestamp = timestamp;
     return SUCCESS;

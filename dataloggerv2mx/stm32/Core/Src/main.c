@@ -85,7 +85,9 @@ static void MX_I2C1_Init(void);
 /* USER CODE BEGIN PFP */
 static void logFrameToUartTxt(DataFrame_t* frame);
 static void logPageToUartTxt();
-static void logToUartBin();
+static void finalizeAndLogPageToUartTxt();
+static void logPageToUartBin();
+static void finalizeAndLogPageToUartBin();
 static void flashToUart();
 static void handleUartRx();
 static void tryChangingMeasurementMode(MeasurementMode newMode, uint16_t delay);
@@ -143,7 +145,47 @@ static void logFrameToUartTxt(DataFrame_t* frame)
     sendStringUart("\r\n");
 }
 
-static void logPageToUartTxt()
+static void logPageToUartTxt(FlashPage_t* page)
+{
+    char stringFor8[4] = {0};
+    char stringFor32[8] = {0};
+    sendStringUart("\r\n***SOP***\r\n");
+    uintToAscii(page->header.magicNumber, stringFor32, 7);
+    sendStringUart("MN=");
+    sendStringUart(stringFor32);
+    memset(stringFor32, 0, 8);
+    sendStringUart(", TS=");
+    uintToAscii(page->header.timestamp, stringFor32, 7);
+    sendStringUart(stringFor32);
+    memset(stringFor32, 0, 8);
+    sendStringUart(", PI=");
+    uintToAscii(page->header.pageIndex, stringFor32, 7);
+    sendStringUart(stringFor32);
+    memset(stringFor32, 0, 8);
+    sendStringUart(", NF=");
+    uintToAscii(page->header.nextFrameIndex, stringFor32, 7);
+    sendStringUart(stringFor32);
+    memset(stringFor32, 0, 8);
+    sendStringUart(", CRC=");
+    uintToAscii(page->header.crc16, stringFor32, 7);
+    sendStringUart(stringFor32);
+    memset(stringFor32, 0, 8);
+    sendStringUart(", DATA:\r\n");
+
+    uintToAscii(page->header.magicNumber, stringFor32, 7);
+
+    for (uint8_t i=0; i < MAX_NUMBER_OF_FRAMES; ++i)
+    {
+        uintToAscii(i, stringFor8, 3);
+        sendStringUart("I=");
+        sendStringUart(stringFor8);
+        sendStringUart(": ");
+        logFrameToUartTxt(&(page->frames[i]));
+    }
+    sendStringUart("***EOP***\r\n");
+}
+
+static void finalizeAndLogPageToUartTxt()
 {
     if (lastAddNewFrame != GET_NEW_FRAME_FULL)
     {
@@ -154,59 +196,12 @@ static void logPageToUartTxt()
     {
         return;
     }
-    char stringFor8[4] = {0};
-    char stringFor32[8] = {0};
-    sendStringUart("\r\n***SOP***\r\n");
-    uintToAscii(flashPage.header.magicNumber, stringFor32, 7);
-    sendStringUart("MN=");
-    sendStringUart(stringFor32);
-    memset(stringFor32, 0, 8);
-    sendStringUart(", TS=");
-    uintToAscii(flashPage.header.timestamp, stringFor32, 7);
-    sendStringUart(stringFor32);
-    memset(stringFor32, 0, 8);
-    sendStringUart(", PI=");
-    uintToAscii(flashPage.header.pageIndex, stringFor32, 7);
-    sendStringUart(stringFor32);
-    memset(stringFor32, 0, 8);
-    sendStringUart(", NF=");
-    uintToAscii(flashPage.header.nextFrameIndex, stringFor32, 7);
-    sendStringUart(stringFor32);
-    memset(stringFor32, 0, 8);
-    sendStringUart(", CRC=");
-    uintToAscii(flashPage.header.crc16, stringFor32, 7);
-    sendStringUart(stringFor32);
-    memset(stringFor32, 0, 8);
-    sendStringUart(", DATA:\r\n");
-
-    uintToAscii(flashPage.header.magicNumber, stringFor32, 7);
-
-    for (uint8_t i=0; i < MAX_NUMBER_OF_FRAMES; ++i)
-    {
-        uintToAscii(i, stringFor8, 3);
-        sendStringUart("I=");
-        sendStringUart(stringFor8);
-        sendStringUart(": ");
-        logFrameToUartTxt(&(flashPage.frames[i]));
-    }
-    sendStringUart("***EOP***\r\n");
+    logPageToUartTxt(&flashPage);
 }
 
-static void logToUartBin()
+static void logPageToUartBin(FlashPage_t* page)
 {
-    if (lastAddNewFrame != GET_NEW_FRAME_FULL)
-    {
-        return;
-    }
-    if (0 != flashPage.header.crc16)
-    {
-        return;
-    }
-    if (SUCCESS != addCrc16(&flashPage))
-    {
-        return;
-    }
-    sendBytesUart((uint8_t*)(&flashPage), sizeof(FlashPage_t));
+    sendBytesUart((uint8_t*)(page), sizeof(FlashPage_t));
 //    if ()
     /* FOR NOW I DONT NEED DMA THAT MUCH BUT LETS HAVE IT: */
 //    if (LL_DMA_IsEnabledChannel(DMA1, LL_DMA_CHANNEL_2) && !LL_DMA_IsActiveFlag_TC2(DMA1)) {
@@ -223,6 +218,23 @@ static void logToUartBin()
 //
 //    LL_DMA_SetDataLength(DMA1, LL_DMA_CHANNEL_2, sizeof(DataFrame_t));
 //    LL_DMA_EnableChannel(DMA1, LL_DMA_CHANNEL_2);
+}
+
+static void finalizeAndLogPageToUartBin()
+{
+    if (lastAddNewFrame != GET_NEW_FRAME_FULL)
+    {
+        return;
+    }
+    if (0 != flashPage.header.crc16)
+    {
+        return;
+    }
+    if (SUCCESS != addCrc16(&flashPage))
+    {
+        return;
+    }
+    logPageToUartBin(&flashPage);
 }
 
 static void flashToUart()
@@ -274,6 +286,10 @@ void handleUartRx(){
         // TODO: currentDelay = DELAY_MS_FAST, but dunno what's that yet
         tryChangingMeasurementMode(MEAS_MODE_FAST, DELAY_MS_SLOW);
         break;
+    case 'W':
+        mainMode = MAIN_MODE_TEST_WRITE;
+        sendStringUart("\r\nMODE=TEST WRITE\r\n");
+        break;
     default:
         __NOP();
     }
@@ -290,7 +306,7 @@ void tryChangingMeasurementMode(MeasurementMode newMode, uint16_t delay)
             ((newMode & MEAS_MODE_ANY_ON) != 0))
         {
             lastTick = uwTick;
-            if (startNewPage(uwTick, nextPageIndex++, &flashPage) != SUCCESS)
+            if (startNewPage(uwTick, nextPageIndex++, &flashPage, HEADER_FLAG_START_OF_READOUT_BURST) != SUCCESS)
             {
                 mainMode = MAIN_MODE_ERROR;
                 measurementMode = MEAS_MODE_OFF;
@@ -313,7 +329,7 @@ static void tryPerformingMeasurement()
         if (lastAddNewFrame == GET_NEW_FRAME_FULL)
         {
             lastTick = uwTick;
-            if (startNewPage(lastTick, nextPageIndex++, &flashPage) != SUCCESS)
+            if (startNewPage(lastTick, nextPageIndex++, &flashPage, HEADER_FLAG_REGULAR_READOUT) != SUCCESS)
             {
                 mainMode = MAIN_MODE_ERROR;
                 break;
@@ -336,12 +352,13 @@ static void tryPerformingMeasurement()
 static void handleFlashReading()
 {
     measurementMode = MEAS_MODE_OFF;
-//    // TODO: read from actual flash. Now just send some rubbish:
     FlashPage_t readPage;
-    for (uint8_t i = 0; i < 10; ++i)
+    for (uint8_t i = 0; i < 1; ++i)
     {
-        startNewPage(uwTick, i, &readPage);
-        sendBytesUart((void*)&readPage, sizeof(FlashPage_t));
+        mx25l32ReadBytes(0x00000000, sizeof(FlashPage_t), (uint8_t*)(&readPage));
+//        sendBytesUartHex(&readPage, sizeof(FlashPage_t));
+//        sendBytesUart((uint8_t*)(&flashPage), sizeof(FlashPage_t));
+        logPageToUartTxt(&readPage);
     }
     mainMode = MAIN_MODE_IDLE;
 }
@@ -441,11 +458,21 @@ int main(void)
       }
       else if (mainMode == MAIN_MODE_UART_TXT)
       {
-          logPageToUartTxt();
+          finalizeAndLogPageToUartTxt();
       }
       else if (mainMode == MAIN_MODE_UART_BIN)
       {
-          logToUartBin();
+          finalizeAndLogPageToUartBin();
+      }
+      else if (mainMode == MAIN_MODE_STORAGE)
+      {
+          // TODO: write one guard page and change mode to IDLE
+      }
+      else if (mainMode == MAIN_MODE_TEST_WRITE)
+      {
+          mx25l32Write256(0x00000000, (uint8_t*)(&flashPage));
+          sendStringUart("FINISHED TEST WRITE!\r\n");
+          mainMode = MAIN_MODE_IDLE;
       }
       else if (mainMode == MAIN_MODE_READ_FLASH)
       {
