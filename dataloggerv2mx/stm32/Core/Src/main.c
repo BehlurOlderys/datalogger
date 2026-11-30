@@ -73,6 +73,7 @@ uint32_t lastTick = 0;
 uint32_t nextPageIndex = 0; // TODO: not written anywhere so far
 volatile uint8_t handleUartRxFlag = 0;
 volatile uint32_t nextAddressToReadFromFlash = 0;
+uint32_t readPageAddress = 0;
 /* USER CODE END PV */
 
 /* Private function prototypes -----------------------------------------------*/
@@ -270,8 +271,11 @@ void handleUartRx(){
         sendStringUart("\r\nMODE=STORE\r\n");
         break;
     case 'R':
+        readPageAddress = 0;
+        measurementMode = MEAS_MODE_OFF;
+        currentDelay = DELAY_MS_DEBUG;
         mainMode = MAIN_MODE_READ_FLASH;
-        sendStringUart("\r\nMODE=READ\r\n");
+        sendStringUart("\r\nREADOUT\r\n");
         break;
     case 'O':
         tryChangingMeasurementMode(MEAS_MODE_OFF, DELAY_MS_DEBUG);
@@ -351,16 +355,30 @@ static void tryPerformingMeasurement()
 
 static void handleFlashReading()
 {
-    measurementMode = MEAS_MODE_OFF;
+    static const uint32_t maxPage = MX25L32_MAX_PAGES;
+    char addressText[13] = {"0x00"};
     FlashPage_t readPage;
-    for (uint8_t i = 0; i < 1; ++i)
+    if (readPageAddress < maxPage)
     {
-        mx25l32ReadBytes(0x00000000, sizeof(FlashPage_t), (uint8_t*)(&readPage));
+        const uint32_t address = (readPageAddress << 8);
+//        byteToHex((uint8_t)((address)       & 0xFF), (char*)(&addressText[8]));
+//        byteToHex((uint8_t)((address >> 8)  & 0xFF), (char*)(&addressText[6]));
+//        byteToHex((uint8_t)((address >> 16) & 0xFF), (char*)(&addressText[4]));
+//        addressText[10] = '\r';
+//        addressText[11] = '\n';
+        mx25l32ReadBytes(address, sizeof(FlashPage_t), (uint8_t*)(&readPage));
+
+//        sendStringUart(addressText);
 //        sendBytesUartHex(&readPage, sizeof(FlashPage_t));
-//        sendBytesUart((uint8_t*)(&flashPage), sizeof(FlashPage_t));
-        logPageToUartTxt(&readPage);
+        sendBytesUart((uint8_t*)(&readPage), sizeof(FlashPage_t));
+//        logPageToUartTxt(&readPage);
+        readPageAddress++;
     }
-    mainMode = MAIN_MODE_IDLE;
+    else
+    {
+        readPageAddress = 0;
+        mainMode = MAIN_MODE_IDLE;
+    }
 }
 
 /* USER CODE END 0 */

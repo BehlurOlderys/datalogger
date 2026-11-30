@@ -42,7 +42,7 @@ ErrorStatus mx25l32Init()
         (recvOut[1] != MX25L32_VAL_EXPECTED_ID2) ||
         (recvOut[2] != MX25L32_VAL_EXPECTED_ID3);
 
-    return SUCCESS;
+    return status ? ERROR : SUCCESS;
 }
 
 ErrorStatus mx25l32ReadBytes(uint32_t address, uint64_t size, uint8_t* where)
@@ -94,4 +94,5 @@ ErrorStatus mx25l32Write256(uint32_t address, uint8_t* data)
 
     while (LL_SPI_IsActiveFlag_BSY(SPI1));
     LL_GPIO_SetOutputPin(FLASH_CS_GPIO_Port, FLASH_CS_Pin);
+    return SUCCESS;
 }

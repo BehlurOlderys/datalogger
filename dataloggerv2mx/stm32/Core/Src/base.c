@@ -22,6 +22,12 @@ void intToAscii(int16_t val, char* buf, uint8_t size) {
     }
 }
 
+void byteToHex(uint8_t byte, char out[3]) {
+    const static char hex[] = "0123456789ABCDEF";
+    out[0] = hex[byte >> 4];
+    out[1] = hex[byte & 0x0F];
+}
+
 void delay1ms(void) {
     SysTick->LOAD = 12000 - 1;
     SysTick->VAL = 0;

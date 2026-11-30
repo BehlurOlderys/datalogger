@@ -5,12 +5,7 @@
  *      Author: florian
  */
 #include "logger.h"
-
-static void byteToHex(uint8_t byte, char out[3]) {
-    const static char hex[] = "0123456789ABCDEF";
-    out[0] = hex[byte >> 4];
-    out[1] = hex[byte & 0x0F];
-}
+#include "base.h"
 
 static void sendOneChar(char c)
 {

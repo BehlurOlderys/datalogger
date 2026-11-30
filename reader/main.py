@@ -73,6 +73,8 @@ class FlashPage(ctypes.LittleEndianStructure):
 
         return "\n".join(lines)
 
+MAGIC_BYTES = struct.pack("<I", 0x1ACFFC1D)
+PACKET_SIZE = ctypes.sizeof(FlashPage)
 
 # FTDI Vendor ID
 FTDI_VID = 0x0403
@@ -150,52 +152,66 @@ def read_text(serial_instance: serial.Serial):
             else:
                 logging.warning(f"Couldn't parse {line}, skipping...")
 
-def read_binary(serial_instance: serial.Serial):
-    MAGIC_BYTES = struct.pack("<I", 0x1ACFFC1D)  # Replace with your magic number
-    PACKET_SIZE = ctypes.sizeof(FlashPage)  # Your ctypes.LittleEndianStructure
+class SerialReader:
+    def __init__(self, serial_instance: serial.Serial):
+        self._ser: serial.Serial = serial_instance
+        self._in_buffer = bytearray()
 
-    logging.debug(f"I hope this reads 256: {PACKET_SIZE}")
-    in_buffer = bytearray()
-    serial_instance.write(b'B')
-    wait_for_a_text_on_serial(serial_instance=serial_instance, expected_text="MODE=UART_BIN", max_retries=100)
-    serial_instance.write(b'L')
-    wait_for_a_text_on_serial(serial_instance=serial_instance, expected_text="MEAS=48")
+    def read_memory_and_save(self, filename: str):
+        # TODO!
+        # with open(filename, 'w') as f:
+        # self._ser.write(b'J')
+        # self._read_binary_and_do_something(lambda x: f.write(x))
+        pass
 
-    while True:
-        waiting = serial_instance.in_waiting
-        chunk = serial_instance.read(waiting if waiting > 0 else 1)
-        if not chunk:
-            continue
-        in_buffer.extend(chunk)
-        while len(in_buffer) >= PACKET_SIZE:
-            logging.debug(f"Current buffer length: {len(in_buffer)}")
-            idx = in_buffer.find(MAGIC_BYTES)
-            if idx == -1:
-                logging.debug("Dropping buffer all but last 3 bytes")
-                del in_buffer[:-3]
-                break
+    def read_memory_and_print(self):
+        logging.debug(f"I hope this reads 256: {PACKET_SIZE}")
+        self._in_buffer = bytearray()
+        # serial_instance.write(b'B')
+        # wait_for_a_text_on_serial(serial_instance=serial_instance, expected_text="MODE=UART_BIN", max_retries=100)
+        # serial_instance.write(b'L')
+        # wait_for_a_text_on_serial(serial_instance=serial_instance, expected_text="MEAS=48")
+        def handle(page):
+            logging.debug(f"Successfully read page:\n{page}")
+        self._ser.write(b'R')
+        wait_for_a_text_on_serial(serial_instance=self._ser, expected_text="READOUT")
+        self._read_binary_and_do_something(handle)
 
-            if idx > 0:
-                logging.debug("Dropping buffer all up to where magic number was found ({idx})")
-                del in_buffer[:idx]
-                if len(in_buffer) < PACKET_SIZE: #so we need to read more
+    def _read_binary_and_do_something(self, do_something):
+        while True:
+            waiting = self._ser.in_waiting
+            chunk = self._ser.read(waiting if waiting > 0 else 1)
+            if not chunk:
+                continue
+            self._in_buffer.extend(chunk)
+            while len(self._in_buffer) >= PACKET_SIZE:
+                logging.debug(f"Current buffer length: {len(self._in_buffer)}")
+                idx = self._in_buffer.find(MAGIC_BYTES)
+                if idx == -1:
+                    logging.debug("Dropping buffer all but last 3 bytes")
+                    del self._in_buffer[:-3]
                     break
 
-            candidate = in_buffer[:PACKET_SIZE]
+                if idx > 0:
+                    logging.debug("Dropping buffer all up to where magic number was found ({idx})")
+                    del self._in_buffer[:idx]
+                    if len(self._in_buffer) < PACKET_SIZE:  # so we need to read more
+                        break
 
-            # if self._verify_crc(candidate):
-            #     # Valid packet! Remove it from buffer and return struct
-            #     del self.buf[:PACKET_SIZE]
-            page = FlashPage.from_buffer_copy(candidate)
-            logging.info(f"Successfully read page:\n{page}")
-            logging.debug(f"Dropping {PACKET_SIZE} from buffer after successful readout")
-            del in_buffer[:PACKET_SIZE]
-            # else:
-            #     # Corrupted packet or false magic sync:
-            #     # Drop ONLY the 4 magic bytes and keep scanning from byte 4
-            #     del self.buf[:4]
+                candidate = self._in_buffer[:PACKET_SIZE]
 
-
+                # if self._verify_crc(candidate):
+                #     # Valid packet! Remove it from buffer and return struct
+                #     del self.buf[:PACKET_SIZE]
+                page = FlashPage.from_buffer_copy(candidate)
+                do_something(page)
+                # logging.debug(f"Successfully read page:\n{page}")
+                # logging.debug(f"Dropping {PACKET_SIZE} from buffer after successful readout")
+                del self._in_buffer[:PACKET_SIZE]
+                # else:
+                #     # Corrupted packet or false magic sync:
+                #     # Drop ONLY the 4 magic bytes and keep scanning from byte 4
+                #     del self.buf[:4]
 
 
 if __name__ == '__main__':
@@ -233,7 +249,8 @@ if __name__ == '__main__':
             #         break
             # logging.info("Serial port is open and ready")
             # read_text(serial_instance=ser)
-            read_binary(serial_instance=ser)
+            sr = SerialReader(serial_instance=ser)
+            sr.read_memory_and_print()
 
 
         else:
