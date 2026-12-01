@@ -28,6 +28,15 @@ void byteToHex(uint8_t byte, char out[3]) {
     out[1] = hex[byte & 0x0F];
 }
 
+void addressToHex(uint32_t address, char str[11])
+{
+    const static char head[5] = {"0x00"};
+    for (uint8_t i = 0; i<4; ++i){ str[i] = head[i]; }
+    byteToHex((uint8_t)((address >> 16) & 0xFF), (char*)(&str[4]));
+    byteToHex((uint8_t)((address >> 8)  & 0xFF), (char*)(&str[6]));
+    byteToHex((uint8_t)((address)       & 0xFF), (char*)(&str[8]));
+}
+
 void delay1ms(void) {
     SysTick->LOAD = 12000 - 1;
     SysTick->VAL = 0;

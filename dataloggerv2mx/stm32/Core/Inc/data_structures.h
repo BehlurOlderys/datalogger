@@ -11,10 +11,11 @@
 #include <stdint.h>
 #include "stm32c0xx.h"
 
-#define MAX_NUMBER_OF_FRAMES 12
+#define MAX_NUMBER_OF_FRAMES                12
+#define MY_MAGIC_NUMBER                     0x1ACFFC1D
 
-#define HEADER_FLAG_REGULAR_READOUT        0x00
-#define HEADER_FLAG_START_OF_READOUT_BURST 0x01
+#define HEADER_FLAG_REGULAR_READOUT         0x00
+#define HEADER_FLAG_START_OF_READOUT_BURST  0x01
 
 typedef struct {
     uint16_t deltaTime;

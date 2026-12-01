@@ -74,6 +74,8 @@ uint32_t nextPageIndex = 0; // TODO: not written anywhere so far
 volatile uint8_t handleUartRxFlag = 0;
 volatile uint32_t nextAddressToReadFromFlash = 0;
 uint32_t readPageAddress = 0;
+uint32_t streakAddress = 0;
+uint32_t streakLength = 0;
 /* USER CODE END PV */
 
 /* Private function prototypes -----------------------------------------------*/
@@ -89,11 +91,11 @@ static void logPageToUartTxt();
 static void finalizeAndLogPageToUartTxt();
 static void logPageToUartBin();
 static void finalizeAndLogPageToUartBin();
-static void flashToUart();
 static void handleUartRx();
 static void tryChangingMeasurementMode(MeasurementMode newMode, uint16_t delay);
 static void tryPerformingMeasurement();
 static void handleFlashReading();
+static void handleFlashStructure();
 /* USER CODE END PFP */
 
 /* Private user code ---------------------------------------------------------*/
@@ -162,6 +164,10 @@ static void logPageToUartTxt(FlashPage_t* page)
     sendStringUart(", PI=");
     uintToAscii(page->header.pageIndex, stringFor32, 7);
     sendStringUart(stringFor32);
+    memset(stringFor8, 0, 4);
+    sendStringUart(", FLAGS=");
+    uintToAscii(page->header.flags, stringFor8, 3);
+    sendStringUart(stringFor8);
     memset(stringFor32, 0, 8);
     sendStringUart(", NF=");
     uintToAscii(page->header.nextFrameIndex, stringFor32, 7);
@@ -238,11 +244,6 @@ static void finalizeAndLogPageToUartBin()
     logPageToUartBin(&flashPage);
 }
 
-static void flashToUart()
-{
-    // TODO!
-}
-
 void handleUartRx(){
     // MAIN MODE: I=IDLE, T=UART_TXT, B=UART_BIN, S=STORAGE (to flash)
     // COMM:      O=OFF, D=DEBUG, L=SLOW, F=FAST
@@ -257,6 +258,13 @@ void handleUartRx(){
     case 'I':
         mainMode = MAIN_MODE_IDLE;
         sendStringUart("\r\nMODE=IDLE\r\n");
+        break;
+    case 'J':
+        readPageAddress = 0;
+        measurementMode = MEAS_MODE_OFF;
+        currentDelay = DELAY_MS_DEBUG;
+        mainMode = MAIN_MODE_READ_MEMORY_STRUCTURE;
+        sendStringUart("\r\nMODE=READ_STRUCTURE\r\n");
         break;
     case'T':
         mainMode = MAIN_MODE_UART_TXT;
@@ -355,10 +363,9 @@ static void tryPerformingMeasurement()
 
 static void handleFlashReading()
 {
-    static const uint32_t maxPage = MX25L32_MAX_PAGES;
     char addressText[13] = {"0x00"};
     FlashPage_t readPage;
-    if (readPageAddress < maxPage)
+    if (readPageAddress < MX25L32_MAX_PAGES)
     {
         const uint32_t address = (readPageAddress << 8);
 //        byteToHex((uint8_t)((address)       & 0xFF), (char*)(&addressText[8]));
@@ -368,10 +375,14 @@ static void handleFlashReading()
 //        addressText[11] = '\n';
         mx25l32ReadBytes(address, sizeof(FlashPage_t), (uint8_t*)(&readPage));
 
-//        sendStringUart(addressText);
+        addressToHex(address, addressText);
+        addressText[10] = '\r';
+        addressText[11] = '\n';
+        sendStringUart(addressText);
+
 //        sendBytesUartHex(&readPage, sizeof(FlashPage_t));
-        sendBytesUart((uint8_t*)(&readPage), sizeof(FlashPage_t));
-//        logPageToUartTxt(&readPage);
+//        sendBytesUart((uint8_t*)(&readPage), sizeof(FlashPage_t));
+        logPageToUartTxt(&readPage);
         readPageAddress++;
     }
     else
@@ -379,6 +390,70 @@ static void handleFlashReading()
         readPageAddress = 0;
         mainMode = MAIN_MODE_IDLE;
     }
+}
+
+static void handleFlashStructure()
+{
+    char addressText[13] = {"0x00"};
+    char lengthStr[8] = {0};
+    FlashPage_t readPage;
+
+    const uint32_t address = (readPageAddress << 8);
+
+    if (readPageAddress >= MX25L32_MAX_PAGES)
+    {
+        readPageAddress = 0;
+        mainMode = MAIN_MODE_IDLE;
+        return;
+    }
+
+    mx25l32ReadBytes(address, sizeof(FlashPage_t), (uint8_t*)(&readPage));
+    const uint8_t isStart = ((readPage.header.flags & HEADER_FLAG_START_OF_READOUT_BURST) != 0);
+    const uint8_t isWrong = (readPage.header.magicNumber != MY_MAGIC_NUMBER);
+
+    if ((!isWrong) && isStart)
+    {
+        if (streakLength > 0)  // new streak started in the middle of previous:
+        {
+            // Inform about old one:
+            sendStringUart("\r\n");
+            memset(lengthStr, 0, 8);
+            uintToAscii(streakLength, lengthStr, 7);
+            addressToHex(streakAddress, addressText);
+            sendStringUart("(");
+            sendStringUart(addressText);
+            sendStringUart(", ");
+            sendStringUart(lengthStr);
+            sendStringUart(")\r\n");
+        }
+        // Start new one:
+        streakLength = 1;
+        streakAddress = address;
+    }
+    else if (!isWrong)
+    {
+        sendStringUart("o");
+        streakLength++;
+    }
+    else // isWrong
+    {
+        if (streakLength > 0)
+        {
+            // Inform about old one:
+            sendStringUart("\r\n");
+            memset(lengthStr, 0, 8);
+            uintToAscii(streakLength, lengthStr, 7);
+            addressToHex(streakAddress, addressText);
+            sendStringUart("(");
+            sendStringUart(addressText);
+            sendStringUart(", ");
+            sendStringUart(lengthStr);
+            sendStringUart(")\r\n");
+            streakLength = 0;
+        }
+        sendStringUart("x");
+    }
+    readPageAddress++;
 }
 
 /* USER CODE END 0 */
@@ -488,13 +563,20 @@ int main(void)
       }
       else if (mainMode == MAIN_MODE_TEST_WRITE)
       {
-          mx25l32Write256(0x00000000, (uint8_t*)(&flashPage));
+          flashPage.header.flags = HEADER_FLAG_START_OF_READOUT_BURST;
+          mx25l32Write256(256*17, (uint8_t*)(&flashPage));
+          flashPage.header.flags = 0;
+          mx25l32Write256(256*18, (uint8_t*)(&flashPage));
           sendStringUart("FINISHED TEST WRITE!\r\n");
           mainMode = MAIN_MODE_IDLE;
       }
       else if (mainMode == MAIN_MODE_READ_FLASH)
       {
           handleFlashReading();
+      }
+      else if (mainMode == MAIN_MODE_READ_MEMORY_STRUCTURE)
+      {
+          handleFlashStructure();
       }
       else if (mainMode == MAIN_MODE_COMMUNICATION)
       {
