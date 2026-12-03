@@ -69,12 +69,13 @@ volatile uint8_t uartRxIndex;
 volatile uint8_t bufReadPos = 0;
 volatile uint8_t bufWritePos = 0;
 uint32_t lastTick = 0;
-uint32_t nextPageIndex = 0; // TODO: not written anywhere so far
+uint32_t nextPageIndex = 0;
 volatile uint8_t handleUartRxFlag = 0;
 volatile uint32_t nextAddressToReadFromFlash = 0;
 uint32_t readPageAddress = 0;
 uint32_t streakAddress = 0;
 uint32_t streakLength = 0;
+uint32_t readAddressFromCommand = 0;
 /* USER CODE END PV */
 
 /* Private function prototypes -----------------------------------------------*/
@@ -95,6 +96,7 @@ static void tryChangingMeasurementMode(MeasurementMode newMode, uint16_t delay);
 static void tryPerformingMeasurement();
 static void handleFlashReading();
 static void handleFlashStructure();
+static void handleAddressReading();
 /* USER CODE END PFP */
 
 /* Private user code ---------------------------------------------------------*/
@@ -248,12 +250,19 @@ void handleUartRx(){
     // COMM:      O=OFF, D=DEBUG, L=SLOW, F=FAST
     // MISC:      A=ACK
     bufWritePos = uartRxIndex;
-    char actual[2] = {0};
-
+    char actual[32] = {0};
+    uint8_t writeIndex = 0;
     while (bufReadPos != bufWritePos){
-        actual[0] = uartRxBuffer[bufReadPos++];
+        actual[writeIndex++] = uartRxBuffer[bufReadPos++];
     }
     switch (actual[0]){
+    case 'A':
+        mainMode = MAIN_MODE_READ_ADDRESS;
+
+        memcpy(&readAddressFromCommand, &actual[1], 4);
+        measurementMode = MEAS_MODE_OFF;
+        sendStringUart("\r\nREAD_ADDRESS\r\n");
+        break;
     case 'I':
         mainMode = MAIN_MODE_IDLE;
         sendStringUart("\r\nMODE=IDLE\r\n");
@@ -283,6 +292,7 @@ void handleUartRx(){
         sendStringUart("\r\nMODE=STORE\r\n");
         break;
     case 'R':
+        // TODO: handle address read with given address and size!
         readPageAddress = 0;
         measurementMode = MEAS_MODE_OFF;
         currentDelay = DELAY_MS_DEBUG;
@@ -300,6 +310,7 @@ void handleUartRx(){
         break;
     case 'F':
         // TODO: currentDelay = DELAY_MS_FAST, but dunno what's that yet
+        // I guess when we switch to interrupt driven measurements it will be gone anyway...
         tryChangingMeasurementMode(MEAS_MODE_FAST, DELAY_MS_SLOW);
         break;
     case 'W':
@@ -409,6 +420,7 @@ static void handleFlashStructure()
         sendStringUart("\r\n#\r\n");
         readPageAddress = 0;
         mainMode = MAIN_MODE_IDLE;
+        currentDelay = DELAY_MS_DEBUG;
         return;
     }
 
@@ -460,6 +472,13 @@ static void handleFlashStructure()
         sendStringUart("x");
     }
     readPageAddress++;
+}
+
+static void handleAddressReading()
+{
+    FlashPage_t readPage;
+    mx25l32ReadBytes(readAddressFromCommand, sizeof(FlashPage_t), (uint8_t*)(&readPage));
+    mainMode = MAIN_MODE_IDLE;
 }
 
 /* USER CODE END 0 */
@@ -588,6 +607,10 @@ int main(void)
       else if (mainMode == MAIN_MODE_READ_MEMORY_STRUCTURE)
       {
           handleFlashStructure();
+      }
+      else if (mainMode == MAIN_MODE_READ_ADDRESS)
+      {
+          handleAddressReading();
       }
       else if (mainMode == MAIN_MODE_COMMUNICATION)
       {

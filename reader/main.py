@@ -176,7 +176,9 @@ class SerialReader:
 
     def read_memory_layout(self, debug_limit: int | None=None):
         self._text_buffer = []
-        self._ser.write(b'I')
+        val = 0x00001100
+        ser.write(struct.pack('<cIc', b'A', val, b'\n'))
+        return
         idle = wait_for_a_text_on_serial(serial_instance=self._ser, expected_text="MODE=IDLE", max_retries=10, fatal_fail=False)
         if not idle:
             self._ser.write(b'I')

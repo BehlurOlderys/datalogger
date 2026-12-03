@@ -20,7 +20,8 @@ typedef enum
     MAIN_MODE_READ_FLASH                = 0x40,
     MAIN_MODE_ERROR                     = 0x80,
     MAIN_MODE_TEST_WRITE                = 0x87,
-    MAIN_MODE_READ_MEMORY_STRUCTURE     = 0x89
+    MAIN_MODE_READ_MEMORY_STRUCTURE     = 0x89,
+    MAIN_MODE_READ_ADDRESS              = 0x91
 } MainMode;
 
 #endif /* INC_MAIN_MODE_H_ */
