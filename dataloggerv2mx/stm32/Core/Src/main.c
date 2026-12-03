@@ -48,9 +48,8 @@ typedef enum {
 
 /* Private variables ---------------------------------------------------------*/
 
-I2C_HandleTypeDef hi2c1;
-
 /* USER CODE BEGIN PV */
+extern volatile uint32_t sys_tick_ms;
 static DataFrame_t* currentFrame = NULL;
 //static int32_t currentPressure;    //x100
 //static int16_t currentTemperature; //x100
@@ -262,9 +261,14 @@ void handleUartRx(){
     case 'J':
         readPageAddress = 0;
         measurementMode = MEAS_MODE_OFF;
-        currentDelay = DELAY_MS_DEBUG;
+        currentDelay = 0;
         mainMode = MAIN_MODE_READ_MEMORY_STRUCTURE;
         sendStringUart("\r\nMODE=READ_STRUCTURE\r\n");
+
+        char pagesStr[8];
+        uintToAscii(MX25L32_MAX_PAGES, pagesStr, 7);
+        sendStringUart(pagesStr);
+        sendStringUart("\r\n");
         break;
     case'T':
         mainMode = MAIN_MODE_UART_TXT;
@@ -317,8 +321,8 @@ void tryChangingMeasurementMode(MeasurementMode newMode, uint16_t delay)
         if (((measurementMode & MEAS_MODE_ANY_ON) == 0) &&
             ((newMode & MEAS_MODE_ANY_ON) != 0))
         {
-            lastTick = uwTick;
-            if (startNewPage(uwTick, nextPageIndex++, &flashPage, HEADER_FLAG_START_OF_READOUT_BURST) != SUCCESS)
+            lastTick = sys_tick_ms;
+            if (startNewPage(sys_tick_ms, nextPageIndex++, &flashPage, HEADER_FLAG_START_OF_READOUT_BURST) != SUCCESS)
             {
                 mainMode = MAIN_MODE_ERROR;
                 measurementMode = MEAS_MODE_OFF;
@@ -340,14 +344,14 @@ static void tryPerformingMeasurement()
     do{
         if (lastAddNewFrame == GET_NEW_FRAME_FULL)
         {
-            lastTick = uwTick;
+            lastTick = sys_tick_ms;
             if (startNewPage(lastTick, nextPageIndex++, &flashPage, HEADER_FLAG_REGULAR_READOUT) != SUCCESS)
             {
                 mainMode = MAIN_MODE_ERROR;
                 break;
             }
         }
-        lastAddNewFrame = addNewFrame(&flashPage, uwTick, &currentFrame);
+        lastAddNewFrame = addNewFrame(&flashPage, sys_tick_ms, &currentFrame);
         if (lastAddNewFrame == GET_NEW_FRAME_ERROR)
         {
             mainMode = MAIN_MODE_ERROR;
@@ -402,6 +406,7 @@ static void handleFlashStructure()
 
     if (readPageAddress >= MX25L32_MAX_PAGES)
     {
+        sendStringUart("\r\n#\r\n");
         readPageAddress = 0;
         mainMode = MAIN_MODE_IDLE;
         return;
@@ -427,6 +432,7 @@ static void handleFlashStructure()
             sendStringUart(")\r\n");
         }
         // Start new one:
+        sendStringUart("o");
         streakLength = 1;
         streakAddress = address;
     }
@@ -471,7 +477,11 @@ int main(void)
   /* MCU Configuration--------------------------------------------------------*/
 
   /* Reset of all peripherals, Initializes the Flash interface and the Systick. */
-  HAL_Init();
+  LL_APB2_GRP1_EnableClock(LL_APB2_GRP1_PERIPH_SYSCFG);
+  LL_APB1_GRP1_EnableClock(LL_APB1_GRP1_PERIPH_PWR);
+
+  /* SysTick_IRQn interrupt configuration */
+  NVIC_SetPriority(SysTick_IRQn, 3);
 
   /* USER CODE BEGIN Init */
   /* USER CODE END Init */
@@ -480,12 +490,13 @@ int main(void)
   SystemClock_Config();
 
   /* USER CODE BEGIN SysInit */
+  LL_Init1msTick(SystemCoreClock);
+  LL_SYSTICK_EnableIT();
   /* USER CODE END SysInit */
 
   /* Initialize all configured peripherals */
   MX_GPIO_Init();
   MX_DMA_Init();
-  LL_mDelay(10);
   MX_USART1_UART_Init();
   MX_SPI1_Init();
   MX_I2C1_Init();
@@ -622,14 +633,9 @@ void SystemClock_Config(void)
 
   /* Set APB1 prescaler*/
   LL_RCC_SetAPB1Prescaler(LL_RCC_APB1_DIV_1);
+  LL_Init1msTick(48000000);
   /* Update CMSIS variable (which can be updated also through SystemCoreClockUpdate function) */
   LL_SetSystemCoreClock(48000000);
-
-   /* Update the time base */
-  if (HAL_InitTick (TICK_INT_PRIORITY) != HAL_OK)
-  {
-    Error_Handler();
-  }
 }
 
 /**
@@ -644,36 +650,55 @@ static void MX_I2C1_Init(void)
 
   /* USER CODE END I2C1_Init 0 */
 
+  LL_I2C_InitTypeDef I2C_InitStruct = {0};
+
+  LL_GPIO_InitTypeDef GPIO_InitStruct = {0};
+
+  LL_RCC_SetI2CClockSource(LL_RCC_I2C1_CLKSOURCE_PCLK1);
+
+  LL_IOP_GRP1_EnableClock(LL_IOP_GRP1_PERIPH_GPIOB);
+  /**I2C1 GPIO Configuration
+  PB6   ------> I2C1_SCL
+  PB7   ------> I2C1_SDA
+  */
+  GPIO_InitStruct.Pin = LL_GPIO_PIN_6;
+  GPIO_InitStruct.Mode = LL_GPIO_MODE_ALTERNATE;
+  GPIO_InitStruct.Speed = LL_GPIO_SPEED_FREQ_LOW;
+  GPIO_InitStruct.OutputType = LL_GPIO_OUTPUT_OPENDRAIN;
+  GPIO_InitStruct.Pull = LL_GPIO_PULL_NO;
+  GPIO_InitStruct.Alternate = LL_GPIO_AF_6;
+  LL_GPIO_Init(GPIOB, &GPIO_InitStruct);
+
+  GPIO_InitStruct.Pin = LL_GPIO_PIN_7;
+  GPIO_InitStruct.Mode = LL_GPIO_MODE_ALTERNATE;
+  GPIO_InitStruct.Speed = LL_GPIO_SPEED_FREQ_LOW;
+  GPIO_InitStruct.OutputType = LL_GPIO_OUTPUT_OPENDRAIN;
+  GPIO_InitStruct.Pull = LL_GPIO_PULL_NO;
+  GPIO_InitStruct.Alternate = LL_GPIO_AF_6;
+  LL_GPIO_Init(GPIOB, &GPIO_InitStruct);
+
+  /* Peripheral clock enable */
+  LL_APB1_GRP1_EnableClock(LL_APB1_GRP1_PERIPH_I2C1);
+
   /* USER CODE BEGIN I2C1_Init 1 */
 
   /* USER CODE END I2C1_Init 1 */
-  hi2c1.Instance = I2C1;
-  hi2c1.Init.Timing = 0x0090194B;
-  hi2c1.Init.OwnAddress1 = 0;
-  hi2c1.Init.AddressingMode = I2C_ADDRESSINGMODE_7BIT;
-  hi2c1.Init.DualAddressMode = I2C_DUALADDRESS_DISABLE;
-  hi2c1.Init.OwnAddress2 = 0;
-  hi2c1.Init.OwnAddress2Masks = I2C_OA2_NOMASK;
-  hi2c1.Init.GeneralCallMode = I2C_GENERALCALL_DISABLE;
-  hi2c1.Init.NoStretchMode = I2C_NOSTRETCH_DISABLE;
-  if (HAL_I2C_Init(&hi2c1) != HAL_OK)
-  {
-    Error_Handler();
-  }
 
-  /** Configure Analogue filter
+  /** I2C Initialization
   */
-  if (HAL_I2CEx_ConfigAnalogFilter(&hi2c1, I2C_ANALOGFILTER_ENABLE) != HAL_OK)
-  {
-    Error_Handler();
-  }
-
-  /** Configure Digital filter
-  */
-  if (HAL_I2CEx_ConfigDigitalFilter(&hi2c1, 0) != HAL_OK)
-  {
-    Error_Handler();
-  }
+  I2C_InitStruct.PeripheralMode = LL_I2C_MODE_I2C;
+  I2C_InitStruct.Timing = 0x0090194B;
+  I2C_InitStruct.AnalogFilter = LL_I2C_ANALOGFILTER_ENABLE;
+  I2C_InitStruct.DigitalFilter = 0;
+  I2C_InitStruct.OwnAddress1 = 0;
+  I2C_InitStruct.TypeAcknowledge = LL_I2C_ACK;
+  I2C_InitStruct.OwnAddrSize = LL_I2C_OWNADDRESS1_7BIT;
+  LL_I2C_Init(I2C1, &I2C_InitStruct);
+  LL_I2C_EnableAutoEndMode(I2C1);
+  LL_I2C_SetOwnAddress2(I2C1, 0, LL_I2C_OWNADDRESS2_NOMASK);
+  LL_I2C_DisableOwnAddress2(I2C1);
+  LL_I2C_DisableGeneralCall(I2C1);
+  LL_I2C_EnableClockStretching(I2C1);
   /* USER CODE BEGIN I2C1_Init 2 */
 
   /* USER CODE END I2C1_Init 2 */

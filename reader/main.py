@@ -9,6 +9,10 @@ import ctypes
 import struct
 
 
+logger = logging.getLogger(__name__)
+plogger = logging.getLogger("progress_logger")
+
+
 frame_parser = parse.compile(
     "I={frame_index:03d}: [{time_diff:06d}] "
     "G=({gx:+05d}, {gy:+05d}, {gz:+05d}), "
@@ -92,11 +96,11 @@ constants = config["CONSTANTS"]
 
 def find_ports(vid: int, pid: int | None = None):
     """Find all matching serial ports by VID/PID"""
-    logging.debug(f"Looking for VID={vid}, PID={pid}")
+    logger.debug(f"Looking for VID={vid}, PID={pid}")
     matching_ports = []
     
     for port_info in serial.tools.list_ports.comports():
-        logging.debug(f"Device: {port_info.device}, #HWID: {port_info.hwid}, #VID: {port_info.vid}, #PID: {port_info.pid}")
+        logger.debug(f"Device: {port_info.device}, #HWID: {port_info.hwid}, #VID: {port_info.vid}, #PID: {port_info.pid}")
 
         if port_info.vid == vid and pid is not None and port_info.pid == pid:
             matching_ports.append({
@@ -114,22 +118,27 @@ class ResponseNotFound(Exception):
     pass
 
 
-def wait_for_a_text_on_serial(serial_instance: serial.Serial, expected_text: str, max_retries: int=10) -> None:
+def wait_for_a_text_on_serial(serial_instance: serial.Serial,
+                              expected_text: str,
+                              max_retries: int=10,
+                              fatal_fail:bool | None = None) -> bool:
     for try_index in range(0, max_retries):
         try:
             recv_line = serial_instance.readline().decode('utf-8').strip()
         except UnicodeDecodeError as e:
-            logging.warning(f"Typical decoding error: we read something not meant to be read. Skipping. Retries left: {max_retries - 1 - try_index}/{max_retries}")
+            logger.warning(f"Typical decoding error: we read something not meant to be read. Skipping. Retries left: {max_retries - 1 - try_index}/{max_retries}")
             continue
-        logging.debug(f"received: {recv_line}")
+        logger.debug(f"received: {recv_line}")
         if recv_line == expected_text:
-            return
+            return True
         if expected_text in recv_line:
-            logging.warning(f"Not pure match: {recv_line}, but optimistically passing")
-            return
+            logger.warning(f"Not pure match: {recv_line}, but optimistically passing")
+            return True
         else:
-            logging.warning(f"Timeout on serial read line, retries left: {max_retries - 1 - try_index}/{max_retries}")
-    raise ResponseNotFound(f"Not found {expected_text}")
+            logger.warning(f"Timeout on serial read line when waiting for <<{expected_text}>>, retries left: {max_retries - 1 - try_index}/{max_retries}")
+    if fatal_fail:
+        raise ResponseNotFound(f"Not found {expected_text}")
+    return False
 
 
 def read_text(serial_instance: serial.Serial):
@@ -140,22 +149,23 @@ def read_text(serial_instance: serial.Serial):
     while True:
         line = serial_instance.readline().decode('utf-8').strip()
         if SOP_MARKER in line:
-            logging.debug("Start of page!")
+            logger.debug("Start of page!")
             continue
         elif EOP_MARKER in line:
-            logging.debug("End of page!")
+            logger.debug("End of page!")
             continue
         else:
             res = frame_parser.parse(line)
             if res:
-                logging.info(res.named)
+                logger.info(res.named)
             else:
-                logging.warning(f"Couldn't parse {line}, skipping...")
+                logger.warning(f"Couldn't parse {line}, skipping...")
 
 class SerialReader:
     def __init__(self, serial_instance: serial.Serial):
         self._ser: serial.Serial = serial_instance
         self._in_buffer = bytearray()
+        self._text_buffer = ""
 
     def read_memory_and_save(self, filename: str):
         # TODO!
@@ -164,15 +174,49 @@ class SerialReader:
         # self._read_binary_and_do_something(lambda x: f.write(x))
         pass
 
+    def read_memory_layout(self, debug_limit: int | None=None):
+        self._text_buffer = []
+        self._ser.write(b'I')
+        idle = wait_for_a_text_on_serial(serial_instance=self._ser, expected_text="MODE=IDLE", max_retries=10, fatal_fail=False)
+        if not idle:
+            self._ser.write(b'I')
+            wait_for_a_text_on_serial(serial_instance=self._ser, expected_text="MODE=IDLE", max_retries=10,
+                                      fatal_fail=True)
+        self._ser.write(b'J')
+        wait_for_a_text_on_serial(serial_instance=self._ser, expected_text="MODE=READ_STRUCTURE")
+        number_of_pages = int(self._ser.readline().decode().strip())
+        logger.debug(f"Reading layout of {number_of_pages} pages in external flash...")
+        processed_pages = 0
+        while True:
+            plogger.info(f"\rReading {processed_pages}/{number_of_pages}")
+            waiting = self._ser.in_waiting
+            chunk = self._ser.read(waiting if waiting > 0 else 1).decode()
+            if not chunk:
+                continue
+            # logger.debug(f"Received chunk: {chunk}")
+            if 'o' in chunk or 'x' in chunk:
+                processed_pages += 1
+            if '#' in chunk:
+                break
+            self._text_buffer.append(chunk)
+            if debug_limit is not None and processed_pages > debug_limit:
+                break
+
+        logger.debug('Finished to read memory layout!')
+        final_buffer = "".join(self._text_buffer)
+        streaks = "\n".join([line for line in final_buffer.split('\n') if '(' in line])
+        logger.debug(f"Streaks = \n{streaks}")
+
+
     def read_memory_and_print(self):
-        logging.debug(f"I hope this reads 256: {PACKET_SIZE}")
+        logger.debug(f"I hope this reads 256: {PACKET_SIZE}")
         self._in_buffer = bytearray()
         # serial_instance.write(b'B')
         # wait_for_a_text_on_serial(serial_instance=serial_instance, expected_text="MODE=UART_BIN", max_retries=100)
         # serial_instance.write(b'L')
         # wait_for_a_text_on_serial(serial_instance=serial_instance, expected_text="MEAS=48")
         def handle(page):
-            logging.debug(f"Successfully read page:\n{page}")
+            logger.debug(f"Successfully read page:\n{page}")
         self._ser.write(b'R')
         wait_for_a_text_on_serial(serial_instance=self._ser, expected_text="READOUT")
         self._read_binary_and_do_something(handle)
@@ -185,15 +229,15 @@ class SerialReader:
                 continue
             self._in_buffer.extend(chunk)
             while len(self._in_buffer) >= PACKET_SIZE:
-                logging.debug(f"Current buffer length: {len(self._in_buffer)}")
+                logger.debug(f"Current buffer length: {len(self._in_buffer)}")
                 idx = self._in_buffer.find(MAGIC_BYTES)
                 if idx == -1:
-                    logging.debug("Dropping buffer all but last 3 bytes")
+                    logger.debug("Dropping buffer all but last 3 bytes")
                     del self._in_buffer[:-3]
                     break
 
                 if idx > 0:
-                    logging.debug("Dropping buffer all up to where magic number was found ({idx})")
+                    logger.debug("Dropping buffer all up to where magic number was found ({idx})")
                     del self._in_buffer[:idx]
                     if len(self._in_buffer) < PACKET_SIZE:  # so we need to read more
                         break
@@ -205,8 +249,8 @@ class SerialReader:
                 #     del self.buf[:PACKET_SIZE]
                 page = FlashPage.from_buffer_copy(candidate)
                 do_something(page)
-                # logging.debug(f"Successfully read page:\n{page}")
-                # logging.debug(f"Dropping {PACKET_SIZE} from buffer after successful readout")
+                # logger.debug(f"Successfully read page:\n{page}")
+                # logger.debug(f"Dropping {PACKET_SIZE} from buffer after successful readout")
                 del self._in_buffer[:PACKET_SIZE]
                 # else:
                 #     # Corrupted packet or false magic sync:
@@ -220,17 +264,24 @@ if __name__ == '__main__':
         format="%(asctime)s [%(levelname)s] %(message)s",
         datefmt="%H:%M:%S",
     )
+
+    plogger.setLevel(logging.INFO)
+    plogger.propagate = False
+    p_handler = logging.StreamHandler()
+    p_handler.terminator = ""
+    plogger.addHandler(p_handler)
+
     ports = find_ports(vid = STM_VID, pid = STLINKv2_PID)
     
     if ports:
-        logging.info("Found device(s):")
+        logger.info("Found device(s):")
         for p in ports:
-            logging.info(f"  Port: {p['port']}")
-            logging.info(f"  Description: {p['description']}")
-            logging.info(f"  VID:PID: {p['vid']:04X}:{p['pid']:04X}")
-            logging.info(f"  Hardware ID: {p['hwid']}")
+            logger.info(f"  Port: {p['port']}")
+            logger.info(f"  Description: {p['description']}")
+            logger.info(f"  VID:PID: {p['vid']:04X}:{p['pid']:04X}")
+            logger.info(f"  Hardware ID: {p['hwid']}")
     else:
-        logging.info("No devices found")
+        logger.info("No devices found")
         exit(-1)
 
     # assume only one device:
@@ -239,37 +290,37 @@ if __name__ == '__main__':
 
     try:
         ser = serial.Serial(arduino_port, baudrate=baudrate, timeout=1)
-        logging.info(f"Serial connection opened on {arduino_port} with baudrate {baudrate}")
+        logger.info(f"Serial connection opened on {arduino_port} with baudrate {baudrate}")
         
         if ser.is_open:
             # for i in range(0, 10):
             #     rubbish = ser.readline()
-            #     logging.debug(rubbish)
+            #     logger.debug(rubbish)
             #     if not rubbish:
             #         break
-            # logging.info("Serial port is open and ready")
+            # logger.info("Serial port is open and ready")
             # read_text(serial_instance=ser)
             sr = SerialReader(serial_instance=ser)
-            sr.read_memory_and_print()
+            sr.read_memory_layout(debug_limit=100)
 
 
         else:
-            logging.info("Error: Serial port failed to open")
+            logger.info("Error: Serial port failed to open")
             exit(-2)
 
-        logging.info("\nThat's all, folks!")
+        logger.info("\nThat's all, folks!")
         
     except serial.SerialException as e:
-        logging.info(f"Failed to open serial port {arduino_port}: {e}")
+        logger.info(f"Failed to open serial port {arduino_port}: {e}")
         exit(-2)
     except Exception as e:
-        logging.info(f"Unexpected error during serial connection: {e}")
+        logger.info(f"Unexpected error during serial connection: {e}")
         exit(-3)
     finally:
         if 'ser' in locals():
             try:
                 ser.close()
-                logging.info("Serial connection closed")
+                logger.info("Serial connection closed")
             except Exception as e:
-                logging.info(f"Error closing serial port: {e}")
+                logger.info(f"Error closing serial port: {e}")
 
