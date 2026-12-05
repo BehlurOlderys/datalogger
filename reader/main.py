@@ -176,8 +176,13 @@ class SerialReader:
 
     def read_memory_layout(self, debug_limit: int | None=None):
         self._text_buffer = []
-        val = 0x00001100
-        ser.write(struct.pack('<cIc', b'A', val, b'\n'))
+        address = 0x00001100
+        pages_size = 2
+        def handle(page):
+            logger.debug(f"Successfully read page:\n{page}")
+        ser.write(struct.pack('<cIHc', b'A', address, pages_size, b'\n'))
+        wait_for_a_text_on_serial(serial_instance=self._ser, expected_text="READ_ADDRESS")
+        self._read_binary_and_do_something(handle, max_size=pages_size)
         return
         idle = wait_for_a_text_on_serial(serial_instance=self._ser, expected_text="MODE=IDLE", max_retries=10, fatal_fail=False)
         if not idle:
@@ -223,7 +228,8 @@ class SerialReader:
         wait_for_a_text_on_serial(serial_instance=self._ser, expected_text="READOUT")
         self._read_binary_and_do_something(handle)
 
-    def _read_binary_and_do_something(self, do_something):
+    def _read_binary_and_do_something(self, do_something, max_size: int | None = None):
+        current_size = 0
         while True:
             waiting = self._ser.in_waiting
             chunk = self._ser.read(waiting if waiting > 0 else 1)
@@ -251,6 +257,10 @@ class SerialReader:
                 #     del self.buf[:PACKET_SIZE]
                 page = FlashPage.from_buffer_copy(candidate)
                 do_something(page)
+                current_size += 1
+                if max_size is not None and current_size >= max_size:
+                    logger.debug(f"Reached max size({max_size})")
+                    return
                 # logger.debug(f"Successfully read page:\n{page}")
                 # logger.debug(f"Dropping {PACKET_SIZE} from buffer after successful readout")
                 del self._in_buffer[:PACKET_SIZE]

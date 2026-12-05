@@ -76,6 +76,7 @@ uint32_t readPageAddress = 0;
 uint32_t streakAddress = 0;
 uint32_t streakLength = 0;
 uint32_t readAddressFromCommand = 0;
+uint16_t readSizeFromCommand = 0;
 /* USER CODE END PV */
 
 /* Private function prototypes -----------------------------------------------*/
@@ -258,8 +259,9 @@ void handleUartRx(){
     switch (actual[0]){
     case 'A':
         mainMode = MAIN_MODE_READ_ADDRESS;
-
         memcpy(&readAddressFromCommand, &actual[1], 4);
+        memcpy(&readSizeFromCommand, &actual[5], 2);
+        currentDelay = 0;
         measurementMode = MEAS_MODE_OFF;
         sendStringUart("\r\nREAD_ADDRESS\r\n");
         break;
@@ -477,8 +479,21 @@ static void handleFlashStructure()
 static void handleAddressReading()
 {
     FlashPage_t readPage;
-    mx25l32ReadBytes(readAddressFromCommand, sizeof(FlashPage_t), (uint8_t*)(&readPage));
-    mainMode = MAIN_MODE_IDLE;
+    uint32_t endAddress = readAddressFromCommand + sizeof(FlashPage_t)*readSizeFromCommand;
+
+    if (readAddressFromCommand < endAddress)
+    {
+        mx25l32ReadBytes(readAddressFromCommand, sizeof(FlashPage_t), (uint8_t*)(&readPage));
+        sendBytesUart((uint8_t*)(&readPage), sizeof(FlashPage_t));
+        readAddressFromCommand += sizeof(FlashPage_t);
+    }
+    else
+    {
+        readAddressFromCommand = 0;
+        readSizeFromCommand = 0;
+        currentDelay = 0;
+        mainMode = MAIN_MODE_IDLE;
+    }
 }
 
 /* USER CODE END 0 */
