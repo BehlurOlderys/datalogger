@@ -62,7 +62,7 @@ volatile MainMode mainMode = MAIN_MODE_INITIAL;
 volatile MainMode previousMode = MAIN_MODE_UNDEFINED;
 volatile MeasurementMode measurementMode = MEAS_MODE_OFF;
 volatile uint16_t currentDelay = DELAY_MS_DEBUG;
-FlashPage_t flashPage;
+FlashPage_t flashPage; // TODO: introduce *get*FlashPage(toRead) using circular buffer
 GetNewFrameStatus lastAddNewFrame = GET_NEW_FRAME_UNDEFINED;
 volatile uint8_t uartRxBuffer[RX_BUFFER_SIZE];
 volatile uint8_t uartRxIndex;
@@ -77,6 +77,12 @@ uint32_t streakAddress = 0;
 uint32_t streakLength = 0;
 uint32_t readAddressFromCommand = 0;
 uint16_t readSizeFromCommand = 0;
+
+// BIGGEST FISH HERE:
+// TODO: a separate header, perhaps?
+FlashPage_t pagesWriteBuffer[6] = {0};
+volatile uint8_t pagesWriteIndex = 0;
+volatile uint8_t pagesReadIndex = 0;
 /* USER CODE END PV */
 
 /* Private function prototypes -----------------------------------------------*/
@@ -95,7 +101,6 @@ static void finalizeAndLogPageToUartBin();
 static void handleUartRx();
 static void tryChangingMeasurementMode(MeasurementMode newMode, uint16_t delay);
 static void tryPerformingMeasurement();
-static void handleFlashReading();
 static void handleFlashStructure();
 static void handleAddressReading();
 /* USER CODE END PFP */
@@ -247,9 +252,6 @@ static void finalizeAndLogPageToUartBin()
 }
 
 void handleUartRx(){
-    // MAIN MODE: I=IDLE, T=UART_TXT, B=UART_BIN, S=STORAGE (to flash)
-    // COMM:      O=OFF, D=DEBUG, L=SLOW, F=FAST
-    // MISC:      A=ACK
     bufWritePos = uartRxIndex;
     char actual[32] = {0};
     uint8_t writeIndex = 0;
@@ -293,14 +295,6 @@ void handleUartRx(){
         mainMode = MAIN_MODE_STORAGE;
         sendStringUart("\r\nMODE=STORE\r\n");
         break;
-    case 'R':
-        // TODO: handle address read with given address and size!
-        readPageAddress = 0;
-        measurementMode = MEAS_MODE_OFF;
-        currentDelay = DELAY_MS_DEBUG;
-        mainMode = MAIN_MODE_READ_FLASH;
-        sendStringUart("\r\nREADOUT\r\n");
-        break;
     case 'O':
         tryChangingMeasurementMode(MEAS_MODE_OFF, DELAY_MS_DEBUG);
         break;
@@ -319,6 +313,9 @@ void handleUartRx(){
         mainMode = MAIN_MODE_TEST_WRITE;
         sendStringUart("\r\nMODE=TEST WRITE\r\n");
         break;
+    // TODO: next case is just writing pages to mx25 all the time
+    // But first we need to utilize circular buffer
+    // Perhaps now is a good time to introduce unit tests!
     default:
         __NOP();
     }
@@ -376,37 +373,6 @@ static void tryPerformingMeasurement()
             lsm6dsoMeasure(currentFrame->gyroAndAcc);
         }
     } while(0);
-}
-
-static void handleFlashReading()
-{
-    char addressText[13] = {"0x00"};
-    FlashPage_t readPage;
-    if (readPageAddress < MX25L32_MAX_PAGES)
-    {
-        const uint32_t address = (readPageAddress << 8);
-//        byteToHex((uint8_t)((address)       & 0xFF), (char*)(&addressText[8]));
-//        byteToHex((uint8_t)((address >> 8)  & 0xFF), (char*)(&addressText[6]));
-//        byteToHex((uint8_t)((address >> 16) & 0xFF), (char*)(&addressText[4]));
-//        addressText[10] = '\r';
-//        addressText[11] = '\n';
-        mx25l32ReadBytes(address, sizeof(FlashPage_t), (uint8_t*)(&readPage));
-
-        addressToHex(address, addressText);
-        addressText[10] = '\r';
-        addressText[11] = '\n';
-        sendStringUart(addressText);
-
-//        sendBytesUartHex(&readPage, sizeof(FlashPage_t));
-//        sendBytesUart((uint8_t*)(&readPage), sizeof(FlashPage_t));
-        logPageToUartTxt(&readPage);
-        readPageAddress++;
-    }
-    else
-    {
-        readPageAddress = 0;
-        mainMode = MAIN_MODE_IDLE;
-    }
 }
 
 static void handleFlashStructure()
@@ -614,10 +580,6 @@ int main(void)
           mx25l32Write256(256*18, (uint8_t*)(&flashPage));
           sendStringUart("FINISHED TEST WRITE!\r\n");
           mainMode = MAIN_MODE_IDLE;
-      }
-      else if (mainMode == MAIN_MODE_READ_FLASH)
-      {
-          handleFlashReading();
       }
       else if (mainMode == MAIN_MODE_READ_MEMORY_STRUCTURE)
       {
