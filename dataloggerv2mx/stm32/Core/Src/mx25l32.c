@@ -96,3 +96,10 @@ ErrorStatus mx25l32Write256(uint32_t address, uint8_t* data)
     LL_GPIO_SetOutputPin(FLASH_CS_GPIO_Port, FLASH_CS_Pin);
     return SUCCESS;
 }
+
+
+ErrorStatus mx25l32Erase4kB(uint32_t address)
+{
+    // TODO: probably very easy but not now
+    return SUCCESS;
+}

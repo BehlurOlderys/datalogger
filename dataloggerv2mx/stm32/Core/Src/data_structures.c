@@ -29,7 +29,6 @@ ErrorStatus startNewPage(uint32_t timestamp, uint32_t pageIndex, FlashPage_t* co
     constructed->header.magicNumber = MY_MAGIC_NUMBER;
 //    constructed->header.nextFrameIndex = 0;
 //    constructed->header.crc16 = 0;  // best if no one touches it
-    // TODO: perhaps more sophisticated flags logic would be needed, but now it's OK:
     constructed->header.flags = (isStart ? HEADER_FLAG_REGULAR_READOUT : HEADER_FLAG_START_OF_READOUT_BURST);
     constructed->header.pageIndex = pageIndex;
     constructed->header.timestamp = timestamp;
@@ -38,6 +37,10 @@ ErrorStatus startNewPage(uint32_t timestamp, uint32_t pageIndex, FlashPage_t* co
 
 GetNewFrameStatus addNewFrame(FlashPage_t* currentPage, uint32_t tick, DataFrame_t** newFrame)
 {
+    if ((NULL == currentPage) || (NULL == newFrame))
+    {
+        return GET_NEW_FRAME_ERROR;
+    }
     if (currentPage->header.nextFrameIndex >= MAX_NUMBER_OF_FRAMES)
     {
         return GET_NEW_FRAME_ERROR;
@@ -54,6 +57,9 @@ GetNewFrameStatus addNewFrame(FlashPage_t* currentPage, uint32_t tick, DataFrame
 
 ErrorStatus addCrc16(FlashPage_t* currentPage)
 {
+    if (NULL == currentPage){
+        return ERROR;
+    }
     uint16_t crc = calculateCrc16((uint8_t*)currentPage, sizeof(FlashPage_t));
     currentPage->header.crc16 = crc;
     return SUCCESS;

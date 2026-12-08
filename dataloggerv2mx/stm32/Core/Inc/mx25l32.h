@@ -16,5 +16,6 @@
 ErrorStatus mx25l32Init();
 ErrorStatus mx25l32Write256(uint32_t address, uint8_t* data);
 ErrorStatus mx25l32ReadBytes(uint32_t address, uint64_t size, uint8_t* where);
+ErrorStatus mx25l32Erase4kB(uint32_t address);
 
 #endif /* INC_MX25L32_H_ */

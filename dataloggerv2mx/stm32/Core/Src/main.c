@@ -7,6 +7,7 @@
 /* USER CODE BEGIN Includes */
 #include "logger.h"
 #include "data_structures.h"
+#include "page_buffer.h"
 #include "bmp388.h"
 #include "lsm6dso.h"
 #include "mx25l32.h"
@@ -30,6 +31,7 @@ static_assert(sizeof(FlashPage_t) == 256, "FlashPage_t size mismatch!");
 
 #define DELAY_MS_DEBUG 200
 #define DELAY_MS_SLOW  40
+#define UNINITIALIZED_CRC16_VALUE 0
 
 typedef enum {
     MEAS_MODE_UNDEFINED = 0x00,  // 0000 0000
@@ -62,7 +64,6 @@ volatile MainMode mainMode = MAIN_MODE_INITIAL;
 volatile MainMode previousMode = MAIN_MODE_UNDEFINED;
 volatile MeasurementMode measurementMode = MEAS_MODE_OFF;
 volatile uint16_t currentDelay = DELAY_MS_DEBUG;
-FlashPage_t flashPage; // TODO: introduce *get*FlashPage(toRead) using circular buffer
 GetNewFrameStatus lastAddNewFrame = GET_NEW_FRAME_UNDEFINED;
 volatile uint8_t uartRxBuffer[RX_BUFFER_SIZE];
 volatile uint8_t uartRxIndex;
@@ -77,12 +78,7 @@ uint32_t streakAddress = 0;
 uint32_t streakLength = 0;
 uint32_t readAddressFromCommand = 0;
 uint16_t readSizeFromCommand = 0;
-
-// BIGGEST FISH HERE:
-// TODO: a separate header, perhaps?
-FlashPage_t pagesWriteBuffer[6] = {0};
-volatile uint8_t pagesWriteIndex = 0;
-volatile uint8_t pagesReadIndex = 0;
+FlashPage_t* flashPagePtr = NULL;
 /* USER CODE END PV */
 
 /* Private function prototypes -----------------------------------------------*/
@@ -206,11 +202,21 @@ static void finalizeAndLogPageToUartTxt()
         sendStringUart(".");
         return;
     }
-    if (SUCCESS != addCrc16(&flashPage))
+    if (NULL == flashPagePtr)
+    {
+        mainMode = MAIN_MODE_ERROR;
+        sendStringUart("NULL PAGE\r\n");
+    }
+    if (SUCCESS != addCrc16(flashPagePtr))
     {
         return;
     }
-    logPageToUartTxt(&flashPage);
+    logPageToUartTxt(flashPagePtr);
+    if (SUCCESS != getFlashPage(&flashPagePtr))
+    {
+        mainMode = MAIN_MODE_ERROR;
+        sendStringUart("FAIL NEW PAGE\r\n");
+    }
 }
 
 static void logPageToUartBin(FlashPage_t* page)
@@ -240,15 +246,27 @@ static void finalizeAndLogPageToUartBin()
     {
         return;
     }
-    if (0 != flashPage.header.crc16)
+    if ((NULL != flashPagePtr) && (UNINITIALIZED_CRC16_VALUE != flashPagePtr->header.crc16))
     {
         return;
     }
-    if (SUCCESS != addCrc16(&flashPage))
+    if (SUCCESS != addCrc16(flashPagePtr))
     {
         return;
     }
-    logPageToUartBin(&flashPage);
+    logPageToUartBin(flashPagePtr);
+    if (SUCCESS != getFlashPage(&flashPagePtr))
+    {
+        mainMode = MAIN_MODE_ERROR;
+        sendStringUart("FAIL NEW PAGE\r\n");
+    }
+
+    // TODO: we should make it like:
+    /*
+     * If page is full, we only put crc16 there AND ready flag!
+     *
+     *
+     */
 }
 
 void handleUartRx(){
@@ -292,6 +310,7 @@ void handleUartRx(){
         sendStringUart("\r\nMODE=UART_BIN\r\n");
         break;
     case 'S':
+        // TODO: this or WRITE ('W') to be decided...
         mainMode = MAIN_MODE_STORAGE;
         sendStringUart("\r\nMODE=STORE\r\n");
         break;
@@ -332,10 +351,16 @@ void tryChangingMeasurementMode(MeasurementMode newMode, uint16_t delay)
             ((newMode & MEAS_MODE_ANY_ON) != 0))
         {
             lastTick = sys_tick_ms;
-            if (startNewPage(sys_tick_ms, nextPageIndex++, &flashPage, HEADER_FLAG_START_OF_READOUT_BURST) != SUCCESS)
+            if (NULL == flashPagePtr)
             {
                 mainMode = MAIN_MODE_ERROR;
-                measurementMode = MEAS_MODE_OFF;
+                sendStringUart("NULL PAGE\r\n");
+                break;
+            }
+            if (startNewPage(sys_tick_ms, nextPageIndex++, flashPagePtr, HEADER_FLAG_START_OF_READOUT_BURST) != SUCCESS)
+            {
+                mainMode = MAIN_MODE_ERROR;
+                sendStringUart("FAIL NEW PAGE\r\n");
                 break;
             }
         }
@@ -352,16 +377,22 @@ void tryChangingMeasurementMode(MeasurementMode newMode, uint16_t delay)
 static void tryPerformingMeasurement()
 {
     do{
+        if (NULL == flashPagePtr)
+        {
+            mainMode = MAIN_MODE_ERROR;
+            sendStringUart("NULL PAGE\r\n");
+            break;
+        }
         if (lastAddNewFrame == GET_NEW_FRAME_FULL)
         {
             lastTick = sys_tick_ms;
-            if (startNewPage(lastTick, nextPageIndex++, &flashPage, HEADER_FLAG_REGULAR_READOUT) != SUCCESS)
+            if (startNewPage(lastTick, nextPageIndex++, flashPagePtr, HEADER_FLAG_REGULAR_READOUT) != SUCCESS)
             {
                 mainMode = MAIN_MODE_ERROR;
                 break;
             }
         }
-        lastAddNewFrame = addNewFrame(&flashPage, sys_tick_ms, &currentFrame);
+        lastAddNewFrame = addNewFrame(flashPagePtr, sys_tick_ms, &currentFrame);
         if (lastAddNewFrame == GET_NEW_FRAME_ERROR)
         {
             mainMode = MAIN_MODE_ERROR;
@@ -537,8 +568,16 @@ int main(void)
       mainMode = MAIN_MODE_ERROR;
       sendStringUart("MX25 failed!\r\n");
   }
-  mainMode = MAIN_MODE_IDLE;
-  sendStringUart("Devices initialized, running main loop...\r\n");
+  if (MAIN_MODE_INITIAL == mainMode && SUCCESS != getFlashPage(&flashPagePtr))
+  {
+      mainMode = MAIN_MODE_ERROR;
+      sendStringUart("FAIL NEW PAGE\r\n");
+  }
+  if (MAIN_MODE_INITIAL == mainMode)
+  {
+      mainMode = MAIN_MODE_IDLE;
+      sendStringUart("Devices initialized, running main loop...\r\n");
+  }
   LL_mDelay(10);
   /* USER CODE END 2 */
 
@@ -570,14 +609,21 @@ int main(void)
       }
       else if (mainMode == MAIN_MODE_STORAGE)
       {
-          // TODO: write one guard page and change mode to IDLE
+          //TODO: check if write buffer has pages with READY flag, write them if not in erase mode
+          // page_buffer.h should handle that invisibly
       }
       else if (mainMode == MAIN_MODE_TEST_WRITE)
       {
-          flashPage.header.flags = HEADER_FLAG_START_OF_READOUT_BURST;
-          mx25l32Write256(256*17, (uint8_t*)(&flashPage));
-          flashPage.header.flags = 0;
-          mx25l32Write256(256*18, (uint8_t*)(&flashPage));
+          if (NULL == flashPagePtr)
+          {
+              sendStringUart("NULLPTR ERROR\r\n");
+              mainMode = MAIN_MODE_ERROR;
+          }
+          //TODO: this is artificial, no need to worry now:
+          flashPagePtr->header.flags = HEADER_FLAG_START_OF_READOUT_BURST;
+          mx25l32Write256(256*17, (uint8_t*)(flashPagePtr));
+          flashPagePtr->header.flags = 0;
+          mx25l32Write256(256*18, (uint8_t*)(flashPagePtr));
           sendStringUart("FINISHED TEST WRITE!\r\n");
           mainMode = MAIN_MODE_IDLE;
       }

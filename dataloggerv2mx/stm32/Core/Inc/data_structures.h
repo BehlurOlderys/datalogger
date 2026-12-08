@@ -16,6 +16,7 @@
 
 #define HEADER_FLAG_REGULAR_READOUT         0x00
 #define HEADER_FLAG_START_OF_READOUT_BURST  0x01
+#define HEADER_FLAG_READY_TO_WRITE          0x02
 
 typedef struct {
     uint16_t deltaTime;
