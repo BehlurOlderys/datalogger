@@ -14,6 +14,11 @@ static FlashPage_t buffer[PAGE_BUFFER_SIZE] = {0};
 
 ErrorStatus getFlashPage(FlashPage_t** dest)
 {
-    *dest = &buffer[0];  // TODO: for now...
+    *dest = &buffer[pagesWriteIndex];  // TODO: for now...
+    pagesWriteIndex++;
+    if (pagesWriteIndex >= PAGE_BUFFER_SIZE)
+    {
+        pagesWriteIndex = 0;
+    }
     return SUCCESS;
 }
