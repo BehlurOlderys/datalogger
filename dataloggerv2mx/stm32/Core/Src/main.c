@@ -552,7 +552,6 @@ int main(void)
   /***************** END DMA UART */
 
   LL_mDelay(10);
-  sendStringUart("Config done, initializing devices...\r\n");
   if (MAIN_MODE_INITIAL == mainMode && SUCCESS != bmp388Init(&bmp388Calibration))
   {
       mainMode = MAIN_MODE_ERROR;
@@ -576,7 +575,7 @@ int main(void)
   if (MAIN_MODE_INITIAL == mainMode)
   {
       mainMode = MAIN_MODE_IDLE;
-      sendStringUart("Devices initialized, running main loop...\r\n");
+      sendStringUart("MODE IDLE\r\n");
   }
   LL_mDelay(10);
   /* USER CODE END 2 */
@@ -642,8 +641,8 @@ int main(void)
       if ((measurementMode & MEAS_MODE_ANY_ON) != 0)
       {
           tryPerformingMeasurement();
+          LL_mDelay(currentDelay);
       }
-      LL_mDelay(currentDelay);
   }  // end of main loop
     /* USER CODE END WHILE */
 

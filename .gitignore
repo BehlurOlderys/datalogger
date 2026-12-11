@@ -73,3 +73,6 @@ Testing/
 
 #eclipse metadata
 .metadata/
+
+#python venv:
+*.venv/

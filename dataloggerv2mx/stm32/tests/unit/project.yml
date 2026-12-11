@@ -103,9 +103,9 @@
     - +:test/**
     - -:test/support
   :source:
-    - ../Core/Src/**
+    - ../../Core/Src/**
   :include:
-    - ../Core/Inc/** # In simple projects, this entry often duplicates :source
+    - ../../Core/Inc/** # In simple projects, this entry often duplicates :source
   :support:
     - test/support
   :libraries: []

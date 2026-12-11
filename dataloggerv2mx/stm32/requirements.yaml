@@ -1,0 +1,6 @@
+- id: REQ-SYS-001
+  text: "The OBC shall transition from BOOT to SAFE mode within 120ms of power-on."
+  verification_method: TEST
+- id: REQ-TC-001
+  text: "Upon receiving the 'I' telecommand over UART, the OBC shall respond with 'MODE=IDLE\\r\\n' within 10ms."
+  verification_method: TEST

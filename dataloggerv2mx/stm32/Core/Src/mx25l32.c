@@ -67,7 +67,7 @@ ErrorStatus mx25l32ReadBytes(uint32_t address, uint64_t size, uint8_t* where)
     return SUCCESS;
 }
 
-ErrorStatus mx25l32Write256(uint32_t address, uint8_t* data)
+ErrorStatus mx25l32Write256(uint32_t address, uint8_t const* data)
 {
     const uint8_t addressH = (address >> 16) & 0xFF;
     const uint8_t addressM = (address >> 8)  & 0xFF;
