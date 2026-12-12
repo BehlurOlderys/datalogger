@@ -1,0 +1,74 @@
+name: Unit Tests & Coverage
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+
+jobs:
+  ceedling-tests:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+
+      - name: Set up Ruby
+        uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '3.2'
+
+      - name: Install Ceedling, GCC 14, and latest gcovr
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y gcc-14 pipx
+          sudo update-alternatives --install /usr/bin/gcc gcc /usr/bin/gcc-14 100
+          sudo update-alternatives --install /usr/bin/gcov gcov /usr/bin/gcov-14 100
+          pipx install gcovr
+          echo "$HOME/.local/bin" >> $GITHUB_PATH
+          gem install ceedling
+
+      - name: Run Unit Tests with Coverage
+        working-directory: dataloggerv2mx/stm32/tests/unit
+        run: ceedling gcov:all
+
+      - name: Publish Instant Coverage Summary
+        working-directory: dataloggerv2mx/stm32/tests/unit
+        run: |
+          echo "## Code Coverage (including MC/DC)" >> $GITHUB_STEP_SUMMARY
+          python3 -c '
+          import re
+          from html.parser import HTMLParser
+
+          class TextExtractor(HTMLParser):
+              def __init__(self):
+                  super().__init__()
+                  self.tokens = []
+              def handle_data(self, data):
+                  t = data.strip()
+                  if t:
+                      self.tokens.append(t)
+
+          p = TextExtractor()
+          p.feed(open("build/artifacts/gcov/gcovr/GcovCoverageResults.html").read())
+          txt = " ".join(p.tokens)
+
+          # Extract overall totals
+          m = re.search(r"Lines:\s*(\d+\s*/\s*\d+\s*[\d.]+%).*?Branches:\s*(\d+\s*/\s*\d+\s*[\d.]+%).*?Conditions:\s*(\d+\s*/\s*\d+\s*[\d.]+%).*?Functions:\s*(\d+\s*/\s*\d+\s*[\d.]+%)", txt)
+          if m:
+              print(f"**Total** — **Lines:** {m.group(1)} | **Branches:** {m.group(2)} | **Conditions (MC/DC):** {m.group(3)} | **Functions:** {m.group(4)}\n")
+
+          # Extract per-file rows
+          print("| File | Lines | Branches | Conditions | Functions |")
+          print("| :--- | :---: | :---: | :---: | :---: |")
+          pattern = re.compile(r"([\w.-]+\.[ch])\s+(\d+\s*/\s*\d+\s*[\d.]+%)\s+(\d+\s*/\s*\d+\s*[\d.]+%)\s+(\d+\s*/\s*\d+\s*[\d.]+%)\s+(\d+\s*/\s*\d+\s*[\d.]+%)")
+          for row in pattern.findall(txt):
+              print(f"| `{row[0]}` | {row[1]} | {row[2]} | {row[3]} | {row[4]} |")
+          ' >> $GITHUB_STEP_SUMMARY
+
+      - name: Upload Coverage Report
+        uses: actions/upload-artifact@v7
+        with:
+          name: coverage-report
+          path: dataloggerv2mx/stm32/tests/unit/build/artifacts/gcov/gcovr/
