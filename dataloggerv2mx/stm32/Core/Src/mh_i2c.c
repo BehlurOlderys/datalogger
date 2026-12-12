@@ -6,6 +6,7 @@
  */
 
 #include "stm32c0xx_ll_i2c.h"
+#include <stdint.h>
 
 void readI2C(uint8_t addr, uint8_t reg, uint8_t* where, uint8_t size)
 {

@@ -1,5 +1,4 @@
 #include "base.h"
-#include "stm32c0xx.h"
 
 void uintToAscii(uint64_t val, char* buf, uint8_t size){
     for (; size>0; --size){
@@ -35,12 +34,4 @@ void addressToHex(uint32_t address, char str[11])
     byteToHex((uint8_t)((address >> 16) & 0xFF), (char*)(&str[4]));
     byteToHex((uint8_t)((address >> 8)  & 0xFF), (char*)(&str[6]));
     byteToHex((uint8_t)((address)       & 0xFF), (char*)(&str[8]));
-}
-
-void delay1ms(void) {
-    SysTick->LOAD = 12000 - 1;
-    SysTick->VAL = 0;
-    SysTick->CTRL = SysTick_CTRL_CLKSOURCE_Msk | SysTick_CTRL_ENABLE_Msk;
-    while (!(SysTick->CTRL & SysTick_CTRL_COUNTFLAG_Msk));
-    SysTick->CTRL = 0;
 }

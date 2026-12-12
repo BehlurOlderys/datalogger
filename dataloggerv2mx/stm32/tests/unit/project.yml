@@ -56,7 +56,7 @@
   :enabled:
     #- beep                           # beeps when finished, so you don't waste time waiting for ceedling
     - module_generator                # handy for quickly creating source, header, and test templates
-    #- gcov                           # test coverage using gcov. Requires gcc, gcov, and a coverage analyzer like gcovr
+    - gcov                           # test coverage using gcov. Requires gcc, gcov, and a coverage analyzer like gcovr
     #- cppcheck                       # static analysis using cppcheck. Requires cppcheck to be installed
     #- valgrind                       # memory analysis using valgrind. Requires valgrind to be installed (Linux only)
     #- sanitize                       # ASan, UBSan, and leak checks. Requires a compiler with sanitizers (Linux or macOS)
@@ -103,20 +103,25 @@
     - +:test/**
     - -:test/support
   :source:
-    - ../../Core/Src/**
+    - +:../../Core/Src/**
   :include:
     - ../../Core/Inc/** # In simple projects, this entry often duplicates :source
+    - test/support/**  
   :support:
     - test/support
+    
   :libraries: []
 
 # You can even specify specific files to add or remove from your test
 # and release collections. Usually it's better to use paths and let
 # Ceedling do the work for you!
 :files:
-  :test: []
-  :source: []
-
+  :source:
+    - -:../../Core/Src/system_stm32c0xx.c
+    - -:../../Core/Src/stm32c0xx_it.c
+    - -:../../Core/Src/syscalls.c
+    - -:../../Core/Src/sysmem.c
+    - -:../../Core/Src/main.c
 # Compilation symbols to be injected into builds
 # See documentation for advanced options:
 #  - Test name matchers for different symbols per test executable build
@@ -240,39 +245,16 @@
 :gcov:
   :summaries: TRUE                # Enable simple coverage summaries to console after tests
   :report_task: FALSE             # Disabled dedicated report generation task (this enables automatic report generation)
+  :untested_sources: :compile     # Compiles untested files so they appear in the HTML report with 0% coverage
   :utilities:
     - gcovr           # Use gcovr to create the specified reports (default).
-    #- ReportGenerator # Use ReportGenerator to create the specified reports.
-  :reports: # Specify one or more reports to generate.
-    # Make an HTML summary report.
-    - HtmlBasic
-    # - HtmlDetailed
-    # - Text
-    # - Cobertura
-    # - SonarQube
-    # - JSON
-    # - HtmlInline
-    # - HtmlInlineAzure
-    # - HtmlInlineAzureDark
-    # - HtmlChart
-    # - MHtml
-    # - Badges
-    # - CsvSummary
-    # - Latex
-    # - LatexSummary
-    # - PngChart
-    # - TeamCitySummary
-    # - lcov
-    # - Xml
-    # - XmlSummary
+  :reports:
+    - HtmlDetailed
   :gcovr:
-    # :html_artifact_filename: TestCoverageReport.html
-    # :html_title: Test Coverage Report
-    :html_medium_threshold: 75
-    :html_high_threshold: 90
-    # :html_absolute_paths: TRUE
-    # :html_encoding: UTF-8
-
+    :report_root: ../..
+    :report_include: ../../Core/Src/.*
+    :html_medium_threshold: 95
+    :html_high_threshold: 100
 # :cppcheck:
 #   :reports:
 #     - text     # plain text report (default)

@@ -8,8 +8,8 @@
 #ifndef INC_LOGGER_H_
 #define INC_LOGGER_H_
 
-#include <stm32c031xx.h>
 #include <stm32c0xx_ll_usart.h>
+#include <stdint.h>
 
 void sendStringUart(char *str);
 void sendBytesUart(const void *data, uint16_t len);

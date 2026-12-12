@@ -8,4 +8,7 @@ typedef enum {
     SUCCESS = !ERROR
 } ErrorStatus;
 
+#define SysTick_CTRL_CLKSOURCE_Pos   2U
+#define SysTick_CTRL_CLKSOURCE_Msk   (1UL << SysTick_CTRL_CLKSOURCE_Pos)
+
 #endif  // STM32C0XX_H

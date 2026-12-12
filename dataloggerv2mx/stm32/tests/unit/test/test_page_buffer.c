@@ -22,7 +22,7 @@ void test_getFlashPage_wraps_around_after_full_buffer(void)
     {
         status = getFlashPage(&currentPage);
         TEST_ASSERT_EQUAL(SUCCESS, status);
-        TEST_ASSERT_NOT_EQUAL(firstPage, currentPage); // Adres musi być inny niż pierwszy
+        TEST_ASSERT_NOT_EQUAL(firstPage, currentPage);
     }
 
     status = getFlashPage(&currentPage);
