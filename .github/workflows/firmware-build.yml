@@ -1,0 +1,38 @@
+name: Firmware Build
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+
+jobs:
+  build-firmware:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+
+      - name: Install ARM GCC Toolchain
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y gcc-arm-none-eabi binutils-arm-none-eabi
+
+      - name: Build STM32 Firmware
+        working-directory: dataloggerv2mx/stm32/Debug
+        run: make -j$nproc --no-print-directory main-build
+
+      - name: Publish Flash & RAM Usage
+        working-directory: dataloggerv2mx/stm32/Debug
+        run: |
+          echo "## STM32C031 Memory Footprint" >> \$GITHUB_STEP_SUMMARY
+          echo '```text' >> \$GITHUB_STEP_SUMMARY
+          arm-none-eabi-size --format=berkeley dataloggerv2.elf >> $GITHUB_STEP_SUMMARY
+          echo '```' >> $GITHUB_STEP_SUMMARY
+
+      - name: Upload Firmware Artifact
+        uses: actions/upload-artifact@v7
+        with:
+          name: stm32-firmware
+          path: dataloggerv2mx/stm32/Debug/dataloggerv2.elf
