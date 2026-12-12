@@ -20,6 +20,7 @@ extern SPI_TypeDef mock_spi1;
 /* Function prototypes for CMock */
 uint32_t LL_SPI_IsActiveFlag_TXE(SPI_TypeDef *SPIx);
 uint32_t LL_SPI_IsActiveFlag_RXNE(SPI_TypeDef *SPIx);
+uint32_t LL_SPI_IsActiveFlag_BSY(SPI_TypeDef *SPIx);
 void LL_SPI_TransmitData8(SPI_TypeDef *SPIx, uint8_t TxData);
 uint8_t LL_SPI_ReceiveData8(SPI_TypeDef *SPIx);
 

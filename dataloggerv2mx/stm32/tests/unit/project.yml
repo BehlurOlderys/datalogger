@@ -136,18 +136,19 @@
   :use_test_definition: FALSE 
 
 # Configure additional command line flags provided to tools used in each build step
-# :flags:
-#   :release:
-#     :compile:         # Add '-Wall' and '--02' to compilation of all files in release target
-#       - -Wall
-#       - --O2
-#   :test:
-#     :compile:
-#       '(_|-)special': # Add '-pedantic' to compilation of all files in all test executables with '_special' or '-special' in their names
-#         - -pedantic
-#       '*':            # Add '-foo' to compilation of all files in all test executables
-#         - -foo
+:flags:
+  :gcov:
+    :compile:
+      - -fcondition-coverage
 
+:tools:
+  :gcov_compiler:
+    :executable: gcc-14
+  :gcov_linker:
+    :executable: gcc-14
+  :gcov_report:
+    :executable: gcov-14
+    
 # Configuration Options specific to CMock. See CMock docs for details
 :cmock:
   # Core configuration
@@ -251,6 +252,7 @@
   :reports:
     - HtmlDetailed
   :gcovr:
+    :gcov_executable: gcov-14
     :report_root: ../..
     :report_include: ../../Core/Src/.*
     :html_medium_threshold: 95
