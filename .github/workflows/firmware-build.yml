@@ -27,17 +27,17 @@ jobs:
       - name: Publish Flash & RAM Usage
         working-directory: dataloggerv2mx/stm32/Debug
         run: |
-          echo "## STM32C031K4 Memory Footprint" >> \$GITHUB_STEP_SUMMARY
+          echo "## STM32C031K4 Memory Footprint" >> $GITHUB_STEP_SUMMARY
           arm-none-eabi-size --format=berkeley dataloggerv2.elf | awk '
           NR==2 {
-            flash = \$1 + \$2
-            ram = \$2 + \$3
+            flash = $1 + $2
+            ram = $2 + $3
             flash_pct = (flash / 16384) * 100
             ram_pct = (ram / 6144) * 100
             print "| Memory Region | Used (Bytes) | Total (Bytes) | Usage % | Breakdown |"
             print "| :--- | :---: | :---: | :---: | :--- |"
-            printf "| **Flash** | %d B | 16,384 B | **%.1f%%** | `.text` (%d B) + `.data` (%d B) |\n", flash, flash_pct, \$1, \$2
-            printf "| **RAM** | %d B | 6,144 B | **%.1f%%** | `.data` (%d B) + `.bss` (%d B) |\n", ram, ram_pct, \$2, \$3
+            printf "| **Flash** | %d B | 16,384 B | **%.1f%%** | `.text` (%d B) + `.data` (%d B) |\n", flash, flash_pct, $1, $2
+            printf "| **RAM** | %d B | 6,144 B | **%.1f%%** | `.data` (%d B) + `.bss` (%d B) |\n", ram, ram_pct, $2, $3
           }' >> $GITHUB_STEP_SUMMARY
 
       - name: Upload Firmware Artifact
