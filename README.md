@@ -1,3 +1,7 @@
+[![Unit Tests & Coverage](https://github.com/BehlurOlderys/datalogger/actions/workflows/unit-tests.yml/badge.svg)](https://github.com/BehlurOlderys/datalogger/actions/workflows/unit-tests.yml)
+[![Firmware Build](https://github.com/BehlurOlderys/datalogger/actions/workflows/firmware-build.yml/badge.svg)](https://github.com/BehlurOlderys/datalogger/actions/workflows/firmware-build.yml)
+
+
 # Datalogger
 
 This project is a small, low-power flight logger for model rockets. The main idea is to build a compact device that can be powered by a small battery, installed in the rocket, switched on before launch, and then recovered after the flight for data analysis.
