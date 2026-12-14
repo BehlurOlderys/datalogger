@@ -76,3 +76,6 @@ Testing/
 
 #python venv:
 *.venv/
+
+#Cannot publish that:
+misra2012rules.txt
