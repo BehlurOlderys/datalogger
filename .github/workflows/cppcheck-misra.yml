@@ -1,0 +1,50 @@
+name: Cppcheck & MISRA C:2012
+
+on:
+  push:
+    branches: [ main, master, misra-ci ]
+  pull_request:
+    branches: [ main, master ]
+
+jobs:
+  static-analysis:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v6
+
+      - name: Install Cppcheck
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y cppcheck
+
+      - name: Run Cppcheck + MISRA
+        run: |
+          cppcheck --enable=all --addon=misra --language=c --std=c99 --platform=arm32-wchar_t4 -D__GNUC__\
+            --checkers-report=${PWD}/cppcheck.log \
+            --suppress=missingIncludeSystem \
+            --template="{file},{line},{severity},{id},{message}" \
+            -I ${PWD}/dataloggerv2mx/stm32/Core/Inc \
+            ${PWD}/dataloggerv2mx/stm32/Core/Src 2> raport_misra.csv || true
+
+      - name: Generate Job Summary
+        run: python3 .github/scripts/summarize_misra.py raport_misra.csv
+
+      - name: Update MISRA Badge Gist
+        if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+        uses: schneegans/dynamic-badges-action@v1.9.0
+        with:
+          auth: ${{ secrets.GIST_SECRET }}
+          gistID: YOUR_GIST_ID_HERE
+          filename: misra-badge.json
+          label: MISRA C:2012
+          message: ${{ env.BADGE_MESSAGE }}
+          color: ${{ env.BADGE_COLOR }}
+
+      - name: Upload CSV & Log as Artifacts
+        uses: actions/upload-artifact@v7
+        with:
+          name: misra-reports
+          path: |
+            raport_misra.csv
+            cppcheck.log
