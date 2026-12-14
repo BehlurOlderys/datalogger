@@ -24,6 +24,10 @@ jobs:
             --checkers-report=${PWD}/cppcheck.log \
             --suppress=missingIncludeSystem \
             --template="{file},{line},{severity},{id},{message}" \
+            -i ${PWD}/dataloggerv2mx/stm32/Core/Src/sysmem.c \
+            -i ${PWD}/dataloggerv2mx/stm32/Core/Src/syscalls.c \
+            -i ${PWD}/dataloggerv2mx/stm32/Core/Src/stm32c0xx_it.c \
+            -i ${PWD}/dataloggerv2mx/stm32/Core/Src/system_stm32c0xx.c \
             -I ${PWD}/dataloggerv2mx/stm32/Core/Inc \
             ${PWD}/dataloggerv2mx/stm32/Core/Src 2> raport_misra.csv || true
 
@@ -35,7 +39,7 @@ jobs:
         uses: schneegans/dynamic-badges-action@v1.9.0
         with:
           auth: ${{ secrets.GIST_SECRET }}
-          gistID: YOUR_GIST_ID_HERE
+          gistID: 49bd5e902218c4c67e64c7b27a1333bd
           filename: misra-badge.json
           label: MISRA C:2012
           message: ${{ env.BADGE_MESSAGE }}

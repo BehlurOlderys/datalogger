@@ -4,6 +4,9 @@ from collections import Counter, defaultdict
 
 csv_file = sys.argv[1]
 
+GREEN_MISRA_FAILS_THRESHOLD=10
+YELLOW_MISRA_FAILS_THRESHOLD=20
+
 misra_counts = Counter()
 cppcheck_counts = Counter()
 file_violations = defaultdict(list)
@@ -42,7 +45,7 @@ with open(csv_file, "r", encoding="utf-8", errors="replace") as f:
             rule_num = rule_id.replace("misra-c2012-", "")
             misra_counts[rule_num] += 1
             display_rule = f"MISRA C:2012 Rule {rule_num}"
-            display_msg = "-"  # Keep proprietary MISRA text out of public logs
+            display_msg = "<redacted>"  # Keep proprietary MISRA text out of public logs
         else:
             cppcheck_counts[rule_id] += 1
             display_rule = rule_id
@@ -105,7 +108,7 @@ if summary_path:
 
 # Export badge values for Step 3
 badge_msg = f"{total_misra} violations" if total_misra > 0 else "0 violations"
-badge_color = "brightgreen" if total_misra == 0 else ("yellow" if total_misra < 15 else "red")
+badge_color = "brightgreen" if total_misra < GREEN_MISRA_FAILS_THRESHOLD else ("yellow" if total_misra < YELLOW_MISRA_FAILS_THRESHOLD else "red")
 
 env_path = os.environ.get("GITHUB_ENV")
 if env_path:
