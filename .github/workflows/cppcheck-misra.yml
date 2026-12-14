@@ -30,6 +30,17 @@ jobs:
       - name: Generate Job Summary
         run: python3 .github/scripts/summarize_misra.py raport_misra.csv
 
+      - name: Update MISRA Badge Gist
+        if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+        uses: schneegans/dynamic-badges-action@v1.9.0
+        with:
+          auth: ${{ secrets.GIST_SECRET }}
+          gistID: YOUR_GIST_ID_HERE
+          filename: misra-badge.json
+          label: MISRA C:2012
+          message: ${{ env.BADGE_MESSAGE }}
+          color: ${{ env.BADGE_COLOR }}
+
       - name: Upload CSV & Log as Artifacts
         uses: actions/upload-artifact@v7
         with:
