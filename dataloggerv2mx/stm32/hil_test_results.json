@@ -1,0 +1,78 @@
+{
+  "timestamp_utc": "2026-12-15T23:20:00.356628+00:00",
+  "exit_status": 0,
+  "configuration": {
+    "target_mcu": "stm32c031k4ux",
+    "stm32_silicon_uid": "008500715230500720343859",
+    "debug_probe_uid": "0670FF303555483043192312",
+    "firmware_binary_sha256": "e4f34058eafe77fc",
+    "test_repo_git_sha": "2085f32",
+    "host_os": "Linux 6.8.0-155-generic",
+    "python_version": "3.12.3"
+  },
+  "tests": [
+    {
+      "test_id": "test_boot.py::test_boot_to_safe_within_20ms",
+      "requirements": [
+        "REQ-SYS-001"
+      ],
+      "outcome": "passed",
+      "duration_s": 0.1169,
+      "failure_reason": null
+    },
+    {
+      "test_id": "test_commands.py::test_command_I_returns_idle_mode",
+      "requirements": [
+        "REQ-TC-001"
+      ],
+      "outcome": "passed",
+      "duration_s": 1.0041,
+      "failure_reason": null
+    },
+    {
+      "test_id": "test_commands.py::test_command_T_returns_uart_txt_mode",
+      "requirements": [
+        "REQ-TC-002"
+      ],
+      "outcome": "passed",
+      "duration_s": 1.0041,
+      "failure_reason": null
+    },
+    {
+      "test_id": "test_commands.py::test_command_B_returns_uart_bin_mode",
+      "requirements": [
+        "REQ-TC-003"
+      ],
+      "outcome": "passed",
+      "duration_s": 1.0041,
+      "failure_reason": null
+    },
+    {
+      "test_id": "test_commands.py::test_command_L_sets_slow_measurement",
+      "requirements": [
+        "REQ-TC-004"
+      ],
+      "outcome": "passed",
+      "duration_s": 1.0034,
+      "failure_reason": null
+    },
+    {
+      "test_id": "test_commands.py::test_command_D_sets_debug_measurement",
+      "requirements": [
+        "REQ-TC-005"
+      ],
+      "outcome": "passed",
+      "duration_s": 1.0032,
+      "failure_reason": null
+    },
+    {
+      "test_id": "test_commands.py::test_command_O_turns_off_measurement",
+      "requirements": [
+        "REQ-TC-006"
+      ],
+      "outcome": "passed",
+      "duration_s": 1.0027,
+      "failure_reason": null
+    }
+  ]
+}

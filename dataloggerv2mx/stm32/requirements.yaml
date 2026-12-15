@@ -1,24 +1,32 @@
 - id: REQ-SYS-001
+  level: SRS
   text: "The OBC shall transition from MAIN_MODE_INITIAL to MAIN_MODE_IDLE mode within 20ms of power-on."
   verification_method: TEST
 - id: REQ-MEA-001
+  level: SRS
   text: "The OBC shall transition from MAIN_MODE_INITIAL to MAIN_MODE_ERROR mode within 20ms of power-on if BMP388 sensor fails to initialize"
   verification_method: TEST
 - id: REQ-TC-001
+  level: SRS
   text: "Upon receiving the 'I' telecommand over UART, the OBC shall change state to MAIN_MODE_IDLE and respond with 'MODE=IDLE\\r\\n' within 50ms."
   verification_method: TEST
 - id: REQ-TC-002
+  level: SRS
   text: "Upon receiving the 'T' telecommand over UART, the OBC shall change state to MAIN_MODE_UART_TXT and respond with 'MODE=UART_TXT\\r\\n' within 50ms."
   verification_method: TEST
 - id: REQ-TC-003
+  level: SRS
   text: "Upon receiving the 'B' telecommand over UART, the OBC  shall change state to MAIN_MODE_UART_BIN and respond with 'MODE=UART_BIN\\r\\n' within 50ms."
   verification_method: TEST
 - id: REQ-TC-004
+  level: SRS
   text: "Upon receiving the 'L' telecommand over UART, the OBC  shall change measurement mode to SLOW and respond with 'MEAS=48\\r\\n' within 50ms."
   verification_method: TEST
 - id: REQ-TC-005
+  level: SRS
   text: "Upon receiving the 'D' telecommand over UART, the OBC  shall change measurement mode to DEBUG and respond with 'MEAS=12\\r\\n' within 50ms."
   verification_method: TEST
 - id: REQ-TC-006
+  level: SRS
   text: "Upon receiving the 'O' telecommand over UART, the OBC  shall turn OFF measurement respond with 'MEAS=03\\r\\n' within 50ms."
   verification_method: TEST
