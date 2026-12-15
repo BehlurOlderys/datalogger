@@ -1,6 +1,7 @@
 [![Unit Tests & Coverage](https://github.com/BehlurOlderys/datalogger/actions/workflows/unit-tests.yml/badge.svg)](https://github.com/BehlurOlderys/datalogger/actions/workflows/unit-tests.yml)
 [![Firmware Build](https://github.com/BehlurOlderys/datalogger/actions/workflows/firmware-build.yml/badge.svg)](https://github.com/BehlurOlderys/datalogger/actions/workflows/firmware-build.yml)
 [![MISRA C:2012](https://img.shields.io/endpoint?url=https://gist.githubusercontent.com/BehlurOlderys/49bd5e902218c4c67e64c7b27a1333bd/raw/misra-badge.json)](https://github.com/BehlurOlderys/datalogger/actions/workflows/cppcheck-misra.yml)
+[![HIL Verification](https://img.shields.io/endpoint?url=https://BehlurOlderys.github.io/datalogger/badge.json&style=flat&logo=github)](https://BehlurOlderys.github.io/datalogger/)
 
 
 # Datalogger

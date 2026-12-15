@@ -1,8 +1,10 @@
-name: Deploy ECSS VCD to GitHub Pages
+name: Deploy VCD to GitHub Pages
 
 on:
   push:
-    branches: [main]
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
     paths:
       - "hil_test_results.json"
       - "requirements.yaml"
@@ -38,11 +40,12 @@ jobs:
         run: pip install pyyaml markdown
 
       - name: Generate VCD Markdown & Convert to HTML
-        working-directory: dataloggerv2mx/stm32/tests/hil/
+        working-directory: dataloggerv2mx/stm32/
         run: |
           python generate_vcd.py
           cat vcd_report.md >> $GITHUB_STEP_SUMMARY
           mkdir -p _site
+          cp badge.json _site/badge.json
           python -c '
           import markdown, pathlib
           md_text = pathlib.Path("vcd_report.md").read_text(encoding="utf-8")
@@ -51,7 +54,7 @@ jobs:
           <html lang="en">
           <head>
             <meta charset="utf-8">
-            <title>ECSS Verification Control Document</title>
+            <title>Verification Control Document</title>
             <link rel="stylesheet" href="https://cloudflare.com">
             <style>
               body {{ box-sizing: border-box; min-width: 200px; max-width: 1100px; margin: 0 auto; padding: 45px; }}
@@ -65,7 +68,7 @@ jobs:
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v5
         with:
-          path: "_site"
+          path: "dataloggerv2mx/stm32/_site"
 
       - name: Deploy to GitHub Pages
         id: deployment
