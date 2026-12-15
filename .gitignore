@@ -83,3 +83,8 @@ misra2012rules.txt
 # misc stuff
 dataloggerv2mx/stm32/.settings/
 
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+

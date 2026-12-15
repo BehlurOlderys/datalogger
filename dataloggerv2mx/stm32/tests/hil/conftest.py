@@ -7,6 +7,24 @@ SERIAL_PORT = "/dev/ttyACM0"
 BAUD_RATE = 921600
 TARGET_MCU = "stm32c031k4ux"
 
+@pytest.fixture
+def start_from_idle_state(uart):
+    uart.write(b"I")
+    start_time = time.perf_counter()
+    deadline = start_time + 0.5
+    received_lines = []
+    success = False
+
+    while time.perf_counter() < deadline:
+        line = uart.readline().decode("utf-8", errors="replace").strip()
+        if line and line == "MODE=IDLE":
+            success = True
+            break
+
+    assert success == True
+
+    yield
+
 
 @pytest.fixture(scope="session")
 def mcu():

@@ -197,9 +197,12 @@ static void logPageToUartTxt(FlashPage_t* page)
 
 static void finalizeAndLogPageToUartTxt()
 {
+    const uint8_t isMeasurementOn = (measurementMode & MEAS_MODE_ANY_ON) != 0;
     if (lastAddNewFrame != GET_NEW_FRAME_FULL)
     {
-        sendStringUart(".");
+        if (isMeasurementOn){
+            sendStringUart(".");
+        }
         return;
     }
     if (NULL == flashPagePtr)
@@ -287,6 +290,8 @@ void handleUartRx(){
         break;
     case 'I':
         mainMode = MAIN_MODE_IDLE;
+        currentDelay = 0;
+        measurementMode = MEAS_MODE_OFF;
         sendStringUart("\r\nMODE=IDLE\r\n");
         break;
     case 'J':
@@ -315,7 +320,7 @@ void handleUartRx(){
         sendStringUart("\r\nMODE=STORE\r\n");
         break;
     case 'O':
-        tryChangingMeasurementMode(MEAS_MODE_OFF, DELAY_MS_DEBUG);
+        tryChangingMeasurementMode(MEAS_MODE_OFF, 0);
         break;
     case 'D':
         tryChangingMeasurementMode(MEAS_MODE_DEBUG, DELAY_MS_DEBUG);
@@ -575,7 +580,7 @@ int main(void)
   if (MAIN_MODE_INITIAL == mainMode)
   {
       mainMode = MAIN_MODE_IDLE;
-      sendStringUart("MODE IDLE\r\n");
+      sendStringUart("MODE=IDLE\r\n");
   }
   LL_mDelay(10);
   /* USER CODE END 2 */
