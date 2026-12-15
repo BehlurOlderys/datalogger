@@ -1,7 +1,6 @@
 #include "bmp388.h"
 #include "mh_i2c.h"
 #include "base.h"
-#include "stm32c0xx.h"
 
 #define BMP388_ADDR            0xEC
 
@@ -37,20 +36,33 @@ static void bmp388ReadCoeffs(BMP388_Calib_t* calibration){
 
 static int32_t compensateTemperature(BMP388_Calib_t const* calibration, uint32_t raw_temp)
 {
+    uint64_t t64 = (uint64_t)raw_temp;
+    uint64_t A64 = (uint64_t)calibration->T1;
+    uint64_t B64 = (uint64_t)calibration->T2;
+    int64_t C64  = (int64_t)calibration->T3;
 
-    int64_t t64 = (int64_t)raw_temp;
-    int64_t A64 = (int64_t)(calibration->T1);
-    int64_t B64 = (int64_t)(calibration->T2);
-    int64_t C64 = (int64_t)(calibration->T3);
+    uint64_t term1_u = (t64 * B64) >> 8U;
+    uint64_t term2_u = A64 * B64;
 
-    int64_t sum_q22 = ((t64 * B64) >> 8)
-                      - (A64 * B64)
-                      + ((t64 * t64 * C64) >> 26)
-                      - ((C64 * A64 * t64) >> 17)
-                      + ((A64 * A64 * C64) >> 10);
+    uint64_t t64_sq  = t64 * t64;
+    int64_t term3_s  = ((int64_t)t64_sq * C64) / INT64_C(67108864); /* 2^26 */
 
-    calibrationTLin = sum_q22 >> 6;
-    return (int32_t)((sum_q22 * 100) >> 22);
+    int64_t term4a = (int64_t)A64;
+    int64_t term4b = (int64_t)t64;
+    int64_t term4_s = (C64 * term4a* term4b) / INT64_C(131072); /* 2^17 */
+    int64_t term5_s = term4a * term4a * C64 / INT64_C(1024); /* 2^10 */
+
+    int64_t sum_q22 = ((int64_t)term1_u - (int64_t)term2_u) + term3_s - term4_s + term5_s;
+
+//
+//    int64_t sum_q22 = ((t64 * B64) >> 8)
+//                      - (A64 * B64)
+//                      + ((t64 * t64 * C64) >> 26)
+//                      - ((C64 * A64 * t64) >> 17)
+//                      + ((A64 * A64 * C64) >> 10);
+
+    calibrationTLin = sum_q22 / INT64_C(64);
+    return (int32_t)((sum_q22 * 100) / INT64_C(4194304));
 }
 
 static uint32_t compensatePressure(BMP388_Calib_t const* calibration, uint32_t rawPressure)

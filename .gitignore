@@ -79,3 +79,7 @@ Testing/
 
 #Cannot publish that:
 misra2012rules.txt
+
+# misc stuff
+dataloggerv2mx/stm32/.settings/
+

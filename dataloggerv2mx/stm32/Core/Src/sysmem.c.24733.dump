@@ -1,0 +1,766 @@
+<?xml version="1.0"?>
+<dumps language="c">
+  <platform name="unix32" char_bit="8" short_bit="16" int_bit="32" long_bit="32" long_long_bit="64" float_bit="32" double_bit="64" long_double_bit="96" pointer_bit="32" wchar_t_bit="32" size_t_bit="32"/>
+<dump cfg="">
+  <standards>
+    <c version="c99"/>
+    <cpp version="c++26"/>
+  </standards>
+  <simplecpp-if-cond>
+    <if-cond file="/home/florian/workspace/datalogger/dataloggerv2mx/stm32/Core/Src/sysmem.c" line="81" column="2" E="0" result="0"/>
+  </simplecpp-if-cond>
+  <directivelist>
+    <directive file="/home/florian/workspace/datalogger/dataloggerv2mx/stm32/Core/Src/sysmem.c" linenr="24" str="#include &lt;errno.h&gt;">
+      <token column="1" str="#"/>
+      <token column="2" str="include"/>
+      <token column="10" str="&lt;errno.h&gt;"/>
+    </directive>
+    <directive file="/home/florian/workspace/datalogger/dataloggerv2mx/stm32/Core/Src/sysmem.c" linenr="25" str="#include &lt;stdint.h&gt;">
+      <token column="1" str="#"/>
+      <token column="2" str="include"/>
+      <token column="10" str="&lt;stdint.h&gt;"/>
+    </directive>
+    <directive file="/home/florian/workspace/datalogger/dataloggerv2mx/stm32/Core/Src/sysmem.c" linenr="26" str="#include &lt;stddef.h&gt;">
+      <token column="1" str="#"/>
+      <token column="2" str="include"/>
+      <token column="10" str="&lt;stddef.h&gt;"/>
+    </directive>
+    <directive file="/home/florian/workspace/datalogger/dataloggerv2mx/stm32/Core/Src/sysmem.c" linenr="81" str="#if defined(__PICOLIBC__)">
+      <token column="1" str="#"/>
+      <token column="2" str="if"/>
+      <token column="5" str="defined"/>
+      <token column="12" str="("/>
+      <token column="13" str="__PICOLIBC__"/>
+      <token column="25" str=")"/>
+    </directive>
+    <directive file="/home/florian/workspace/datalogger/dataloggerv2mx/stm32/Core/Src/sysmem.c" linenr="86" str="#endif">
+      <token column="1" str="#"/>
+      <token column="2" str="endif"/>
+    </directive>
+  </directivelist>
+  <tokenlist>
+    <token id="649f209c5250" file="/home/florian/workspace/datalogger/dataloggerv2mx/stm32/Core/Src/sysmem.c" linenr="31" column="1" str="static" scope="649f20a92880" type="name"/>
+    <token id="649f20770200" file="/home/florian/workspace/datalogger/dataloggerv2mx/stm32/Core/Src/sysmem.c" linenr="31" column="8" str="uint8_t" scope="649f20a92880" type="name"/>
+    <token id="649f209b3ed0" file="/home/florian/workspace/datalogger/dataloggerv2mx/stm32/Core/Src/sysmem.c" linenr="31" column="16" str="*" scope="649f20a92880" type="op" isArithmeticalOp="true"/>
+    <token id="649f206cb070" file="/home/florian/workspace/datalogger/dataloggerv2mx/stm32/Core/Src/sysmem.c" linenr="31" column="17" str="__sbrk_heap_end" scope="649f20a92880" type="name" varId="1" exprId="1" variable="649f20a50ae0" astParent="649f20a35180" valueType-type="char" valueType-sign="unsigned" valueType-pointer="1" valueType-reference="None"/>
+    <token id="649f20a35180" file="/home/florian/workspace/datalogger/dataloggerv2mx/stm32/Core/Src/sysmem.c" linenr="31" column="33" str="=" scope="649f20a92880" type="op" isAssignmentOp="true" values="649f20a81a30" astOperand1="649f206cb070" astOperand2="649f206bee60" valueType-type="char" valueType-sign="unsigned" valueType-pointer="1" valueType-reference="None"/>
+    <token id="649f206bee60" file="/home/florian/workspace/datalogger/dataloggerv2mx/stm32/Core/Src/sysmem.c" linenr="31" column="35" str="NULL" scope="649f20a92880" type="name" values="649f206c3810" astParent="649f20a35180"/>
+    <token id="649f20ac6bc0" file="/home/florian/workspace/datalogger/dataloggerv2mx/stm32/Core/Src/sysmem.c" linenr="31" column="39" str=";" scope="649f20a92880"/>
+    <token id="649f206cd000" file="/home/florian/workspace/datalogger/dataloggerv2mx/stm32/Core/Src/sysmem.c" linenr="54" column="1" str="void" scope="649f20a92880" type="name"/>
+    <token id="649f206a2ae0" file="/home/florian/workspace/datalogger/dataloggerv2mx/stm32/Core/Src/sysmem.c" linenr="54" column="6" str="*" scope="649f20a92880" type="op" isArithmeticalOp="true"/>
+    <token id="649f20769540" file="/home/florian/workspace/datalogger/dataloggerv2mx/stm32/Core/Src/sysmem.c" linenr="54" column="7" str="_sbrk" scope="649f20a92880" type="name" function="649f206b52d0"/>
+    <token id="649f20949ab0" file="/home/florian/workspace/datalogger/dataloggerv2mx/stm32/Core/Src/sysmem.c" linenr="54" column="12" str="(" scope="649f20a92880" link="649f20969340" valueType-type="void" valueType-bits="0" valueType-pointer="1" valueType-reference="None"/>
+    <token id="649f206c6f90" file="/home/florian/workspace/datalogger/dataloggerv2mx/stm32/Core/Src/sysmem.c" linenr="54" column="13" str="long" scope="649f20a92880" type="name" originalName="ptrdiff_t"/>
+    <token id="649f20a7c1d0" file="/home/florian/workspace/datalogger/dataloggerv2mx/stm32/Core/Src/sysmem.c" linenr="54" column="23" str="incr" scope="649f20a92880" type="name" varId="2" exprId="2" variable="649f20a0e020" valueType-type="long" valueType-sign="signed" valueType-reference="None" valueType-originalTypeName="ptrdiff_t"/>
+    <token id="649f20969340" file="/home/florian/workspace/datalogger/dataloggerv2mx/stm32/Core/Src/sysmem.c" linenr="54" column="27" str=")" scope="649f20a92880" link="649f20949ab0"/>
+    <token id="649f206fec90" file="/home/florian/workspace/datalogger/dataloggerv2mx/stm32/Core/Src/sysmem.c" linenr="55" column="1" str="{" scope="649f2077a550" link="649f20ad1cd0"/>
+    <token id="649f2094d030" file="/home/florian/workspace/datalogger/dataloggerv2mx/stm32/Core/Src/sysmem.c" linenr="56" column="3" str="extern" scope="649f2077a550" type="name"/>
+    <token id="649f2095e7c0" file="/home/florian/workspace/datalogger/dataloggerv2mx/stm32/Core/Src/sysmem.c" linenr="56" column="10" str="uint8_t" scope="649f2077a550" type="name"/>
+    <token id="649f20af2540" file="/home/florian/workspace/datalogger/dataloggerv2mx/stm32/Core/Src/sysmem.c" linenr="56" column="18" str="_end" scope="649f2077a550" type="name" varId="3" exprId="3" variable="649f206b6ee0" values="649f20a352b0" valueType-type="char" valueType-sign="unsigned" valueType-reference="None"/>
+    <token id="649f208d5f90" file="/home/florian/workspace/datalogger/dataloggerv2mx/stm32/Core/Src/sysmem.c" linenr="56" column="22" str=";" scope="649f2077a550"/>
+    <token id="649f206acb50" file="/home/florian/workspace/datalogger/dataloggerv2mx/stm32/Core/Src/sysmem.c" linenr="57" column="3" str="extern" scope="649f2077a550" type="name"/>
+    <token id="649f206a2e80" file="/home/florian/workspace/datalogger/dataloggerv2mx/stm32/Core/Src/sysmem.c" linenr="57" column="10" str="uint8_t" scope="649f2077a550" type="name"/>
+    <token id="649f20987240" file="/home/florian/workspace/datalogger/dataloggerv2mx/stm32/Core/Src/sysmem.c" linenr="57" column="18" str="_estack" scope="649f2077a550" type="name" varId="4" exprId="4" variable="649f2069f850" values="649f206aa480" valueType-type="char" valueType-sign="unsigned" valueType-reference="None"/>
+    <token id="649f20682200" file="/home/florian/workspace/datalogger/dataloggerv2mx/stm32/Core/Src/sysmem.c" linenr="57" column="25" str=";" scope="649f2077a550"/>
+    <token id="649f20a3a320" file="/home/florian/workspace/datalogger/dataloggerv2mx/stm32/Core/Src/sysmem.c" linenr="58" column="3" str="extern" scope="649f2077a550" type="name"/>
+    <token id="649f206cdb40" file="/home/florian/workspace/datalogger/dataloggerv2mx/stm32/Core/Src/sysmem.c" linenr="58" column="10" str="uint32_t" scope="649f2077a550" type="name"/>
+    <token id="649f20a3c390" file="/home/florian/workspace/datalogger/dataloggerv2mx/stm32/Core/Src/sysmem.c" linenr="58" column="19" str="_Min_Stack_Size" scope="649f2077a550" type="name" varId="5" exprId="5" variable="649f20677a30" values="649f209c6030" valueType-type="int" valueType-sign="unsigned" valueType-reference="None"/>
+    <token id="649f20904f30" file="/home/florian/workspace/datalogger/dataloggerv2mx/stm32/Core/Src/sysmem.c" linenr="58" column="34" str=";" scope="649f2077a550"/>
+    <token id="649f208d52f0" file="/home/florian/workspace/datalogger/dataloggerv2mx/stm32/Core/Src/sysmem.c" linenr="59" column="3" str="const" scope="649f2077a550" type="name"/>
+    <token id="649f2068dba0" file="/home/florian/workspace/datalogger/dataloggerv2mx/stm32/Core/Src/sysmem.c" linenr="59" column="9" str="uint32_t" scope="649f2077a550" type="name"/>
+    <token id="649f206a17e0" file="/home/florian/workspace/datalogger/dataloggerv2mx/stm32/Core/Src/sysmem.c" linenr="59" column="18" str="stack_limit" scope="649f2077a550" type="name" varId="6" exprId="6" variable="649f207a2fe0" values="649f206b1a00" astParent="649f206fe5d0" valueType-type="int" valueType-sign="unsigned" valueType-constness="1" valueType-reference="None"/>
+    <token id="649f206fe5d0" file="/home/florian/workspace/datalogger/dataloggerv2mx/stm32/Core/Src/sysmem.c" linenr="59" column="30" str="=" scope="649f2077a550" type="op" isAssignmentOp="true" exprId="1073741840" values="649f2094bb50" astOperand1="649f206a17e0" astOperand2="649f20a50a20" valueType-type="int" valueType-sign="unsigned" valueType-constness="1" valueType-reference="None"/>
+    <token id="649f206ee620" file="/home/florian/workspace/datalogger/dataloggerv2mx/stm32/Core/Src/sysmem.c" linenr="59" column="32" str="(" scope="649f2077a550" isCast="true" link="649f20688d70" exprId="1073741836" values="649f2067a450" astParent="649f20a50a20" astOperand1="649f20905850" valueType-type="int" valueType-sign="unsigned" valueType-bits="0" valueType-reference="None"/>
+    <token id="649f206a18d0" file="/home/florian/workspace/datalogger/dataloggerv2mx/stm32/Core/Src/sysmem.c" linenr="59" column="33" str="uint32_t" scope="649f2077a550" type="name"/>
+    <token id="649f20688d70" file="/home/florian/workspace/datalogger/dataloggerv2mx/stm32/Core/Src/sysmem.c" linenr="59" column="41" str=")" scope="649f2077a550" link="649f206ee620"/>
+    <token id="649f20905850" file="/home/florian/workspace/datalogger/dataloggerv2mx/stm32/Core/Src/sysmem.c" linenr="59" column="42" str="&amp;" scope="649f2077a550" type="op" exprId="1073741835" values="649f20949640" astParent="649f206ee620" astOperand1="649f2094cac0" valueType-type="char" valueType-sign="unsigned" valueType-pointer="1" valueType-reference="None"/>
+    <token id="649f2094cac0" file="/home/florian/workspace/datalogger/dataloggerv2mx/stm32/Core/Src/sysmem.c" linenr="59" column="43" str="_estack" scope="649f2077a550" type="name" varId="4" exprId="4" variable="649f2069f850" values="649f206b6120" astParent="649f20905850" valueType-type="char" valueType-sign="unsigned" valueType-reference="None"/>
+    <token id="649f20a50a20" file="/home/florian/workspace/datalogger/dataloggerv2mx/stm32/Core/Src/sysmem.c" linenr="59" column="51" str="-" scope="649f2077a550" type="op" isArithmeticalOp="true" exprId="1073741839" values="649f206b6140" astParent="649f206fe5d0" astOperand1="649f206ee620" astOperand2="649f208d6bf0" valueType-type="int" valueType-sign="unsigned" valueType-bits="0" valueType-reference="None"/>
+    <token id="649f208d6bf0" file="/home/florian/workspace/datalogger/dataloggerv2mx/stm32/Core/Src/sysmem.c" linenr="59" column="53" str="(" scope="649f2077a550" isCast="true" link="649f206b7660" exprId="1073741838" values="649f206cf650" astParent="649f20a50a20" astOperand1="649f206b73a0" valueType-type="int" valueType-sign="unsigned" valueType-bits="0" valueType-reference="None"/>
+    <token id="649f20a0fd60" file="/home/florian/workspace/datalogger/dataloggerv2mx/stm32/Core/Src/sysmem.c" linenr="59" column="54" str="uint32_t" scope="649f2077a550" type="name"/>
+    <token id="649f206b7660" file="/home/florian/workspace/datalogger/dataloggerv2mx/stm32/Core/Src/sysmem.c" linenr="59" column="62" str=")" scope="649f2077a550" link="649f208d6bf0"/>
+    <token id="649f206b73a0" file="/home/florian/workspace/datalogger/dataloggerv2mx/stm32/Core/Src/sysmem.c" linenr="59" column="63" str="&amp;" scope="649f2077a550" type="op" exprId="1073741837" values="649f206c3980" astParent="649f208d6bf0" astOperand1="649f206eee00" valueType-type="int" valueType-sign="unsigned" valueType-pointer="1" valueType-reference="None"/>
+    <token id="649f206eee00" file="/home/florian/workspace/datalogger/dataloggerv2mx/stm32/Core/Src/sysmem.c" linenr="59" column="64" str="_Min_Stack_Size" scope="649f2077a550" type="name" varId="5" exprId="5" variable="649f20677a30" values="649f20a0fb60" astParent="649f206b73a0" valueType-type="int" valueType-sign="unsigned" valueType-reference="None"/>
+    <token id="649f2067bc90" file="/home/florian/workspace/datalogger/dataloggerv2mx/stm32/Core/Src/sysmem.c" linenr="59" column="79" str=";" scope="649f2077a550"/>
+    <token id="649f20a0ece0" file="/home/florian/workspace/datalogger/dataloggerv2mx/stm32/Core/Src/sysmem.c" linenr="60" column="3" str="const" scope="649f2077a550" type="name"/>
+    <token id="649f20a522e0" file="/home/florian/workspace/datalogger/dataloggerv2mx/stm32/Core/Src/sysmem.c" linenr="60" column="9" str="uint8_t" scope="649f2077a550" type="name"/>
+    <token id="649f20969060" file="/home/florian/workspace/datalogger/dataloggerv2mx/stm32/Core/Src/sysmem.c" linenr="60" column="17" str="*" scope="649f2077a550" type="op" isArithmeticalOp="true"/>
+    <token id="649f2068fb60" file="/home/florian/workspace/datalogger/dataloggerv2mx/stm32/Core/Src/sysmem.c" linenr="60" column="18" str="max_heap" scope="649f2077a550" type="name" varId="7" exprId="7" variable="649f206d2270" valueType-type="char" valueType-sign="unsigned" valueType-pointer="1" valueType-constness="1" valueType-reference="None"/>
+    <token id="649f209691d0" file="/home/florian/workspace/datalogger/dataloggerv2mx/stm32/Core/Src/sysmem.c" linenr="60" column="27" str=";" scope="649f2077a550" isSplittedVarDeclEq="true"/>
+    <token id="649f20a82230" file="/home/florian/workspace/datalogger/dataloggerv2mx/stm32/Core/Src/sysmem.c" linenr="60" column="18" str="max_heap" scope="649f2077a550" type="name" varId="7" exprId="7" variable="649f206d2270" astParent="649f20a81510" valueType-type="char" valueType-sign="unsigned" valueType-pointer="1" valueType-constness="1" valueType-reference="None"/>
+    <token id="649f20a81510" file="/home/florian/workspace/datalogger/dataloggerv2mx/stm32/Core/Src/sysmem.c" linenr="60" column="27" str="=" scope="649f2077a550" type="op" isAssignmentOp="true" exprId="1073741842" values="649f20688df0" astOperand1="649f20a82230" astOperand2="649f20a55590" valueType-type="char" valueType-sign="unsigned" valueType-pointer="1" valueType-constness="1" valueType-reference="None"/>
+    <token id="649f20a55590" file="/home/florian/workspace/datalogger/dataloggerv2mx/stm32/Core/Src/sysmem.c" linenr="60" column="29" str="(" scope="649f2077a550" isCast="true" link="649f20a0d160" exprId="1073741841" values="649f209ac0b0" astParent="649f20a81510" astOperand1="649f206a2d70" valueType-type="char" valueType-sign="unsigned" valueType-bits="0" valueType-pointer="1" valueType-reference="None"/>
+    <token id="649f20a556d0" file="/home/florian/workspace/datalogger/dataloggerv2mx/stm32/Core/Src/sysmem.c" linenr="60" column="30" str="uint8_t" scope="649f2077a550" type="name"/>
+    <token id="649f206866d0" file="/home/florian/workspace/datalogger/dataloggerv2mx/stm32/Core/Src/sysmem.c" linenr="60" column="38" str="*" scope="649f2077a550" type="op" isArithmeticalOp="true"/>
+    <token id="649f20a0d160" file="/home/florian/workspace/datalogger/dataloggerv2mx/stm32/Core/Src/sysmem.c" linenr="60" column="39" str=")" scope="649f2077a550" link="649f20a55590"/>
+    <token id="649f206a2d70" file="/home/florian/workspace/datalogger/dataloggerv2mx/stm32/Core/Src/sysmem.c" linenr="60" column="40" str="stack_limit" scope="649f2077a550" type="name" varId="6" exprId="6" variable="649f207a2fe0" values="649f208d5370" astParent="649f20a55590" valueType-type="int" valueType-sign="unsigned" valueType-constness="1" valueType-reference="None"/>
+    <token id="649f20a52de0" file="/home/florian/workspace/datalogger/dataloggerv2mx/stm32/Core/Src/sysmem.c" linenr="60" column="51" str=";" scope="649f2077a550"/>
+    <token id="649f206b68a0" file="/home/florian/workspace/datalogger/dataloggerv2mx/stm32/Core/Src/sysmem.c" linenr="61" column="3" str="uint8_t" scope="649f2077a550" type="name"/>
+    <token id="649f20ace130" file="/home/florian/workspace/datalogger/dataloggerv2mx/stm32/Core/Src/sysmem.c" linenr="61" column="11" str="*" scope="649f2077a550" type="op" isArithmeticalOp="true"/>
+    <token id="649f20a35230" file="/home/florian/workspace/datalogger/dataloggerv2mx/stm32/Core/Src/sysmem.c" linenr="61" column="12" str="prev_heap_end" scope="649f2077a550" type="name" varId="8" exprId="8" variable="649f206ffd70" valueType-type="char" valueType-sign="unsigned" valueType-pointer="1" valueType-reference="None"/>
+    <token id="649f206aa400" file="/home/florian/workspace/datalogger/dataloggerv2mx/stm32/Core/Src/sysmem.c" linenr="61" column="25" str=";" scope="649f2077a550"/>
+    <token id="649f20770100" file="/home/florian/workspace/datalogger/dataloggerv2mx/stm32/Core/Src/sysmem.c" linenr="64" column="3" str="if" scope="649f2077a550" type="name" astParent="649f206abae0"/>
+    <token id="649f206abae0" file="/home/florian/workspace/datalogger/dataloggerv2mx/stm32/Core/Src/sysmem.c" linenr="64" column="6" str="(" scope="649f2077a550" link="649f206b2fc0" astOperand1="649f20770100" astOperand2="649f20960510"/>
+    <token id="649f20692820" file="/home/florian/workspace/datalogger/dataloggerv2mx/stm32/Core/Src/sysmem.c" linenr="64" column="7" str="NULL" scope="649f2077a550" type="name" exprId="1073741843" values="649f208da050" astParent="649f20960510"/>
+    <token id="649f20960510" file="/home/florian/workspace/datalogger/dataloggerv2mx/stm32/Core/Src/sysmem.c" linenr="64" column="12" str="==" scope="649f2077a550" type="op" isComparisonOp="true" exprId="1073741844" values="649f20a3a120" astParent="649f206abae0" astOperand1="649f20692820" astOperand2="649f20ad33d0" valueType-type="bool" valueType-bits="0" valueType-reference="None"/>
+    <token id="649f20ad33d0" file="/home/florian/workspace/datalogger/dataloggerv2mx/stm32/Core/Src/sysmem.c" linenr="64" column="15" str="__sbrk_heap_end" scope="649f2077a550" type="name" varId="1" exprId="1" variable="649f20a50ae0" astParent="649f20960510" valueType-type="char" valueType-sign="unsigned" valueType-pointer="1" valueType-reference="None"/>
+    <token id="649f206b2fc0" file="/home/florian/workspace/datalogger/dataloggerv2mx/stm32/Core/Src/sysmem.c" linenr="64" column="30" str=")" scope="649f2077a550" link="649f206abae0"/>
+    <token id="649f20a0e4a0" file="/home/florian/workspace/datalogger/dataloggerv2mx/stm32/Core/Src/sysmem.c" linenr="65" column="3" str="{" scope="649f2067be10" link="649f209b3d70"/>
+    <token id="649f208d6650" file="/home/florian/workspace/datalogger/dataloggerv2mx/stm32/Core/Src/sysmem.c" linenr="66" column="5" str="__sbrk_heap_end" scope="649f2067be10" type="name" varId="1" exprId="1" variable="649f20a50ae0" astParent="649f20a0bb60" valueType-type="char" valueType-sign="unsigned" valueType-pointer="1" valueType-reference="None"/>
+    <token id="649f20a0bb60" file="/home/florian/workspace/datalogger/dataloggerv2mx/stm32/Core/Src/sysmem.c" linenr="66" column="21" str="=" scope="649f2067be10" type="op" isAssignmentOp="true" exprId="1073741846" values="649f2095c810" astOperand1="649f208d6650" astOperand2="649f206f9450" valueType-type="char" valueType-sign="unsigned" valueType-pointer="1" valueType-reference="None"/>
+    <token id="649f206f9450" file="/home/florian/workspace/datalogger/dataloggerv2mx/stm32/Core/Src/sysmem.c" linenr="66" column="23" str="&amp;" scope="649f2067be10" type="op" exprId="1073741845" values="649f20677a90" astParent="649f20a0bb60" astOperand1="649f206ccc50" valueType-type="char" valueType-sign="unsigned" valueType-pointer="1" valueType-reference="None"/>
+    <token id="649f206ccc50" file="/home/florian/workspace/datalogger/dataloggerv2mx/stm32/Core/Src/sysmem.c" linenr="66" column="24" str="_end" scope="649f2067be10" type="name" varId="3" exprId="3" variable="649f206b6ee0" values="649f206aa6c0" astParent="649f206f9450" valueType-type="char" valueType-sign="unsigned" valueType-reference="None"/>
+    <token id="649f206998b0" file="/home/florian/workspace/datalogger/dataloggerv2mx/stm32/Core/Src/sysmem.c" linenr="66" column="28" str=";" scope="649f2067be10"/>
+    <token id="649f209b3d70" file="/home/florian/workspace/datalogger/dataloggerv2mx/stm32/Core/Src/sysmem.c" linenr="67" column="3" str="}" scope="649f2067be10" link="649f20a0e4a0"/>
+    <token id="649f20a50ce0" file="/home/florian/workspace/datalogger/dataloggerv2mx/stm32/Core/Src/sysmem.c" linenr="70" column="3" str="if" scope="649f2077a550" type="name" astParent="649f20a10020"/>
+    <token id="649f20a10020" file="/home/florian/workspace/datalogger/dataloggerv2mx/stm32/Core/Src/sysmem.c" linenr="70" column="6" str="(" scope="649f2077a550" link="649f208d7460" astOperand1="649f20a50ce0" astOperand2="649f206d29c0"/>
+    <token id="649f208d7da0" file="/home/florian/workspace/datalogger/dataloggerv2mx/stm32/Core/Src/sysmem.c" linenr="70" column="7" str="__sbrk_heap_end" scope="649f2077a550" type="name" varId="1" exprId="1" variable="649f20a50ae0" values="649f20980de0" astParent="649f206b7be0" valueType-type="char" valueType-sign="unsigned" valueType-pointer="1" valueType-reference="None"/>
+    <token id="649f206b7be0" file="/home/florian/workspace/datalogger/dataloggerv2mx/stm32/Core/Src/sysmem.c" linenr="70" column="23" str="+" scope="649f2077a550" type="op" isArithmeticalOp="true" exprId="1073741847" values="649f20a57e70" astParent="649f206d29c0" astOperand1="649f208d7da0" astOperand2="649f2094c3d0" valueType-type="char" valueType-sign="unsigned" valueType-pointer="1" valueType-reference="None"/>
+    <token id="649f2094c3d0" file="/home/florian/workspace/datalogger/dataloggerv2mx/stm32/Core/Src/sysmem.c" linenr="70" column="25" str="incr" scope="649f2077a550" type="name" varId="2" exprId="2" variable="649f20a0e020" astParent="649f206b7be0" valueType-type="long" valueType-sign="signed" valueType-reference="None" valueType-originalTypeName="ptrdiff_t"/>
+    <token id="649f206d29c0" file="/home/florian/workspace/datalogger/dataloggerv2mx/stm32/Core/Src/sysmem.c" linenr="70" column="30" str="&gt;" scope="649f2077a550" type="op" isComparisonOp="true" exprId="1073741848" values="649f206aa6a0" astParent="649f20a10020" astOperand1="649f206b7be0" astOperand2="649f206c40c0" valueType-type="bool" valueType-bits="0" valueType-reference="None"/>
+    <token id="649f206c40c0" file="/home/florian/workspace/datalogger/dataloggerv2mx/stm32/Core/Src/sysmem.c" linenr="70" column="32" str="max_heap" scope="649f2077a550" type="name" varId="7" exprId="7" variable="649f206d2270" values="649f206b5120" astParent="649f206d29c0" valueType-type="char" valueType-sign="unsigned" valueType-pointer="1" valueType-constness="1" valueType-reference="None"/>
+    <token id="649f208d7460" file="/home/florian/workspace/datalogger/dataloggerv2mx/stm32/Core/Src/sysmem.c" linenr="70" column="40" str=")" scope="649f2077a550" link="649f20a10020"/>
+    <token id="649f2068ff50" file="/home/florian/workspace/datalogger/dataloggerv2mx/stm32/Core/Src/sysmem.c" linenr="71" column="3" str="{" scope="649f20a34d10" link="649f206bca80"/>
+    <token id="649f206a7b70" file="/home/florian/workspace/datalogger/dataloggerv2mx/stm32/Core/Src/sysmem.c" linenr="72" column="5" str="errno" scope="649f20a34d10" type="name" exprId="1073741833" astParent="649f206a7bf0"/>
+    <token id="649f206a7bf0" file="/home/florian/workspace/datalogger/dataloggerv2mx/stm32/Core/Src/sysmem.c" linenr="72" column="11" str="=" scope="649f20a34d10" type="op" isAssignmentOp="true" astOperand1="649f206a7b70" astOperand2="649f206a7c70"/>
+    <token id="649f206a7c70" file="/home/florian/workspace/datalogger/dataloggerv2mx/stm32/Core/Src/sysmem.c" linenr="72" column="13" str="ENOMEM" scope="649f20a34d10" type="name" exprId="1073741834" astParent="649f206a7bf0"/>
+    <token id="649f206f0830" file="/home/florian/workspace/datalogger/dataloggerv2mx/stm32/Core/Src/sysmem.c" linenr="72" column="19" str=";" scope="649f20a34d10"/>
+    <token id="649f206a05b0" file="/home/florian/workspace/datalogger/dataloggerv2mx/stm32/Core/Src/sysmem.c" linenr="73" column="5" str="return" scope="649f20a34d10" type="name" astOperand1="649f206a0630" valueType-type="void" valueType-bits="0" valueType-pointer="1" valueType-reference="None"/>
+    <token id="649f206a0630" file="/home/florian/workspace/datalogger/dataloggerv2mx/stm32/Core/Src/sysmem.c" linenr="73" column="12" str="(" scope="649f20a34d10" isCast="true" link="649f2099d390" exprId="1073741851" values="649f206ff3e0" astParent="649f206a05b0" astOperand1="649f2099d410" valueType-type="void" valueType-bits="0" valueType-pointer="1" valueType-reference="None"/>
+    <token id="649f206a06b0" file="/home/florian/workspace/datalogger/dataloggerv2mx/stm32/Core/Src/sysmem.c" linenr="73" column="13" str="void" scope="649f20a34d10" type="name"/>
+    <token id="649f206b5370" file="/home/florian/workspace/datalogger/dataloggerv2mx/stm32/Core/Src/sysmem.c" linenr="73" column="18" str="*" scope="649f20a34d10" type="op" isArithmeticalOp="true"/>
+    <token id="649f2099d390" file="/home/florian/workspace/datalogger/dataloggerv2mx/stm32/Core/Src/sysmem.c" linenr="73" column="19" str=")" scope="649f20a34d10" link="649f206a0630"/>
+    <token id="649f2099d410" file="/home/florian/workspace/datalogger/dataloggerv2mx/stm32/Core/Src/sysmem.c" linenr="73" column="20" str="-" scope="649f20a34d10" type="op" isArithmeticalOp="true" exprId="1073741850" values="649f2067ac60" astParent="649f206a0630" astOperand1="649f2099d490" valueType-type="int" valueType-sign="signed" valueType-bits="0" valueType-reference="None"/>
+    <token id="649f2099d490" file="/home/florian/workspace/datalogger/dataloggerv2mx/stm32/Core/Src/sysmem.c" linenr="73" column="21" str="1" scope="649f20a34d10" type="number" isInt="true" values="649f206f0670" astParent="649f2099d410" valueType-type="int" valueType-sign="signed" valueType-bits="0" valueType-reference="None"/>
+    <token id="649f206cded0" file="/home/florian/workspace/datalogger/dataloggerv2mx/stm32/Core/Src/sysmem.c" linenr="73" column="22" str=";" scope="649f20a34d10"/>
+    <token id="649f206bca80" file="/home/florian/workspace/datalogger/dataloggerv2mx/stm32/Core/Src/sysmem.c" linenr="74" column="3" str="}" scope="649f20a34d10" link="649f2068ff50"/>
+    <token id="649f206bcb00" file="/home/florian/workspace/datalogger/dataloggerv2mx/stm32/Core/Src/sysmem.c" linenr="76" column="3" str="prev_heap_end" scope="649f2077a550" type="name" varId="8" exprId="8" variable="649f206ffd70" astParent="649f206bcb80" valueType-type="char" valueType-sign="unsigned" valueType-pointer="1" valueType-reference="None"/>
+    <token id="649f206bcb80" file="/home/florian/workspace/datalogger/dataloggerv2mx/stm32/Core/Src/sysmem.c" linenr="76" column="17" str="=" scope="649f2077a550" type="op" isAssignmentOp="true" exprId="1073741852" values="649f20abe910" astOperand1="649f206bcb00" astOperand2="649f206bd190" valueType-type="char" valueType-sign="unsigned" valueType-pointer="1" valueType-reference="None"/>
+    <token id="649f206bd190" file="/home/florian/workspace/datalogger/dataloggerv2mx/stm32/Core/Src/sysmem.c" linenr="76" column="19" str="__sbrk_heap_end" scope="649f2077a550" type="name" varId="1" exprId="1" variable="649f20a50ae0" values="649f206bb630" astParent="649f206bcb80" valueType-type="char" valueType-sign="unsigned" valueType-pointer="1" valueType-reference="None"/>
+    <token id="649f206d22d0" file="/home/florian/workspace/datalogger/dataloggerv2mx/stm32/Core/Src/sysmem.c" linenr="76" column="34" str=";" scope="649f2077a550"/>
+    <token id="649f20a98030" file="/home/florian/workspace/datalogger/dataloggerv2mx/stm32/Core/Src/sysmem.c" linenr="77" column="3" str="__sbrk_heap_end" scope="649f2077a550" type="name" varId="1" exprId="1" variable="649f20a50ae0" astParent="649f207a8250" valueType-type="char" valueType-sign="unsigned" valueType-pointer="1" valueType-reference="None"/>
+    <token id="649f207a8250" file="/home/florian/workspace/datalogger/dataloggerv2mx/stm32/Core/Src/sysmem.c" linenr="77" column="19" str="+=" scope="649f2077a550" type="op" isAssignmentOp="true" exprId="1073741853" astOperand1="649f20a98030" astOperand2="649f206b5950" valueType-type="char" valueType-sign="unsigned" valueType-pointer="1" valueType-reference="None"/>
+    <token id="649f206b5950" file="/home/florian/workspace/datalogger/dataloggerv2mx/stm32/Core/Src/sysmem.c" linenr="77" column="22" str="incr" scope="649f2077a550" type="name" varId="2" exprId="2" variable="649f20a0e020" astParent="649f207a8250" valueType-type="long" valueType-sign="signed" valueType-reference="None" valueType-originalTypeName="ptrdiff_t"/>
+    <token id="649f20a3dc10" file="/home/florian/workspace/datalogger/dataloggerv2mx/stm32/Core/Src/sysmem.c" linenr="77" column="26" str=";" scope="649f2077a550"/>
+    <token id="649f20a82050" file="/home/florian/workspace/datalogger/dataloggerv2mx/stm32/Core/Src/sysmem.c" linenr="79" column="3" str="return" scope="649f2077a550" type="name" astOperand1="649f209c5460" valueType-type="void" valueType-bits="0" valueType-pointer="1" valueType-reference="None"/>
+    <token id="649f209c5460" file="/home/florian/workspace/datalogger/dataloggerv2mx/stm32/Core/Src/sysmem.c" linenr="79" column="10" str="(" scope="649f2077a550" isCast="true" link="649f20a58660" exprId="1073741854" values="649f2095bd00" astParent="649f20a82050" astOperand1="649f20a98340" valueType-type="void" valueType-bits="0" valueType-pointer="1" valueType-reference="None"/>
+    <token id="649f20a82f50" file="/home/florian/workspace/datalogger/dataloggerv2mx/stm32/Core/Src/sysmem.c" linenr="79" column="11" str="void" scope="649f2077a550" type="name"/>
+    <token id="649f209c5700" file="/home/florian/workspace/datalogger/dataloggerv2mx/stm32/Core/Src/sysmem.c" linenr="79" column="16" str="*" scope="649f2077a550" type="op" isArithmeticalOp="true"/>
+    <token id="649f20a58660" file="/home/florian/workspace/datalogger/dataloggerv2mx/stm32/Core/Src/sysmem.c" linenr="79" column="17" str=")" scope="649f2077a550" link="649f209c5460"/>
+    <token id="649f20a98340" file="/home/florian/workspace/datalogger/dataloggerv2mx/stm32/Core/Src/sysmem.c" linenr="79" column="18" str="prev_heap_end" scope="649f2077a550" type="name" varId="8" exprId="8" variable="649f206ffd70" values="649f20a7fa70" astParent="649f209c5460" valueType-type="char" valueType-sign="unsigned" valueType-pointer="1" valueType-reference="None"/>
+    <token id="649f20a7db20" file="/home/florian/workspace/datalogger/dataloggerv2mx/stm32/Core/Src/sysmem.c" linenr="79" column="31" str=";" scope="649f2077a550"/>
+    <token id="649f20ad1cd0" file="/home/florian/workspace/datalogger/dataloggerv2mx/stm32/Core/Src/sysmem.c" linenr="80" column="1" str="}" scope="649f2077a550" link="649f206fec90"/>
+  </tokenlist>
+  <scopes>
+    <scope id="649f20a92880" type="Global">
+      <functionList>
+        <function id="649f206b52d0" token="649f20769540" tokenDef="649f20769540" name="_sbrk" type="Function" access="Public">
+          <arg nr="1" variable="649f20a0e020"/>
+        </function>
+      </functionList>
+      <varlist>
+        <var id="649f20a50ae0"/>
+      </varlist>
+    </scope>
+    <scope id="649f2077a550" type="Function" className="_sbrk" classDef="649f20769540" bodyStart="649f206fec90" bodyEnd="649f20ad1cd0" nestedIn="649f20a92880" function="649f206b52d0">
+      <varlist>
+        <var id="649f206b6ee0"/>
+        <var id="649f2069f850"/>
+        <var id="649f20677a30"/>
+        <var id="649f207a2fe0"/>
+        <var id="649f206d2270"/>
+        <var id="649f206ffd70"/>
+      </varlist>
+    </scope>
+    <scope id="649f2067be10" type="If" classDef="649f20770100" bodyStart="649f20a0e4a0" bodyEnd="649f209b3d70" nestedIn="649f2077a550"/>
+    <scope id="649f20a34d10" type="If" classDef="649f20a50ce0" bodyStart="649f2068ff50" bodyEnd="649f206bca80" nestedIn="649f2077a550"/>
+  </scopes>
+  <variables>
+    <var id="649f20677a30" nameToken="649f20a3c390" typeStartToken="649f206cdb40" typeEndToken="649f206cdb40" access="Local" scope="649f2077a550" constness="0" volatileness="0" isArray="false" isClass="false" isConst="false" isExtern="true" isPointer="false" isReference="false" isStatic="false" isVolatile="false"/>
+    <var id="649f2069f850" nameToken="649f20987240" typeStartToken="649f206a2e80" typeEndToken="649f206a2e80" access="Local" scope="649f2077a550" constness="0" volatileness="0" isArray="false" isClass="false" isConst="false" isExtern="true" isPointer="false" isReference="false" isStatic="false" isVolatile="false"/>
+    <var id="649f206b6ee0" nameToken="649f20af2540" typeStartToken="649f2095e7c0" typeEndToken="649f2095e7c0" access="Local" scope="649f2077a550" constness="0" volatileness="0" isArray="false" isClass="false" isConst="false" isExtern="true" isPointer="false" isReference="false" isStatic="false" isVolatile="false"/>
+    <var id="649f206d2270" nameToken="649f2068fb60" typeStartToken="649f20a522e0" typeEndToken="649f20969060" access="Local" scope="649f2077a550" constness="1" volatileness="0" isArray="false" isClass="false" isConst="false" isExtern="false" isPointer="true" isReference="false" isStatic="false" isVolatile="false"/>
+    <var id="649f206ffd70" nameToken="649f20a35230" typeStartToken="649f206b68a0" typeEndToken="649f20ace130" access="Local" scope="649f2077a550" constness="0" volatileness="0" isArray="false" isClass="false" isConst="false" isExtern="false" isPointer="true" isReference="false" isStatic="false" isVolatile="false"/>
+    <var id="649f207a2fe0" nameToken="649f206a17e0" typeStartToken="649f2068dba0" typeEndToken="649f2068dba0" access="Local" scope="649f2077a550" constness="1" volatileness="0" isArray="false" isClass="false" isConst="true" isExtern="false" isPointer="false" isReference="false" isStatic="false" isVolatile="false"/>
+    <var id="649f20a0e020" nameToken="649f20a7c1d0" typeStartToken="649f206c6f90" typeEndToken="649f206c6f90" access="Argument" scope="649f2077a550" constness="0" volatileness="0" isArray="false" isClass="false" isConst="false" isExtern="false" isPointer="false" isReference="false" isStatic="false" isVolatile="false"/>
+    <var id="649f20a50ae0" nameToken="649f206cb070" typeStartToken="649f20770200" typeEndToken="649f209b3ed0" access="Global" scope="649f20a92880" constness="0" volatileness="0" isArray="false" isClass="false" isConst="false" isExtern="false" isPointer="true" isReference="false" isStatic="true" isVolatile="false"/>
+  </variables>
+  <valueflow>
+    <values id="649f20a81a30">
+      <value intvalue="0" bound="Point" known="true" path="0"/>
+    </values>
+    <values id="649f206c3810">
+      <value intvalue="0" bound="Point" known="true" path="0"/>
+    </values>
+    <values id="649f20a352b0">
+      <value intvalue="-1" bound="Upper" impossible="true" path="0"/>
+    </values>
+    <values id="649f206aa480">
+      <value intvalue="-1" bound="Upper" impossible="true" path="0"/>
+    </values>
+    <values id="649f209c6030">
+      <value intvalue="-1" bound="Upper" impossible="true" path="0"/>
+    </values>
+    <values id="649f206b1a00">
+      <value intvalue="-1" bound="Upper" impossible="true" path="0"/>
+    </values>
+    <values id="649f2094bb50">
+      <value intvalue="-1" bound="Upper" impossible="true" path="0"/>
+    </values>
+    <values id="649f2067a450">
+      <value lifetime="649f2094cac0" lifetime-scope="Local" lifetime-kind="Address" bound="Point" possible="true" path="0"/>
+      <value intvalue="0" bound="Upper" impossible="true" path="0"/>
+    </values>
+    <values id="649f20949640">
+      <value lifetime="649f2094cac0" lifetime-scope="Local" lifetime-kind="Address" bound="Point" possible="true" path="0"/>
+      <value intvalue="0" bound="Point" impossible="true" path="0"/>
+    </values>
+    <values id="649f206b6120">
+      <value intvalue="-1" bound="Upper" impossible="true" path="0"/>
+    </values>
+    <values id="649f206b6140">
+      <value intvalue="-1" bound="Upper" impossible="true" path="0"/>
+    </values>
+    <values id="649f206cf650">
+      <value lifetime="649f206eee00" lifetime-scope="Local" lifetime-kind="Address" bound="Point" possible="true" path="0"/>
+      <value intvalue="0" bound="Upper" impossible="true" path="0"/>
+    </values>
+    <values id="649f206c3980">
+      <value lifetime="649f206eee00" lifetime-scope="Local" lifetime-kind="Address" bound="Point" possible="true" path="0"/>
+      <value intvalue="0" bound="Point" impossible="true" path="0"/>
+    </values>
+    <values id="649f20a0fb60">
+      <value intvalue="-1" bound="Upper" impossible="true" path="0"/>
+    </values>
+    <values id="649f20688df0">
+      <value symbolic="649f20a50a20" symbolic-delta="0" bound="Point" known="true" path="0"/>
+      <value intvalue="-1" bound="Upper" impossible="true" path="0"/>
+    </values>
+    <values id="649f209ac0b0">
+      <value symbolic="649f20a50a20" symbolic-delta="0" bound="Point" known="true" path="0"/>
+      <value intvalue="-1" bound="Upper" impossible="true" path="0"/>
+    </values>
+    <values id="649f208d5370">
+      <value symbolic="649f20a50a20" symbolic-delta="0" bound="Point" known="true" path="0"/>
+      <value intvalue="-1" bound="Upper" impossible="true" path="0"/>
+    </values>
+    <values id="649f208da050">
+      <value intvalue="0" bound="Point" known="true" path="0"/>
+    </values>
+    <values id="649f20a3a120">
+      <value intvalue="-1" bound="Upper" impossible="true" path="0"/>
+      <value intvalue="2" bound="Lower" impossible="true" path="0"/>
+    </values>
+    <values id="649f2095c810">
+      <value tokvalue="649f206f9450" bound="Point" possible="true" path="0"/>
+      <value lifetime="649f206ccc50" lifetime-scope="Local" lifetime-kind="Address" bound="Point" possible="true" path="0"/>
+      <value intvalue="0" bound="Point" impossible="true" path="0"/>
+    </values>
+    <values id="649f20677a90">
+      <value tokvalue="649f206f9450" bound="Point" possible="true" path="0"/>
+      <value lifetime="649f206ccc50" lifetime-scope="Local" lifetime-kind="Address" bound="Point" possible="true" path="0"/>
+      <value intvalue="0" bound="Point" impossible="true" path="0"/>
+    </values>
+    <values id="649f206aa6c0">
+      <value intvalue="-1" bound="Upper" impossible="true" path="0"/>
+    </values>
+    <values id="649f20980de0">
+      <value lifetime="649f206ccc50" lifetime-scope="Local" lifetime-kind="Address" bound="Point" possible="true" path="0"/>
+      <value tokvalue="649f206f9450" bound="Point" possible="true" path="0"/>
+    </values>
+    <values id="649f20a57e70">
+      <value lifetime="649f206ccc50" lifetime-scope="Local" lifetime-kind="Address" bound="Point" possible="true" path="0"/>
+    </values>
+    <values id="649f206aa6a0">
+      <value intvalue="-1" bound="Upper" impossible="true" path="0"/>
+      <value intvalue="2" bound="Lower" impossible="true" path="0"/>
+    </values>
+    <values id="649f206b5120">
+      <value symbolic="649f20a55590" symbolic-delta="0" bound="Point" known="true" path="0"/>
+      <value intvalue="-1" bound="Upper" impossible="true" path="0"/>
+      <value symbolic="649f20a50a20" symbolic-delta="0" bound="Point" known="true" path="0"/>
+    </values>
+    <values id="649f206ff3e0">
+      <value intvalue="-1" bound="Point" known="true" path="0"/>
+    </values>
+    <values id="649f2067ac60">
+      <value intvalue="-1" bound="Point" known="true" path="0"/>
+    </values>
+    <values id="649f206f0670">
+      <value intvalue="1" bound="Point" known="true" path="0"/>
+    </values>
+    <values id="649f20abe910">
+      <value lifetime="649f206ccc50" lifetime-scope="Local" lifetime-kind="Address" bound="Point" possible="true" path="0"/>
+    </values>
+    <values id="649f206bb630">
+      <value lifetime="649f206ccc50" lifetime-scope="Local" lifetime-kind="Address" bound="Point" possible="true" path="0"/>
+    </values>
+    <values id="649f2095bd00">
+      <value lifetime="649f206ccc50" lifetime-scope="Local" lifetime-kind="Address" bound="Point" possible="true" path="0"/>
+    </values>
+    <values id="649f20a7fa70">
+      <value lifetime="649f206ccc50" lifetime-scope="Local" lifetime-kind="Address" bound="Point" possible="true" path="0"/>
+    </values>
+  </valueflow>
+</dump>
+<dump cfg="__PICOLIBC__=__PICOLIBC__">
+  <standards>
+    <c version="c99"/>
+    <cpp version="c++26"/>
+  </standards>
+  <simplecpp-if-cond>
+    <if-cond file="/home/florian/workspace/datalogger/dataloggerv2mx/stm32/Core/Src/sysmem.c" line="81" column="2" E="1" result="1"/>
+  </simplecpp-if-cond>
+  <directivelist>
+    <directive file="/home/florian/workspace/datalogger/dataloggerv2mx/stm32/Core/Src/sysmem.c" linenr="24" str="#include &lt;errno.h&gt;">
+      <token column="1" str="#"/>
+      <token column="2" str="include"/>
+      <token column="10" str="&lt;errno.h&gt;"/>
+    </directive>
+    <directive file="/home/florian/workspace/datalogger/dataloggerv2mx/stm32/Core/Src/sysmem.c" linenr="25" str="#include &lt;stdint.h&gt;">
+      <token column="1" str="#"/>
+      <token column="2" str="include"/>
+      <token column="10" str="&lt;stdint.h&gt;"/>
+    </directive>
+    <directive file="/home/florian/workspace/datalogger/dataloggerv2mx/stm32/Core/Src/sysmem.c" linenr="26" str="#include &lt;stddef.h&gt;">
+      <token column="1" str="#"/>
+      <token column="2" str="include"/>
+      <token column="10" str="&lt;stddef.h&gt;"/>
+    </directive>
+    <directive file="/home/florian/workspace/datalogger/dataloggerv2mx/stm32/Core/Src/sysmem.c" linenr="81" str="#if defined(__PICOLIBC__)">
+      <token column="1" str="#"/>
+      <token column="2" str="if"/>
+      <token column="5" str="defined"/>
+      <token column="12" str="("/>
+      <token column="13" str="__PICOLIBC__"/>
+      <token column="25" str=")"/>
+    </directive>
+    <directive file="/home/florian/workspace/datalogger/dataloggerv2mx/stm32/Core/Src/sysmem.c" linenr="86" str="#endif">
+      <token column="1" str="#"/>
+      <token column="2" str="endif"/>
+    </directive>
+  </directivelist>
+  <tokenlist>
+    <token id="649f20a51600" file="/home/florian/workspace/datalogger/dataloggerv2mx/stm32/Core/Src/sysmem.c" linenr="31" column="1" str="static" scope="649f2094aeb0" type="name"/>
+    <token id="649f20a52940" file="/home/florian/workspace/datalogger/dataloggerv2mx/stm32/Core/Src/sysmem.c" linenr="31" column="8" str="uint8_t" scope="649f2094aeb0" type="name"/>
+    <token id="649f20a91560" file="/home/florian/workspace/datalogger/dataloggerv2mx/stm32/Core/Src/sysmem.c" linenr="31" column="16" str="*" scope="649f2094aeb0" type="op" isArithmeticalOp="true"/>
+    <token id="649f20a0c740" file="/home/florian/workspace/datalogger/dataloggerv2mx/stm32/Core/Src/sysmem.c" linenr="31" column="17" str="__sbrk_heap_end" scope="649f2094aeb0" type="name" varId="1" exprId="1" variable="649f20a0e020" astParent="649f206b1a20" valueType-type="char" valueType-sign="unsigned" valueType-pointer="1" valueType-reference="None"/>
+    <token id="649f206b1a20" file="/home/florian/workspace/datalogger/dataloggerv2mx/stm32/Core/Src/sysmem.c" linenr="31" column="33" str="=" scope="649f2094aeb0" type="op" isAssignmentOp="true" values="649f20a10540" astOperand1="649f20a0c740" astOperand2="649f20a0f080" valueType-type="char" valueType-sign="unsigned" valueType-pointer="1" valueType-reference="None"/>
+    <token id="649f20a0f080" file="/home/florian/workspace/datalogger/dataloggerv2mx/stm32/Core/Src/sysmem.c" linenr="31" column="35" str="NULL" scope="649f2094aeb0" type="name" values="649f20690060" astParent="649f206b1a20"/>
+    <token id="649f206b1cf0" file="/home/florian/workspace/datalogger/dataloggerv2mx/stm32/Core/Src/sysmem.c" linenr="31" column="39" str=";" scope="649f2094aeb0"/>
+    <token id="649f20ad1cd0" file="/home/florian/workspace/datalogger/dataloggerv2mx/stm32/Core/Src/sysmem.c" linenr="54" column="1" str="void" scope="649f2094aeb0" type="name"/>
+    <token id="649f20a82050" file="/home/florian/workspace/datalogger/dataloggerv2mx/stm32/Core/Src/sysmem.c" linenr="54" column="6" str="*" scope="649f2094aeb0" type="op" isArithmeticalOp="true"/>
+    <token id="649f209c5460" file="/home/florian/workspace/datalogger/dataloggerv2mx/stm32/Core/Src/sysmem.c" linenr="54" column="7" str="_sbrk" scope="649f2094aeb0" type="name" function="649f208d8e90"/>
+    <token id="649f20a82f50" file="/home/florian/workspace/datalogger/dataloggerv2mx/stm32/Core/Src/sysmem.c" linenr="54" column="12" str="(" scope="649f2094aeb0" link="649f20a98340" valueType-type="void" valueType-bits="0" valueType-pointer="1" valueType-reference="None"/>
+    <token id="649f209c5700" file="/home/florian/workspace/datalogger/dataloggerv2mx/stm32/Core/Src/sysmem.c" linenr="54" column="13" str="long" scope="649f2094aeb0" type="name" originalName="ptrdiff_t"/>
+    <token id="649f20a58660" file="/home/florian/workspace/datalogger/dataloggerv2mx/stm32/Core/Src/sysmem.c" linenr="54" column="23" str="incr" scope="649f2094aeb0" type="name" varId="2" exprId="2" variable="649f20a53420" valueType-type="long" valueType-sign="signed" valueType-reference="None" valueType-originalTypeName="ptrdiff_t"/>
+    <token id="649f20a98340" file="/home/florian/workspace/datalogger/dataloggerv2mx/stm32/Core/Src/sysmem.c" linenr="54" column="27" str=")" scope="649f2094aeb0" link="649f20a82f50"/>
+    <token id="649f20a7db20" file="/home/florian/workspace/datalogger/dataloggerv2mx/stm32/Core/Src/sysmem.c" linenr="55" column="1" str="{" scope="649f2094b080" link="649f20a7c1d0"/>
+    <token id="649f20a3dc10" file="/home/florian/workspace/datalogger/dataloggerv2mx/stm32/Core/Src/sysmem.c" linenr="56" column="3" str="extern" scope="649f2094b080" type="name"/>
+    <token id="649f206bca80" file="/home/florian/workspace/datalogger/dataloggerv2mx/stm32/Core/Src/sysmem.c" linenr="56" column="10" str="uint8_t" scope="649f2094b080" type="name"/>
+    <token id="649f206bcb00" file="/home/florian/workspace/datalogger/dataloggerv2mx/stm32/Core/Src/sysmem.c" linenr="56" column="18" str="_end" scope="649f2094b080" type="name" varId="3" exprId="3" variable="649f20a50ae0" values="649f207aaf50" valueType-type="char" valueType-sign="unsigned" valueType-reference="None"/>
+    <token id="649f206bd190" file="/home/florian/workspace/datalogger/dataloggerv2mx/stm32/Core/Src/sysmem.c" linenr="56" column="22" str=";" scope="649f2094b080"/>
+    <token id="649f206d22d0" file="/home/florian/workspace/datalogger/dataloggerv2mx/stm32/Core/Src/sysmem.c" linenr="57" column="3" str="extern" scope="649f2094b080" type="name"/>
+    <token id="649f20a98030" file="/home/florian/workspace/datalogger/dataloggerv2mx/stm32/Core/Src/sysmem.c" linenr="57" column="10" str="uint8_t" scope="649f2094b080" type="name"/>
+    <token id="649f207a8250" file="/home/florian/workspace/datalogger/dataloggerv2mx/stm32/Core/Src/sysmem.c" linenr="57" column="18" str="_estack" scope="649f2094b080" type="name" varId="4" exprId="4" variable="649f206b66e0" values="649f2094a4e0" valueType-type="char" valueType-sign="unsigned" valueType-reference="None"/>
+    <token id="649f206b5950" file="/home/florian/workspace/datalogger/dataloggerv2mx/stm32/Core/Src/sysmem.c" linenr="57" column="25" str=";" scope="649f2094b080"/>
+    <token id="649f206cded0" file="/home/florian/workspace/datalogger/dataloggerv2mx/stm32/Core/Src/sysmem.c" linenr="58" column="3" str="extern" scope="649f2094b080" type="name"/>
+    <token id="649f206a7bf0" file="/home/florian/workspace/datalogger/dataloggerv2mx/stm32/Core/Src/sysmem.c" linenr="58" column="10" str="uint32_t" scope="649f2094b080" type="name"/>
+    <token id="649f206f0830" file="/home/florian/workspace/datalogger/dataloggerv2mx/stm32/Core/Src/sysmem.c" linenr="58" column="19" str="_Min_Stack_Size" scope="649f2094b080" type="name" varId="5" exprId="5" variable="649f208d6cb0" values="649f20acb920" valueType-type="int" valueType-sign="unsigned" valueType-reference="None"/>
+    <token id="649f206a05b0" file="/home/florian/workspace/datalogger/dataloggerv2mx/stm32/Core/Src/sysmem.c" linenr="58" column="34" str=";" scope="649f2094b080"/>
+    <token id="649f206a0630" file="/home/florian/workspace/datalogger/dataloggerv2mx/stm32/Core/Src/sysmem.c" linenr="59" column="3" str="const" scope="649f2094b080" type="name"/>
+    <token id="649f206b5370" file="/home/florian/workspace/datalogger/dataloggerv2mx/stm32/Core/Src/sysmem.c" linenr="59" column="9" str="uint32_t" scope="649f2094b080" type="name"/>
+    <token id="649f2099d390" file="/home/florian/workspace/datalogger/dataloggerv2mx/stm32/Core/Src/sysmem.c" linenr="59" column="18" str="stack_limit" scope="649f2094b080" type="name" varId="6" exprId="6" variable="649f20a0d4f0" values="649f20a811f0" astParent="649f2099d410" valueType-type="int" valueType-sign="unsigned" valueType-constness="1" valueType-reference="None"/>
+    <token id="649f2099d410" file="/home/florian/workspace/datalogger/dataloggerv2mx/stm32/Core/Src/sysmem.c" linenr="59" column="30" str="=" scope="649f2094b080" type="op" isAssignmentOp="true" exprId="1073741840" values="649f20a7d080" astOperand1="649f2099d390" astOperand2="649f206c40c0" valueType-type="int" valueType-sign="unsigned" valueType-constness="1" valueType-reference="None"/>
+    <token id="649f206a7b70" file="/home/florian/workspace/datalogger/dataloggerv2mx/stm32/Core/Src/sysmem.c" linenr="59" column="32" str="(" scope="649f2094b080" isCast="true" link="649f2094c3d0" exprId="1073741836" values="649f20af3270" astParent="649f206c40c0" astOperand1="649f206d29c0" valueType-type="int" valueType-sign="unsigned" valueType-bits="0" valueType-reference="None"/>
+    <token id="649f206b7be0" file="/home/florian/workspace/datalogger/dataloggerv2mx/stm32/Core/Src/sysmem.c" linenr="59" column="33" str="uint32_t" scope="649f2094b080" type="name"/>
+    <token id="649f2094c3d0" file="/home/florian/workspace/datalogger/dataloggerv2mx/stm32/Core/Src/sysmem.c" linenr="59" column="41" str=")" scope="649f2094b080" link="649f206a7b70"/>
+    <token id="649f206d29c0" file="/home/florian/workspace/datalogger/dataloggerv2mx/stm32/Core/Src/sysmem.c" linenr="59" column="42" str="&amp;" scope="649f2094b080" type="op" exprId="1073741835" values="649f206a8450" astParent="649f206a7b70" astOperand1="649f206d1070" valueType-type="char" valueType-sign="unsigned" valueType-pointer="1" valueType-reference="None"/>
+    <token id="649f206d1070" file="/home/florian/workspace/datalogger/dataloggerv2mx/stm32/Core/Src/sysmem.c" linenr="59" column="43" str="_estack" scope="649f2094b080" type="name" varId="4" exprId="4" variable="649f206b66e0" values="649f20ad6b30" astParent="649f206d29c0" valueType-type="char" valueType-sign="unsigned" valueType-reference="None"/>
+    <token id="649f206c40c0" file="/home/florian/workspace/datalogger/dataloggerv2mx/stm32/Core/Src/sysmem.c" linenr="59" column="51" str="-" scope="649f2094b080" type="op" isArithmeticalOp="true" exprId="1073741839" values="649f206b4560" astParent="649f2099d410" astOperand1="649f206a7b70" astOperand2="649f208d7460" valueType-type="int" valueType-sign="unsigned" valueType-bits="0" valueType-reference="None"/>
+    <token id="649f208d7460" file="/home/florian/workspace/datalogger/dataloggerv2mx/stm32/Core/Src/sysmem.c" linenr="59" column="53" str="(" scope="649f2094b080" isCast="true" link="649f208d7da0" exprId="1073741838" values="649f20675ad0" astParent="649f206c40c0" astOperand1="649f20a0bb60" valueType-type="int" valueType-sign="unsigned" valueType-bits="0" valueType-reference="None"/>
+    <token id="649f2068ff50" file="/home/florian/workspace/datalogger/dataloggerv2mx/stm32/Core/Src/sysmem.c" linenr="59" column="54" str="uint32_t" scope="649f2094b080" type="name"/>
+    <token id="649f208d7da0" file="/home/florian/workspace/datalogger/dataloggerv2mx/stm32/Core/Src/sysmem.c" linenr="59" column="62" str=")" scope="649f2094b080" link="649f208d7460"/>
+    <token id="649f20a0bb60" file="/home/florian/workspace/datalogger/dataloggerv2mx/stm32/Core/Src/sysmem.c" linenr="59" column="63" str="&amp;" scope="649f2094b080" type="op" exprId="1073741837" values="649f2067ac60" astParent="649f208d7460" astOperand1="649f206f9450" valueType-type="int" valueType-sign="unsigned" valueType-pointer="1" valueType-reference="None"/>
+    <token id="649f206f9450" file="/home/florian/workspace/datalogger/dataloggerv2mx/stm32/Core/Src/sysmem.c" linenr="59" column="64" str="_Min_Stack_Size" scope="649f2094b080" type="name" varId="5" exprId="5" variable="649f208d6cb0" values="649f206bd480" astParent="649f20a0bb60" valueType-type="int" valueType-sign="unsigned" valueType-reference="None"/>
+    <token id="649f206ccc50" file="/home/florian/workspace/datalogger/dataloggerv2mx/stm32/Core/Src/sysmem.c" linenr="59" column="79" str=";" scope="649f2094b080"/>
+    <token id="649f206998b0" file="/home/florian/workspace/datalogger/dataloggerv2mx/stm32/Core/Src/sysmem.c" linenr="60" column="3" str="const" scope="649f2094b080" type="name"/>
+    <token id="649f209b3d70" file="/home/florian/workspace/datalogger/dataloggerv2mx/stm32/Core/Src/sysmem.c" linenr="60" column="9" str="uint8_t" scope="649f2094b080" type="name"/>
+    <token id="649f20a50ce0" file="/home/florian/workspace/datalogger/dataloggerv2mx/stm32/Core/Src/sysmem.c" linenr="60" column="17" str="*" scope="649f2094b080" type="op" isArithmeticalOp="true"/>
+    <token id="649f20a10020" file="/home/florian/workspace/datalogger/dataloggerv2mx/stm32/Core/Src/sysmem.c" linenr="60" column="18" str="max_heap" scope="649f2094b080" type="name" varId="7" exprId="7" variable="649f206b4df0" valueType-type="char" valueType-sign="unsigned" valueType-pointer="1" valueType-constness="1" valueType-reference="None"/>
+    <token id="649f208d6650" file="/home/florian/workspace/datalogger/dataloggerv2mx/stm32/Core/Src/sysmem.c" linenr="60" column="27" str=";" scope="649f2094b080" isSplittedVarDeclEq="true"/>
+    <token id="649f20700280" file="/home/florian/workspace/datalogger/dataloggerv2mx/stm32/Core/Src/sysmem.c" linenr="60" column="18" str="max_heap" scope="649f2094b080" type="name" varId="7" exprId="7" variable="649f206b4df0" astParent="649f2094a360" valueType-type="char" valueType-sign="unsigned" valueType-pointer="1" valueType-constness="1" valueType-reference="None"/>
+    <token id="649f2094a360" file="/home/florian/workspace/datalogger/dataloggerv2mx/stm32/Core/Src/sysmem.c" linenr="60" column="27" str="=" scope="649f2094b080" type="op" isAssignmentOp="true" exprId="1073741842" values="649f206cf650" astOperand1="649f20700280" astOperand2="649f20770100" valueType-type="char" valueType-sign="unsigned" valueType-pointer="1" valueType-constness="1" valueType-reference="None"/>
+    <token id="649f20770100" file="/home/florian/workspace/datalogger/dataloggerv2mx/stm32/Core/Src/sysmem.c" linenr="60" column="29" str="(" scope="649f2094b080" isCast="true" link="649f20960510" exprId="1073741841" values="649f206a1950" astParent="649f2094a360" astOperand1="649f20ad33d0" valueType-type="char" valueType-sign="unsigned" valueType-bits="0" valueType-pointer="1" valueType-reference="None"/>
+    <token id="649f206abae0" file="/home/florian/workspace/datalogger/dataloggerv2mx/stm32/Core/Src/sysmem.c" linenr="60" column="30" str="uint8_t" scope="649f2094b080" type="name"/>
+    <token id="649f20692820" file="/home/florian/workspace/datalogger/dataloggerv2mx/stm32/Core/Src/sysmem.c" linenr="60" column="38" str="*" scope="649f2094b080" type="op" isArithmeticalOp="true"/>
+    <token id="649f20960510" file="/home/florian/workspace/datalogger/dataloggerv2mx/stm32/Core/Src/sysmem.c" linenr="60" column="39" str=")" scope="649f2094b080" link="649f20770100"/>
+    <token id="649f20ad33d0" file="/home/florian/workspace/datalogger/dataloggerv2mx/stm32/Core/Src/sysmem.c" linenr="60" column="40" str="stack_limit" scope="649f2094b080" type="name" varId="6" exprId="6" variable="649f20a0d4f0" values="649f20904fb0" astParent="649f20770100" valueType-type="int" valueType-sign="unsigned" valueType-constness="1" valueType-reference="None"/>
+    <token id="649f206b2fc0" file="/home/florian/workspace/datalogger/dataloggerv2mx/stm32/Core/Src/sysmem.c" linenr="60" column="51" str=";" scope="649f2094b080"/>
+    <token id="649f20a0e4a0" file="/home/florian/workspace/datalogger/dataloggerv2mx/stm32/Core/Src/sysmem.c" linenr="61" column="3" str="uint8_t" scope="649f2094b080" type="name"/>
+    <token id="649f206aa400" file="/home/florian/workspace/datalogger/dataloggerv2mx/stm32/Core/Src/sysmem.c" linenr="61" column="11" str="*" scope="649f2094b080" type="op" isArithmeticalOp="true"/>
+    <token id="649f206866d0" file="/home/florian/workspace/datalogger/dataloggerv2mx/stm32/Core/Src/sysmem.c" linenr="61" column="12" str="prev_heap_end" scope="649f2094b080" type="name" varId="8" exprId="8" variable="649f206a8cb0" valueType-type="char" valueType-sign="unsigned" valueType-pointer="1" valueType-reference="None"/>
+    <token id="649f20a0d160" file="/home/florian/workspace/datalogger/dataloggerv2mx/stm32/Core/Src/sysmem.c" linenr="61" column="25" str=";" scope="649f2094b080"/>
+    <token id="649f206a2d70" file="/home/florian/workspace/datalogger/dataloggerv2mx/stm32/Core/Src/sysmem.c" linenr="64" column="3" str="if" scope="649f2094b080" type="name" astParent="649f20a52de0"/>
+    <token id="649f20a52de0" file="/home/florian/workspace/datalogger/dataloggerv2mx/stm32/Core/Src/sysmem.c" linenr="64" column="6" str="(" scope="649f2094b080" link="649f20a556d0" astOperand1="649f206a2d70" astOperand2="649f20ace130"/>
+    <token id="649f206b68a0" file="/home/florian/workspace/datalogger/dataloggerv2mx/stm32/Core/Src/sysmem.c" linenr="64" column="7" str="NULL" scope="649f2094b080" type="name" exprId="1073741843" values="649f20a0d660" astParent="649f20ace130"/>
+    <token id="649f20ace130" file="/home/florian/workspace/datalogger/dataloggerv2mx/stm32/Core/Src/sysmem.c" linenr="64" column="12" str="==" scope="649f2094b080" type="op" isComparisonOp="true" exprId="1073741844" values="649f208b6890" astParent="649f20a52de0" astOperand1="649f206b68a0" astOperand2="649f20a35230" valueType-type="bool" valueType-bits="0" valueType-reference="None"/>
+    <token id="649f20a35230" file="/home/florian/workspace/datalogger/dataloggerv2mx/stm32/Core/Src/sysmem.c" linenr="64" column="15" str="__sbrk_heap_end" scope="649f2094b080" type="name" varId="1" exprId="1" variable="649f20a0e020" astParent="649f20ace130" valueType-type="char" valueType-sign="unsigned" valueType-pointer="1" valueType-reference="None"/>
+    <token id="649f20a556d0" file="/home/florian/workspace/datalogger/dataloggerv2mx/stm32/Core/Src/sysmem.c" linenr="64" column="30" str=")" scope="649f2094b080" link="649f20a52de0"/>
+    <token id="649f20a522e0" file="/home/florian/workspace/datalogger/dataloggerv2mx/stm32/Core/Src/sysmem.c" linenr="65" column="3" str="{" scope="649f2067dd90" link="649f20a55590"/>
+    <token id="649f20969060" file="/home/florian/workspace/datalogger/dataloggerv2mx/stm32/Core/Src/sysmem.c" linenr="66" column="5" str="__sbrk_heap_end" scope="649f2067dd90" type="name" varId="1" exprId="1" variable="649f20a0e020" astParent="649f2068fb60" valueType-type="char" valueType-sign="unsigned" valueType-pointer="1" valueType-reference="None"/>
+    <token id="649f2068fb60" file="/home/florian/workspace/datalogger/dataloggerv2mx/stm32/Core/Src/sysmem.c" linenr="66" column="21" str="=" scope="649f2067dd90" type="op" isAssignmentOp="true" exprId="1073741846" values="649f20acfa60" astOperand1="649f20969060" astOperand2="649f209691d0" valueType-type="char" valueType-sign="unsigned" valueType-pointer="1" valueType-reference="None"/>
+    <token id="649f209691d0" file="/home/florian/workspace/datalogger/dataloggerv2mx/stm32/Core/Src/sysmem.c" linenr="66" column="23" str="&amp;" scope="649f2067dd90" type="op" exprId="1073741845" values="649f206ef3d0" astParent="649f2068fb60" astOperand1="649f20a82230" valueType-type="char" valueType-sign="unsigned" valueType-pointer="1" valueType-reference="None"/>
+    <token id="649f20a82230" file="/home/florian/workspace/datalogger/dataloggerv2mx/stm32/Core/Src/sysmem.c" linenr="66" column="24" str="_end" scope="649f2067dd90" type="name" varId="3" exprId="3" variable="649f20a50ae0" values="649f20a7c720" astParent="649f209691d0" valueType-type="char" valueType-sign="unsigned" valueType-reference="None"/>
+    <token id="649f20a81510" file="/home/florian/workspace/datalogger/dataloggerv2mx/stm32/Core/Src/sysmem.c" linenr="66" column="28" str=";" scope="649f2067dd90"/>
+    <token id="649f20a55590" file="/home/florian/workspace/datalogger/dataloggerv2mx/stm32/Core/Src/sysmem.c" linenr="67" column="3" str="}" scope="649f2067dd90" link="649f20a522e0"/>
+    <token id="649f20a0ece0" file="/home/florian/workspace/datalogger/dataloggerv2mx/stm32/Core/Src/sysmem.c" linenr="70" column="3" str="if" scope="649f2094b080" type="name" astParent="649f20a50a20"/>
+    <token id="649f20a50a20" file="/home/florian/workspace/datalogger/dataloggerv2mx/stm32/Core/Src/sysmem.c" linenr="70" column="6" str="(" scope="649f2094b080" link="649f2067bc90" astOperand1="649f20a0ece0" astOperand2="649f206b73a0"/>
+    <token id="649f208d6bf0" file="/home/florian/workspace/datalogger/dataloggerv2mx/stm32/Core/Src/sysmem.c" linenr="70" column="7" str="__sbrk_heap_end" scope="649f2094b080" type="name" varId="1" exprId="1" variable="649f20a0e020" values="649f20a0bda0" astParent="649f20a0fd60" valueType-type="char" valueType-sign="unsigned" valueType-pointer="1" valueType-reference="None"/>
+    <token id="649f20a0fd60" file="/home/florian/workspace/datalogger/dataloggerv2mx/stm32/Core/Src/sysmem.c" linenr="70" column="23" str="+" scope="649f2094b080" type="op" isArithmeticalOp="true" exprId="1073741847" values="649f20abe910" astParent="649f206b73a0" astOperand1="649f208d6bf0" astOperand2="649f206b7660" valueType-type="char" valueType-sign="unsigned" valueType-pointer="1" valueType-reference="None"/>
+    <token id="649f206b7660" file="/home/florian/workspace/datalogger/dataloggerv2mx/stm32/Core/Src/sysmem.c" linenr="70" column="25" str="incr" scope="649f2094b080" type="name" varId="2" exprId="2" variable="649f20a53420" astParent="649f20a0fd60" valueType-type="long" valueType-sign="signed" valueType-reference="None" valueType-originalTypeName="ptrdiff_t"/>
+    <token id="649f206b73a0" file="/home/florian/workspace/datalogger/dataloggerv2mx/stm32/Core/Src/sysmem.c" linenr="70" column="30" str="&gt;" scope="649f2094b080" type="op" isComparisonOp="true" exprId="1073741848" values="649f20687b90" astParent="649f20a50a20" astOperand1="649f20a0fd60" astOperand2="649f206eee00" valueType-type="bool" valueType-bits="0" valueType-reference="None"/>
+    <token id="649f206eee00" file="/home/florian/workspace/datalogger/dataloggerv2mx/stm32/Core/Src/sysmem.c" linenr="70" column="32" str="max_heap" scope="649f2094b080" type="name" varId="7" exprId="7" variable="649f206b4df0" values="649f20a81a30" astParent="649f206b73a0" valueType-type="char" valueType-sign="unsigned" valueType-pointer="1" valueType-constness="1" valueType-reference="None"/>
+    <token id="649f2067bc90" file="/home/florian/workspace/datalogger/dataloggerv2mx/stm32/Core/Src/sysmem.c" linenr="70" column="40" str=")" scope="649f2094b080" link="649f20a50a20"/>
+    <token id="649f2094cac0" file="/home/florian/workspace/datalogger/dataloggerv2mx/stm32/Core/Src/sysmem.c" linenr="71" column="3" str="{" scope="649f20a3d740" link="649f206cdb40"/>
+    <token id="649f2068dba0" file="/home/florian/workspace/datalogger/dataloggerv2mx/stm32/Core/Src/sysmem.c" linenr="72" column="5" str="errno" scope="649f20a3d740" type="name" exprId="1073741833" astParent="649f206a17e0"/>
+    <token id="649f206a17e0" file="/home/florian/workspace/datalogger/dataloggerv2mx/stm32/Core/Src/sysmem.c" linenr="72" column="11" str="=" scope="649f20a3d740" type="op" isAssignmentOp="true" astOperand1="649f2068dba0" astOperand2="649f206fe5d0"/>
+    <token id="649f206fe5d0" file="/home/florian/workspace/datalogger/dataloggerv2mx/stm32/Core/Src/sysmem.c" linenr="72" column="13" str="ENOMEM" scope="649f20a3d740" type="name" exprId="1073741834" astParent="649f206a17e0"/>
+    <token id="649f206ee620" file="/home/florian/workspace/datalogger/dataloggerv2mx/stm32/Core/Src/sysmem.c" linenr="72" column="19" str=";" scope="649f20a3d740"/>
+    <token id="649f206a18d0" file="/home/florian/workspace/datalogger/dataloggerv2mx/stm32/Core/Src/sysmem.c" linenr="73" column="5" str="return" scope="649f20a3d740" type="name" astOperand1="649f20688d70" valueType-type="void" valueType-bits="0" valueType-pointer="1" valueType-reference="None"/>
+    <token id="649f20688d70" file="/home/florian/workspace/datalogger/dataloggerv2mx/stm32/Core/Src/sysmem.c" linenr="73" column="12" str="(" scope="649f20a3d740" isCast="true" link="649f20a82410" exprId="1073741851" values="649f206cec40" astParent="649f206a18d0" astOperand1="649f209c5250" valueType-type="void" valueType-bits="0" valueType-pointer="1" valueType-reference="None"/>
+    <token id="649f20905850" file="/home/florian/workspace/datalogger/dataloggerv2mx/stm32/Core/Src/sysmem.c" linenr="73" column="13" str="void" scope="649f20a3d740" type="name"/>
+    <token id="649f208d52f0" file="/home/florian/workspace/datalogger/dataloggerv2mx/stm32/Core/Src/sysmem.c" linenr="73" column="18" str="*" scope="649f20a3d740" type="op" isArithmeticalOp="true"/>
+    <token id="649f20a82410" file="/home/florian/workspace/datalogger/dataloggerv2mx/stm32/Core/Src/sysmem.c" linenr="73" column="19" str=")" scope="649f20a3d740" link="649f20688d70"/>
+    <token id="649f209c5250" file="/home/florian/workspace/datalogger/dataloggerv2mx/stm32/Core/Src/sysmem.c" linenr="73" column="20" str="-" scope="649f20a3d740" type="op" isArithmeticalOp="true" exprId="1073741850" values="649f206bb630" astParent="649f20688d70" astOperand1="649f20770200" valueType-type="int" valueType-sign="signed" valueType-bits="0" valueType-reference="None"/>
+    <token id="649f20770200" file="/home/florian/workspace/datalogger/dataloggerv2mx/stm32/Core/Src/sysmem.c" linenr="73" column="21" str="1" scope="649f20a3d740" type="number" isInt="true" values="649f206a1790" astParent="649f209c5250" valueType-type="int" valueType-sign="signed" valueType-bits="0" valueType-reference="None"/>
+    <token id="649f20a3a320" file="/home/florian/workspace/datalogger/dataloggerv2mx/stm32/Core/Src/sysmem.c" linenr="73" column="22" str=";" scope="649f20a3d740"/>
+    <token id="649f206cdb40" file="/home/florian/workspace/datalogger/dataloggerv2mx/stm32/Core/Src/sysmem.c" linenr="74" column="3" str="}" scope="649f20a3d740" link="649f2094cac0"/>
+    <token id="649f20a3c390" file="/home/florian/workspace/datalogger/dataloggerv2mx/stm32/Core/Src/sysmem.c" linenr="76" column="3" str="prev_heap_end" scope="649f2094b080" type="name" varId="8" exprId="8" variable="649f206a8cb0" astParent="649f20904f30" valueType-type="char" valueType-sign="unsigned" valueType-pointer="1" valueType-reference="None"/>
+    <token id="649f20904f30" file="/home/florian/workspace/datalogger/dataloggerv2mx/stm32/Core/Src/sysmem.c" linenr="76" column="17" str="=" scope="649f2094b080" type="op" isAssignmentOp="true" exprId="1073741852" values="649f208d5370" astOperand1="649f20a3c390" astOperand2="649f2067dc00" valueType-type="char" valueType-sign="unsigned" valueType-pointer="1" valueType-reference="None"/>
+    <token id="649f2067dc00" file="/home/florian/workspace/datalogger/dataloggerv2mx/stm32/Core/Src/sysmem.c" linenr="76" column="19" str="__sbrk_heap_end" scope="649f2094b080" type="name" varId="1" exprId="1" variable="649f20a0e020" values="649f208d7830" astParent="649f20904f30" valueType-type="char" valueType-sign="unsigned" valueType-pointer="1" valueType-reference="None"/>
+    <token id="649f208d3e50" file="/home/florian/workspace/datalogger/dataloggerv2mx/stm32/Core/Src/sysmem.c" linenr="76" column="34" str=";" scope="649f2094b080"/>
+    <token id="649f20a7e0c0" file="/home/florian/workspace/datalogger/dataloggerv2mx/stm32/Core/Src/sysmem.c" linenr="77" column="3" str="__sbrk_heap_end" scope="649f2094b080" type="name" varId="1" exprId="1" variable="649f20a0e020" astParent="649f20a56a30" valueType-type="char" valueType-sign="unsigned" valueType-pointer="1" valueType-reference="None"/>
+    <token id="649f20a56a30" file="/home/florian/workspace/datalogger/dataloggerv2mx/stm32/Core/Src/sysmem.c" linenr="77" column="19" str="+=" scope="649f2094b080" type="op" isAssignmentOp="true" exprId="1073741853" astOperand1="649f20a7e0c0" astOperand2="649f20a82b90" valueType-type="char" valueType-sign="unsigned" valueType-pointer="1" valueType-reference="None"/>
+    <token id="649f20a82b90" file="/home/florian/workspace/datalogger/dataloggerv2mx/stm32/Core/Src/sysmem.c" linenr="77" column="22" str="incr" scope="649f2094b080" type="name" varId="2" exprId="2" variable="649f20a53420" astParent="649f20a56a30" valueType-type="long" valueType-sign="signed" valueType-reference="None" valueType-originalTypeName="ptrdiff_t"/>
+    <token id="649f20688b80" file="/home/florian/workspace/datalogger/dataloggerv2mx/stm32/Core/Src/sysmem.c" linenr="77" column="26" str=";" scope="649f2094b080"/>
+    <token id="649f208d4d50" file="/home/florian/workspace/datalogger/dataloggerv2mx/stm32/Core/Src/sysmem.c" linenr="79" column="3" str="return" scope="649f2094b080" type="name" astOperand1="649f20ac6bc0" valueType-type="void" valueType-bits="0" valueType-pointer="1" valueType-reference="None"/>
+    <token id="649f20ac6bc0" file="/home/florian/workspace/datalogger/dataloggerv2mx/stm32/Core/Src/sysmem.c" linenr="79" column="10" str="(" scope="649f2094b080" isCast="true" link="649f20769540" exprId="1073741854" values="649f209040f0" astParent="649f208d4d50" astOperand1="649f20949ab0" valueType-type="void" valueType-bits="0" valueType-pointer="1" valueType-reference="None"/>
+    <token id="649f206cd000" file="/home/florian/workspace/datalogger/dataloggerv2mx/stm32/Core/Src/sysmem.c" linenr="79" column="11" str="void" scope="649f2094b080" type="name"/>
+    <token id="649f206a2ae0" file="/home/florian/workspace/datalogger/dataloggerv2mx/stm32/Core/Src/sysmem.c" linenr="79" column="16" str="*" scope="649f2094b080" type="op" isArithmeticalOp="true"/>
+    <token id="649f20769540" file="/home/florian/workspace/datalogger/dataloggerv2mx/stm32/Core/Src/sysmem.c" linenr="79" column="17" str=")" scope="649f2094b080" link="649f20ac6bc0"/>
+    <token id="649f20949ab0" file="/home/florian/workspace/datalogger/dataloggerv2mx/stm32/Core/Src/sysmem.c" linenr="79" column="18" str="prev_heap_end" scope="649f2094b080" type="name" varId="8" exprId="8" variable="649f206a8cb0" values="649f206923c0" astParent="649f20ac6bc0" valueType-type="char" valueType-sign="unsigned" valueType-pointer="1" valueType-reference="None"/>
+    <token id="649f206c6f90" file="/home/florian/workspace/datalogger/dataloggerv2mx/stm32/Core/Src/sysmem.c" linenr="79" column="31" str=";" scope="649f2094b080"/>
+    <token id="649f20a7c1d0" file="/home/florian/workspace/datalogger/dataloggerv2mx/stm32/Core/Src/sysmem.c" linenr="80" column="1" str="}" scope="649f2094b080" link="649f20a7db20"/>
+    <token id="649f20969340" file="/home/florian/workspace/datalogger/dataloggerv2mx/stm32/Core/Src/sysmem.c" linenr="85" column="3" str="__strong_reference" scope="649f2094aeb0" type="name" astParent="649f206fec90"/>
+    <token id="649f206fec90" file="/home/florian/workspace/datalogger/dataloggerv2mx/stm32/Core/Src/sysmem.c" linenr="85" column="21" str="(" scope="649f2094aeb0" link="649f208d5f90" astOperand1="649f20969340" astOperand2="649f2095e7c0"/>
+    <token id="649f2094d030" file="/home/florian/workspace/datalogger/dataloggerv2mx/stm32/Core/Src/sysmem.c" linenr="85" column="22" str="_sbrk" scope="649f2094aeb0" type="name" function="649f208d8e90" astParent="649f2095e7c0"/>
+    <token id="649f2095e7c0" file="/home/florian/workspace/datalogger/dataloggerv2mx/stm32/Core/Src/sysmem.c" linenr="85" column="27" str="," scope="649f2094aeb0" astParent="649f206fec90" astOperand1="649f2094d030" astOperand2="649f20af2540"/>
+    <token id="649f20af2540" file="/home/florian/workspace/datalogger/dataloggerv2mx/stm32/Core/Src/sysmem.c" linenr="85" column="29" str="sbrk" scope="649f2094aeb0" type="name" astParent="649f2095e7c0"/>
+    <token id="649f208d5f90" file="/home/florian/workspace/datalogger/dataloggerv2mx/stm32/Core/Src/sysmem.c" linenr="85" column="33" str=")" scope="649f2094aeb0" link="649f206fec90"/>
+    <token id="649f206acb50" file="/home/florian/workspace/datalogger/dataloggerv2mx/stm32/Core/Src/sysmem.c" linenr="85" column="34" str=";" scope="649f2094aeb0"/>
+  </tokenlist>
+  <scopes>
+    <scope id="649f2094aeb0" type="Global">
+      <functionList>
+        <function id="649f208d8e90" token="649f209c5460" tokenDef="649f209c5460" name="_sbrk" type="Function" access="Public">
+          <arg nr="1" variable="649f20a53420"/>
+        </function>
+      </functionList>
+      <varlist>
+        <var id="649f20a0e020"/>
+      </varlist>
+    </scope>
+    <scope id="649f2094b080" type="Function" className="_sbrk" classDef="649f209c5460" bodyStart="649f20a7db20" bodyEnd="649f20a7c1d0" nestedIn="649f2094aeb0" function="649f208d8e90">
+      <varlist>
+        <var id="649f20a50ae0"/>
+        <var id="649f206b66e0"/>
+        <var id="649f208d6cb0"/>
+        <var id="649f20a0d4f0"/>
+        <var id="649f206b4df0"/>
+        <var id="649f206a8cb0"/>
+      </varlist>
+    </scope>
+    <scope id="649f2067dd90" type="If" classDef="649f206a2d70" bodyStart="649f20a522e0" bodyEnd="649f20a55590" nestedIn="649f2094b080"/>
+    <scope id="649f20a3d740" type="If" classDef="649f20a0ece0" bodyStart="649f2094cac0" bodyEnd="649f206cdb40" nestedIn="649f2094b080"/>
+  </scopes>
+  <variables>
+    <var id="649f206a8cb0" nameToken="649f206866d0" typeStartToken="649f20a0e4a0" typeEndToken="649f206aa400" access="Local" scope="649f2094b080" constness="0" volatileness="0" isArray="false" isClass="false" isConst="false" isExtern="false" isPointer="true" isReference="false" isStatic="false" isVolatile="false"/>
+    <var id="649f206b4df0" nameToken="649f20a10020" typeStartToken="649f209b3d70" typeEndToken="649f20a50ce0" access="Local" scope="649f2094b080" constness="1" volatileness="0" isArray="false" isClass="false" isConst="false" isExtern="false" isPointer="true" isReference="false" isStatic="false" isVolatile="false"/>
+    <var id="649f206b66e0" nameToken="649f207a8250" typeStartToken="649f20a98030" typeEndToken="649f20a98030" access="Local" scope="649f2094b080" constness="0" volatileness="0" isArray="false" isClass="false" isConst="false" isExtern="true" isPointer="false" isReference="false" isStatic="false" isVolatile="false"/>
+    <var id="649f208d6cb0" nameToken="649f206f0830" typeStartToken="649f206a7bf0" typeEndToken="649f206a7bf0" access="Local" scope="649f2094b080" constness="0" volatileness="0" isArray="false" isClass="false" isConst="false" isExtern="true" isPointer="false" isReference="false" isStatic="false" isVolatile="false"/>
+    <var id="649f20a0d4f0" nameToken="649f2099d390" typeStartToken="649f206b5370" typeEndToken="649f206b5370" access="Local" scope="649f2094b080" constness="1" volatileness="0" isArray="false" isClass="false" isConst="true" isExtern="false" isPointer="false" isReference="false" isStatic="false" isVolatile="false"/>
+    <var id="649f20a0e020" nameToken="649f20a0c740" typeStartToken="649f20a52940" typeEndToken="649f20a91560" access="Global" scope="649f2094aeb0" constness="0" volatileness="0" isArray="false" isClass="false" isConst="false" isExtern="false" isPointer="true" isReference="false" isStatic="true" isVolatile="false"/>
+    <var id="649f20a50ae0" nameToken="649f206bcb00" typeStartToken="649f206bca80" typeEndToken="649f206bca80" access="Local" scope="649f2094b080" constness="0" volatileness="0" isArray="false" isClass="false" isConst="false" isExtern="true" isPointer="false" isReference="false" isStatic="false" isVolatile="false"/>
+    <var id="649f20a53420" nameToken="649f20a58660" typeStartToken="649f209c5700" typeEndToken="649f209c5700" access="Argument" scope="649f2094b080" constness="0" volatileness="0" isArray="false" isClass="false" isConst="false" isExtern="false" isPointer="false" isReference="false" isStatic="false" isVolatile="false"/>
+  </variables>
+  <valueflow>
+    <values id="649f20a10540">
+      <value intvalue="0" bound="Point" known="true" path="0"/>
+    </values>
+    <values id="649f20690060">
+      <value intvalue="0" bound="Point" known="true" path="0"/>
+    </values>
+    <values id="649f207aaf50">
+      <value intvalue="-1" bound="Upper" impossible="true" path="0"/>
+    </values>
+    <values id="649f2094a4e0">
+      <value intvalue="-1" bound="Upper" impossible="true" path="0"/>
+    </values>
+    <values id="649f20acb920">
+      <value intvalue="-1" bound="Upper" impossible="true" path="0"/>
+    </values>
+    <values id="649f20a811f0">
+      <value intvalue="-1" bound="Upper" impossible="true" path="0"/>
+    </values>
+    <values id="649f20a7d080">
+      <value intvalue="-1" bound="Upper" impossible="true" path="0"/>
+    </values>
+    <values id="649f20af3270">
+      <value lifetime="649f206d1070" lifetime-scope="Local" lifetime-kind="Address" bound="Point" possible="true" path="0"/>
+      <value intvalue="0" bound="Upper" impossible="true" path="0"/>
+    </values>
+    <values id="649f206a8450">
+      <value lifetime="649f206d1070" lifetime-scope="Local" lifetime-kind="Address" bound="Point" possible="true" path="0"/>
+      <value intvalue="0" bound="Point" impossible="true" path="0"/>
+    </values>
+    <values id="649f20ad6b30">
+      <value intvalue="-1" bound="Upper" impossible="true" path="0"/>
+    </values>
+    <values id="649f206b4560">
+      <value intvalue="-1" bound="Upper" impossible="true" path="0"/>
+    </values>
+    <values id="649f20675ad0">
+      <value lifetime="649f206f9450" lifetime-scope="Local" lifetime-kind="Address" bound="Point" possible="true" path="0"/>
+      <value intvalue="0" bound="Upper" impossible="true" path="0"/>
+    </values>
+    <values id="649f2067ac60">
+      <value lifetime="649f206f9450" lifetime-scope="Local" lifetime-kind="Address" bound="Point" possible="true" path="0"/>
+      <value intvalue="0" bound="Point" impossible="true" path="0"/>
+    </values>
+    <values id="649f206bd480">
+      <value intvalue="-1" bound="Upper" impossible="true" path="0"/>
+    </values>
+    <values id="649f206cf650">
+      <value symbolic="649f206c40c0" symbolic-delta="0" bound="Point" known="true" path="0"/>
+      <value intvalue="-1" bound="Upper" impossible="true" path="0"/>
+    </values>
+    <values id="649f206a1950">
+      <value symbolic="649f206c40c0" symbolic-delta="0" bound="Point" known="true" path="0"/>
+      <value intvalue="-1" bound="Upper" impossible="true" path="0"/>
+    </values>
+    <values id="649f20904fb0">
+      <value symbolic="649f206c40c0" symbolic-delta="0" bound="Point" known="true" path="0"/>
+      <value intvalue="-1" bound="Upper" impossible="true" path="0"/>
+    </values>
+    <values id="649f20a0d660">
+      <value intvalue="0" bound="Point" known="true" path="0"/>
+    </values>
+    <values id="649f208b6890">
+      <value intvalue="-1" bound="Upper" impossible="true" path="0"/>
+      <value intvalue="2" bound="Lower" impossible="true" path="0"/>
+    </values>
+    <values id="649f20acfa60">
+      <value tokvalue="649f209691d0" bound="Point" possible="true" path="0"/>
+      <value lifetime="649f20a82230" lifetime-scope="Local" lifetime-kind="Address" bound="Point" possible="true" path="0"/>
+      <value intvalue="0" bound="Point" impossible="true" path="0"/>
+    </values>
+    <values id="649f206ef3d0">
+      <value tokvalue="649f209691d0" bound="Point" possible="true" path="0"/>
+      <value lifetime="649f20a82230" lifetime-scope="Local" lifetime-kind="Address" bound="Point" possible="true" path="0"/>
+      <value intvalue="0" bound="Point" impossible="true" path="0"/>
+    </values>
+    <values id="649f20a7c720">
+      <value intvalue="-1" bound="Upper" impossible="true" path="0"/>
+    </values>
+    <values id="649f20a0bda0">
+      <value lifetime="649f20a82230" lifetime-scope="Local" lifetime-kind="Address" bound="Point" possible="true" path="0"/>
+      <value tokvalue="649f209691d0" bound="Point" possible="true" path="0"/>
+    </values>
+    <values id="649f20abe910">
+      <value lifetime="649f20a82230" lifetime-scope="Local" lifetime-kind="Address" bound="Point" possible="true" path="0"/>
+    </values>
+    <values id="649f20687b90">
+      <value intvalue="-1" bound="Upper" impossible="true" path="0"/>
+      <value intvalue="2" bound="Lower" impossible="true" path="0"/>
+    </values>
+    <values id="649f20a81a30">
+      <value symbolic="649f20770100" symbolic-delta="0" bound="Point" known="true" path="0"/>
+      <value intvalue="-1" bound="Upper" impossible="true" path="0"/>
+      <value symbolic="649f206c40c0" symbolic-delta="0" bound="Point" known="true" path="0"/>
+    </values>
+    <values id="649f206cec40">
+      <value intvalue="-1" bound="Point" known="true" path="0"/>
+    </values>
+    <values id="649f206bb630">
+      <value intvalue="-1" bound="Point" known="true" path="0"/>
+    </values>
+    <values id="649f206a1790">
+      <value intvalue="1" bound="Point" known="true" path="0"/>
+    </values>
+    <values id="649f208d5370">
+      <value lifetime="649f20a82230" lifetime-scope="Local" lifetime-kind="Address" bound="Point" possible="true" path="0"/>
+    </values>
+    <values id="649f208d7830">
+      <value lifetime="649f20a82230" lifetime-scope="Local" lifetime-kind="Address" bound="Point" possible="true" path="0"/>
+    </values>
+    <values id="649f209040f0">
+      <value lifetime="649f20a82230" lifetime-scope="Local" lifetime-kind="Address" bound="Point" possible="true" path="0"/>
+    </values>
+    <values id="649f206923c0">
+      <value lifetime="649f20a82230" lifetime-scope="Local" lifetime-kind="Address" bound="Point" possible="true" path="0"/>
+    </values>
+  </valueflow>
+</dump>
+  <rawtokens>
+    <file index="0" name="/home/florian/workspace/datalogger/dataloggerv2mx/stm32/Core/Src/sysmem.c"/>
+    <tok fileIndex="0" linenr="1" column="1" str="/**&#10; ******************************************************************************&#10; * @file      sysmem.c&#10; * @author    Generated by STM32CubeIDE&#10; * @brief     STM32CubeIDE System Memory calls file&#10; *&#10; *            For more information about which C functions&#10; *            need which of these lowlevel functions&#10; *            please consult the newlib libc manual&#10; ******************************************************************************&#10; * @attention&#10; *&#10; * Copyright (c) 2026 STMicroelectronics.&#10; * All rights reserved.&#10; *&#10; * This software is licensed under terms that can be found in the LICENSE file&#10; * in the root directory of this software component.&#10; * If no LICENSE file comes with this software, it is provided AS-IS.&#10; *&#10; ******************************************************************************&#10; */"/>
+    <tok fileIndex="0" linenr="23" column="1" str="/* Includes */"/>
+    <tok fileIndex="0" linenr="24" column="1" str="#"/>
+    <tok fileIndex="0" linenr="24" column="2" str="include"/>
+    <tok fileIndex="0" linenr="24" column="10" str="&lt;errno.h&gt;"/>
+    <tok fileIndex="0" linenr="25" column="1" str="#"/>
+    <tok fileIndex="0" linenr="25" column="2" str="include"/>
+    <tok fileIndex="0" linenr="25" column="10" str="&lt;stdint.h&gt;"/>
+    <tok fileIndex="0" linenr="26" column="1" str="#"/>
+    <tok fileIndex="0" linenr="26" column="2" str="include"/>
+    <tok fileIndex="0" linenr="26" column="10" str="&lt;stddef.h&gt;"/>
+    <tok fileIndex="0" linenr="28" column="1" str="/** * Pointer to the current high watermark of the heap usage */"/>
+    <tok fileIndex="0" linenr="31" column="1" str="static"/>
+    <tok fileIndex="0" linenr="31" column="8" str="uint8_t"/>
+    <tok fileIndex="0" linenr="31" column="16" str="*"/>
+    <tok fileIndex="0" linenr="31" column="17" str="__sbrk_heap_end"/>
+    <tok fileIndex="0" linenr="31" column="33" str="="/>
+    <tok fileIndex="0" linenr="31" column="35" str="NULL"/>
+    <tok fileIndex="0" linenr="31" column="39" str=";"/>
+    <tok fileIndex="0" linenr="33" column="1" str="/**&#10; * @brief _sbrk() allocates memory to the newlib heap and is used by malloc&#10; *        and others from the C library&#10; *&#10; * @verbatim&#10; * ############################################################################&#10; * #  .data  #  .bss  #       newlib heap       #          MSP stack          #&#10; * #         #        #                         # Reserved by _Min_Stack_Size #&#10; * ############################################################################&#10; * ^-- RAM start      ^-- _end                             _estack, RAM end --^&#10; * @endverbatim&#10; *&#10; * This implementation starts allocating at the &apos;_end&apos; linker symbol&#10; * The &apos;_Min_Stack_Size&apos; linker symbol reserves a memory for the MSP stack&#10; * The implementation considers &apos;_estack&apos; linker symbol to be RAM end&#10; * NOTE: If the MSP stack, at any point during execution, grows larger than the&#10; * reserved size, please increase the &apos;_Min_Stack_Size&apos;.&#10; *&#10; * @param incr Memory size&#10; * @return Pointer to allocated memory&#10; */"/>
+    <tok fileIndex="0" linenr="54" column="1" str="void"/>
+    <tok fileIndex="0" linenr="54" column="6" str="*"/>
+    <tok fileIndex="0" linenr="54" column="7" str="_sbrk"/>
+    <tok fileIndex="0" linenr="54" column="12" str="("/>
+    <tok fileIndex="0" linenr="54" column="13" str="ptrdiff_t"/>
+    <tok fileIndex="0" linenr="54" column="23" str="incr"/>
+    <tok fileIndex="0" linenr="54" column="27" str=")"/>
+    <tok fileIndex="0" linenr="55" column="1" str="{"/>
+    <tok fileIndex="0" linenr="56" column="3" str="extern"/>
+    <tok fileIndex="0" linenr="56" column="10" str="uint8_t"/>
+    <tok fileIndex="0" linenr="56" column="18" str="_end"/>
+    <tok fileIndex="0" linenr="56" column="22" str=";"/>
+    <tok fileIndex="0" linenr="56" column="24" str="/* Symbol defined in the linker script */"/>
+    <tok fileIndex="0" linenr="57" column="3" str="extern"/>
+    <tok fileIndex="0" linenr="57" column="10" str="uint8_t"/>
+    <tok fileIndex="0" linenr="57" column="18" str="_estack"/>
+    <tok fileIndex="0" linenr="57" column="25" str=";"/>
+    <tok fileIndex="0" linenr="57" column="27" str="/* Symbol defined in the linker script */"/>
+    <tok fileIndex="0" linenr="58" column="3" str="extern"/>
+    <tok fileIndex="0" linenr="58" column="10" str="uint32_t"/>
+    <tok fileIndex="0" linenr="58" column="19" str="_Min_Stack_Size"/>
+    <tok fileIndex="0" linenr="58" column="34" str=";"/>
+    <tok fileIndex="0" linenr="58" column="36" str="/* Symbol defined in the linker script */"/>
+    <tok fileIndex="0" linenr="59" column="3" str="const"/>
+    <tok fileIndex="0" linenr="59" column="9" str="uint32_t"/>
+    <tok fileIndex="0" linenr="59" column="18" str="stack_limit"/>
+    <tok fileIndex="0" linenr="59" column="30" str="="/>
+    <tok fileIndex="0" linenr="59" column="32" str="("/>
+    <tok fileIndex="0" linenr="59" column="33" str="uint32_t"/>
+    <tok fileIndex="0" linenr="59" column="41" str=")"/>
+    <tok fileIndex="0" linenr="59" column="42" str="&amp;"/>
+    <tok fileIndex="0" linenr="59" column="43" str="_estack"/>
+    <tok fileIndex="0" linenr="59" column="51" str="-"/>
+    <tok fileIndex="0" linenr="59" column="53" str="("/>
+    <tok fileIndex="0" linenr="59" column="54" str="uint32_t"/>
+    <tok fileIndex="0" linenr="59" column="62" str=")"/>
+    <tok fileIndex="0" linenr="59" column="63" str="&amp;"/>
+    <tok fileIndex="0" linenr="59" column="64" str="_Min_Stack_Size"/>
+    <tok fileIndex="0" linenr="59" column="79" str=";"/>
+    <tok fileIndex="0" linenr="60" column="3" str="const"/>
+    <tok fileIndex="0" linenr="60" column="9" str="uint8_t"/>
+    <tok fileIndex="0" linenr="60" column="17" str="*"/>
+    <tok fileIndex="0" linenr="60" column="18" str="max_heap"/>
+    <tok fileIndex="0" linenr="60" column="27" str="="/>
+    <tok fileIndex="0" linenr="60" column="29" str="("/>
+    <tok fileIndex="0" linenr="60" column="30" str="uint8_t"/>
+    <tok fileIndex="0" linenr="60" column="38" str="*"/>
+    <tok fileIndex="0" linenr="60" column="39" str=")"/>
+    <tok fileIndex="0" linenr="60" column="40" str="stack_limit"/>
+    <tok fileIndex="0" linenr="60" column="51" str=";"/>
+    <tok fileIndex="0" linenr="61" column="3" str="uint8_t"/>
+    <tok fileIndex="0" linenr="61" column="11" str="*"/>
+    <tok fileIndex="0" linenr="61" column="12" str="prev_heap_end"/>
+    <tok fileIndex="0" linenr="61" column="25" str=";"/>
+    <tok fileIndex="0" linenr="63" column="3" str="/* Initialize heap end at first call */"/>
+    <tok fileIndex="0" linenr="64" column="3" str="if"/>
+    <tok fileIndex="0" linenr="64" column="6" str="("/>
+    <tok fileIndex="0" linenr="64" column="7" str="NULL"/>
+    <tok fileIndex="0" linenr="64" column="12" str="=="/>
+    <tok fileIndex="0" linenr="64" column="15" str="__sbrk_heap_end"/>
+    <tok fileIndex="0" linenr="64" column="30" str=")"/>
+    <tok fileIndex="0" linenr="65" column="3" str="{"/>
+    <tok fileIndex="0" linenr="66" column="5" str="__sbrk_heap_end"/>
+    <tok fileIndex="0" linenr="66" column="21" str="="/>
+    <tok fileIndex="0" linenr="66" column="23" str="&amp;"/>
+    <tok fileIndex="0" linenr="66" column="24" str="_end"/>
+    <tok fileIndex="0" linenr="66" column="28" str=";"/>
+    <tok fileIndex="0" linenr="67" column="3" str="}"/>
+    <tok fileIndex="0" linenr="69" column="3" str="/* Protect heap from growing into the reserved MSP stack */"/>
+    <tok fileIndex="0" linenr="70" column="3" str="if"/>
+    <tok fileIndex="0" linenr="70" column="6" str="("/>
+    <tok fileIndex="0" linenr="70" column="7" str="__sbrk_heap_end"/>
+    <tok fileIndex="0" linenr="70" column="23" str="+"/>
+    <tok fileIndex="0" linenr="70" column="25" str="incr"/>
+    <tok fileIndex="0" linenr="70" column="30" str="&gt;"/>
+    <tok fileIndex="0" linenr="70" column="32" str="max_heap"/>
+    <tok fileIndex="0" linenr="70" column="40" str=")"/>
+    <tok fileIndex="0" linenr="71" column="3" str="{"/>
+    <tok fileIndex="0" linenr="72" column="5" str="errno"/>
+    <tok fileIndex="0" linenr="72" column="11" str="="/>
+    <tok fileIndex="0" linenr="72" column="13" str="ENOMEM"/>
+    <tok fileIndex="0" linenr="72" column="19" str=";"/>
+    <tok fileIndex="0" linenr="73" column="5" str="return"/>
+    <tok fileIndex="0" linenr="73" column="12" str="("/>
+    <tok fileIndex="0" linenr="73" column="13" str="void"/>
+    <tok fileIndex="0" linenr="73" column="18" str="*"/>
+    <tok fileIndex="0" linenr="73" column="19" str=")"/>
+    <tok fileIndex="0" linenr="73" column="20" str="-"/>
+    <tok fileIndex="0" linenr="73" column="21" str="1"/>
+    <tok fileIndex="0" linenr="73" column="22" str=";"/>
+    <tok fileIndex="0" linenr="74" column="3" str="}"/>
+    <tok fileIndex="0" linenr="76" column="3" str="prev_heap_end"/>
+    <tok fileIndex="0" linenr="76" column="17" str="="/>
+    <tok fileIndex="0" linenr="76" column="19" str="__sbrk_heap_end"/>
+    <tok fileIndex="0" linenr="76" column="34" str=";"/>
+    <tok fileIndex="0" linenr="77" column="3" str="__sbrk_heap_end"/>
+    <tok fileIndex="0" linenr="77" column="19" str="+="/>
+    <tok fileIndex="0" linenr="77" column="22" str="incr"/>
+    <tok fileIndex="0" linenr="77" column="26" str=";"/>
+    <tok fileIndex="0" linenr="79" column="3" str="return"/>
+    <tok fileIndex="0" linenr="79" column="10" str="("/>
+    <tok fileIndex="0" linenr="79" column="11" str="void"/>
+    <tok fileIndex="0" linenr="79" column="16" str="*"/>
+    <tok fileIndex="0" linenr="79" column="17" str=")"/>
+    <tok fileIndex="0" linenr="79" column="18" str="prev_heap_end"/>
+    <tok fileIndex="0" linenr="79" column="31" str=";"/>
+    <tok fileIndex="0" linenr="80" column="1" str="}"/>
+    <tok fileIndex="0" linenr="81" column="1" str="#"/>
+    <tok fileIndex="0" linenr="81" column="2" str="if"/>
+    <tok fileIndex="0" linenr="81" column="5" str="defined"/>
+    <tok fileIndex="0" linenr="81" column="12" str="("/>
+    <tok fileIndex="0" linenr="81" column="13" str="__PICOLIBC__"/>
+    <tok fileIndex="0" linenr="81" column="25" str=")"/>
+    <tok fileIndex="0" linenr="82" column="3" str="// Picolibc expects syscalls without the leading underscore."/>
+    <tok fileIndex="0" linenr="83" column="3" str="// This creates a strong alias so that"/>
+    <tok fileIndex="0" linenr="84" column="3" str="// calls to `sbrk()` are resolved to our `_sbrk()` implementation."/>
+    <tok fileIndex="0" linenr="85" column="3" str="__strong_reference"/>
+    <tok fileIndex="0" linenr="85" column="21" str="("/>
+    <tok fileIndex="0" linenr="85" column="22" str="_sbrk"/>
+    <tok fileIndex="0" linenr="85" column="27" str=","/>
+    <tok fileIndex="0" linenr="85" column="29" str="sbrk"/>
+    <tok fileIndex="0" linenr="85" column="33" str=")"/>
+    <tok fileIndex="0" linenr="85" column="34" str=";"/>
+    <tok fileIndex="0" linenr="86" column="1" str="#"/>
+    <tok fileIndex="0" linenr="86" column="2" str="endif"/>
+  </rawtokens>
+  <suppressions>
+    <suppression errorId="missingIncludeSystem" inline="false" />
+  </suppressions>
+</dumps>

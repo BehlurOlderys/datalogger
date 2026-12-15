@@ -11,7 +11,7 @@
 #include <stdint.h>
 #include "stm32c0xx.h"
 
-#define MX25L32_MAX_PAGES    (1 << 14)  // 2^14 = 16384
+#define MX25L32_MAX_PAGES    INT64_C(16384) // 2^14 = 16384
 
 ErrorStatus mx25l32Init();
 ErrorStatus mx25l32Write256(uint32_t address, uint8_t const* data);
