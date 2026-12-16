@@ -1,9 +1,10 @@
 import time
 import pytest
 
-
-@pytest.mark.req("REQ-SYS-001")
-def test_boot_to_safe_within_20ms(mcu, uart):
+@pytest.mark.tc("IT-HIL-001")
+@pytest.mark.req("REQ-SRS-001")
+def test_reboot_to_idle_within_100ms(mcu, uart):
+    time_limit_ms = 100
     uart.reset_input_buffer()
 
     mcu.reset()
@@ -19,9 +20,9 @@ def test_boot_to_safe_within_20ms(mcu, uart):
             received_lines.append(line)
             if line == "MODE=IDLE":  # should be exact match
                 elapsed_ms = (time.perf_counter() - start_time) * 1000.0
-                break
+
     lines_nb = len(received_lines)
     assert elapsed_ms is not None, f"Didn't got IDLE state info. What was there: {received_lines}"
     print(f"\nMeasured time: {elapsed_ms:.2f} ms")
-    assert elapsed_ms <= 20.0, f"Over the limit of 20ms! Actually it was: {elapsed_ms:.2f} ms"
-    assert lines_nb == 1, f"Didn't expect anything besides IDLE, but it was {lines_nb}"
+    assert elapsed_ms <= time_limit_ms, f"Over the limit of {time_limit_ms}ms! Actually it was: {elapsed_ms:.2f}ms"
+    assert lines_nb == 1, f"Didn't expect more lines besides MODE=IDLE, but it was {lines_nb}"

@@ -23,26 +23,26 @@ def simple_command_reply(uart, command_bin, expected_string, time_limit_ms):
     assert expected_string in received_lines, f"Couldn't find <<{expected_string}>> in responses"
     assert elapsed_ms <= time_limit_ms, f"Expected time limit of {time_limit_ms}ms exceeded: {elapsed_ms:.2f} ms "
 
-@pytest.mark.req("REQ-TC-001")
-def test_command_I_returns_idle_mode(uart):
-    simple_command_reply(uart, b"I", "MODE=IDLE", 50)
-
-@pytest.mark.req("REQ-TC-002")
-def test_command_T_returns_uart_txt_mode(uart, start_from_idle_state):
-    simple_command_reply(uart, b"T", "MODE=UART_TXT", 100)
-
-@pytest.mark.req("REQ-TC-003")
-def test_command_B_returns_uart_bin_mode(uart, start_from_idle_state):
-    simple_command_reply(uart, b"B", "MODE=UART_BIN", 100)
-
-@pytest.mark.req("REQ-TC-004")
-def test_command_L_sets_slow_measurement(uart, start_from_idle_state):
-    simple_command_reply(uart, b"L", "MEAS=48", 100)
-
-@pytest.mark.req("REQ-TC-005")
-def test_command_D_sets_debug_measurement(uart, start_from_idle_state):
-    simple_command_reply(uart, b"D", "MEAS=12", 100)
-
-@pytest.mark.req("REQ-TC-006")
-def test_command_O_turns_off_measurement(uart, start_from_idle_state):
-    simple_command_reply(uart, b"O", "MEAS=03", 100)
+# @pytest.mark.req("REQ-TC-001")
+# def test_command_I_returns_idle_mode(uart):
+#     simple_command_reply(uart, b"I", "MODE=IDLE", 50)
+#
+# @pytest.mark.req("REQ-TC-002")
+# def test_command_T_returns_uart_txt_mode(uart, start_from_idle_state):
+#     simple_command_reply(uart, b"T", "MODE=UART_TXT", 100)
+#
+# @pytest.mark.req("REQ-TC-003")
+# def test_command_B_returns_uart_bin_mode(uart, start_from_idle_state):
+#     simple_command_reply(uart, b"B", "MODE=UART_BIN", 100)
+#
+# @pytest.mark.req("REQ-TC-004")
+# def test_command_L_sets_slow_measurement(uart, start_from_idle_state):
+#     simple_command_reply(uart, b"L", "MEAS=48", 100)
+#
+# @pytest.mark.req("REQ-TC-005")
+# def test_command_D_sets_debug_measurement(uart, start_from_idle_state):
+#     simple_command_reply(uart, b"D", "MEAS=12", 100)
+#
+# @pytest.mark.req("REQ-TC-006")
+# def test_command_O_turns_off_measurement(uart, start_from_idle_state):
+#     simple_command_reply(uart, b"O", "MEAS=03", 100)

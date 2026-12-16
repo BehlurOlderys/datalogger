@@ -70,7 +70,7 @@
     #- report_build_warnings_log
     #- report_tests_gtestlike_stdout
     #- report_tests_ide_stdout
-    #- report_tests_log_factory
+    - report_tests_log_factory
     - report_tests_pretty_stdout
     #- report_tests_raw_output_log
     #- report_tests_teamcity_stdout
@@ -78,10 +78,7 @@
 # Specify which reports you'd like from the log factory
 :report_tests_log_factory:
   :reports:
-    - json 
-    - junit 
-    - cppunit 
-    - html 
+    - json
 
 # override the default extensions for your system and toolchain
 # each entry accepts a single extension (e.g. :source: .c) or a list of extensions
@@ -146,7 +143,7 @@
     :executable: gcc-14
   :gcov_linker:
     :executable: gcc-14
-  :gcov_report:
+  :gcov_summary:
     :executable: gcov-14
     
 # Configuration Options specific to CMock. See CMock docs for details
@@ -251,6 +248,7 @@
     - gcovr           # Use gcovr to create the specified reports (default).
   :reports:
     - HtmlDetailed
+    - JSON
   :gcovr:
     :gcov_executable: gcov-14
     :report_root: ../..

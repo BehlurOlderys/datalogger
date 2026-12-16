@@ -83,12 +83,13 @@ def pytest_runtest_makereport(item, call):
     # Only record the actual test execution phase (ignore setup/teardown unless they fail)
     if report.when == "call" or (report.when in ("setup", "teardown") and report.failed):
         req_markers = [mark.args[0] for mark in item.iter_markers(name="req")]
+        tc_markers = [mark.args[0] for mark in item.iter_markers(name="tc")]
 
         if not hasattr(item.config, "_ecss_results"):
             item.config._ecss_results = []
 
         item.config._ecss_results.append({
-            "test_id": item.nodeid,
+            "test_id": tc_markers[0] if tc_markers else item.nodeid,
             "requirements": req_markers,
             "outcome": report.outcome,  # 'passed', 'failed', 'skipped'
             "duration_s": round(report.duration, 4),

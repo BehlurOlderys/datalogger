@@ -9,6 +9,11 @@ void tearDown(void)
 {
 }
 
+/**
+ * @tc UT-BUF-001
+ * @req REQ-SRS-002
+ * @brief Verify flash page index wraps to 0 when reaching max_size without out-of-bounds access.
+ */
 void test_getFlashPage_wraps_around_after_full_buffer(void)
 {
     FlashPage_t* firstPage = NULL;
