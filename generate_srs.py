@@ -27,8 +27,8 @@ def generate_srs(req_yaml_path: str, out_srs_path: str) -> None:
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Generate SRS.md from requirements.yaml.")
-    parser.add_argument("--req-yaml", "-r", required=True, help="Path to requirements.yaml")
-    parser.add_argument("--out-srs", "-o",  required=True, help="Output path for SRS.md")
+    parser.add_argument("--req_yaml", "-r", required=True, help="Path to requirements.yaml")
+    parser.add_argument("--output_md", "-o",  required=True, help="Output path for SRS.md")
     args = parser.parse_args()
 
-    generate_srs(args.req_yaml, args.out_srs)
+    generate_srs(args.req_yaml, args.output_md)

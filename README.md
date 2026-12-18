@@ -1,8 +1,7 @@
-[![Unit Tests & Coverage](https://github.com/BehlurOlderys/datalogger/actions/workflows/unit-tests.yml/badge.svg)](https://github.com/BehlurOlderys/datalogger/actions/workflows/unit-tests.yml)
-[![Firmware Build](https://github.com/BehlurOlderys/datalogger/actions/workflows/firmware-build.yml/badge.svg)](https://github.com/BehlurOlderys/datalogger/actions/workflows/firmware-build.yml)
-[![MISRA C:2012](https://img.shields.io/endpoint?url=https://gist.githubusercontent.com/BehlurOlderys/49bd5e902218c4c67e64c7b27a1333bd/raw/misra-badge.json)](https://github.com/BehlurOlderys/datalogger/actions/workflows/cppcheck-misra.yml)
-[![HIL Verification](https://img.shields.io/endpoint?url=https://BehlurOlderys.github.io/datalogger/badge.json&style=flat&logo=github)](https://BehlurOlderys.github.io/datalogger/)
-
+[![Verification Page](https://img.shields.io/badge/VerificationPage-Live-indigo)](https://BehlurOlderys.github.io/datalogger/)
+[![Firmware](https://img.shields.io/endpoint?url=https://BehlurOlderys.github.io/datalogger/badges/firmware.json)](https://github.comBehlurOlderys/datalogger/actions)
+[![Unit Tests](https://img.shields.io/endpoint?url=https://BehlurOlderys.github.io/datalogger/badges/ut.json)](https://BehlurOlderys.github.io/datalogger/SVR/)
+[![MISRA-C:2012](https://img.shields.io/endpoint?url=https://BehlurOlderys.github.io/datalogger/badges/misra.json)](https://BehlurOlderys.github.io/datalogger/SVR/)
 
 # Datalogger
 

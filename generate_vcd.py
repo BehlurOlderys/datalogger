@@ -99,17 +99,17 @@ def generate_vcd(
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Generate VCD.md from requirements.yaml and test results.")
-    parser.add_argument("--req-yaml", "-r", required=True, help="Path to requirements.yaml")
-    parser.add_argument("--unity-dir", "-c", required=True, help="Directory containing Unity test_*.c files")
-    parser.add_argument("--ut-json", "-u", required=True, help="Path to Ceedling report.json")
-    parser.add_argument("--hil-json", "-i", required=True, help="Path to hil_results.json")
-    parser.add_argument("--out-vcd", "-o", required=True, help="Output path for VCD.md")
+    parser.add_argument("--req_yaml", "-r", required=True, help="Path to requirements.yaml")
+    parser.add_argument("--unity_dir", "-c", required=True, help="Directory containing Unity test_*.c files")
+    parser.add_argument("--unit_json", "-u", required=True, help="Path to Ceedling report.json")
+    parser.add_argument("--hil_json", "-i", required=True, help="Path to hil_results.json")
+    parser.add_argument("--output_md", "-o", required=True, help="Output path for VCD.md")
     args = parser.parse_args()
 
     generate_vcd(
         args.req_yaml,
         args.unity_dir,
-        args.ut_json,
+        args.unit_json,
         args.hil_json,
-        args.out_vcd,
+        args.output_md,
     )

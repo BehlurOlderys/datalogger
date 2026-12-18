@@ -163,7 +163,7 @@ def generate_svr(hil_json_path: str, gcov_json_path:str, unit_json_path:str, mis
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Generate SVR.md from test results.")
-    parser.add_argument("--hil_json", "-i", required=True, help="Path to input HIL JSON file")
+    parser.add_argument("--hil_json",  "-i", required=True, help="Path to input HIL JSON file")
     parser.add_argument("--gcov_json", "-g", required=True, help="Path to input GCOV results JSON file")
     parser.add_argument("--unit_json", "-u", required=True, help="Path to input UT results JSON file")
     parser.add_argument("--misra_csv", "-m", required=True, help="Path to input MISRA results CSV file")

@@ -6,6 +6,11 @@ on:
   pull_request:
     branches: [ main, master ]
 
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
 jobs:
   build-firmware:
     runs-on: ubuntu-latest
@@ -53,7 +58,7 @@ jobs:
         uses: actions/checkout@v6
 
       - name: Set up Python & Docs Dependencies
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v6
         with:
           python-version: '3.12'
 
@@ -102,6 +107,51 @@ jobs:
           label: MISRA C:2012
           message: ${{ env.BADGE_MESSAGE }}
           color: ${{ env.BADGE_COLOR }}
+      - name: Generate Badge jsons
+        if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+        run: |
+            mkdir -p site/badges
+            python3 - << 'EOF'
+            import csv, json
+            from pathlib import Path
+            
+            # 1. Firmware Build Badge (from parallel job result)
+            fw_ok = "${{ needs.build-stm32-firmware.result }}" == "success"
+            Path("site/badges/firmware.json").write_text(json.dumps({
+                "schemaVersion": 1,
+                "label": "STM32 Firmware",
+                "message": "passing" if fw_ok else "failing",
+                "color": "brightgreen" if fw_ok else "red"
+            }))
+            
+            # 2. Unit Tests Badge (from Ceedling tests_report.json)
+            ut_path = Path("stm32project/stm32/tests/unit/build/artifacts/gcov/tests_report.json")
+            if ut_path.exists():
+                ut = json.loads(ut_path.read_text())
+                summary = ut.get("Summary", {})
+                passed, total = summary.get("passed", 0), summary.get("total_tests", 0)
+                ut_ok = summary.get("failures", 1) == 0 and total > 0
+                msg = f"{passed}/{total} passed" if ut_ok else f"{summary.get('failures', 0)} failed"
+            else:
+                ut_ok, msg = False, "not run"
+            
+            Path("site/badges/ut.json").write_text(json.dumps({
+                "schemaVersion": 1,
+                "label": "Unit Tests",
+                "message": msg,
+                "color": "brightgreen" if ut_ok else "red"
+            }))
+            
+            # 3. MISRA Violations Count Badge (from raport_misra.csv)
+            misra_path = Path("raport_misra.csv")
+            count = sum(1 for row in csv.reader(misra_path.open()) if len(row) >= 5) if misra_path.exists() else 0
+            Path("site/badges/misra.json").write_text(json.dumps({
+                "schemaVersion": 1,
+                "label": "MISRA-C:2012",
+                "message": f"{count} violations",
+                "color": "brightgreen" if count == 0 else ("yellow" if count < 20 else "red")
+            }))
+            EOF
 
       - name: Upload CSV & Log as Artifacts
         uses: actions/upload-artifact@v7
@@ -118,22 +168,22 @@ jobs:
           cp -r stm32project/stm32/tests/unit/build/artifacts/gcov/gcovr/* docs/coverage/
 
           python3 generate_srs.py \
-            --req-yaml requirements.yaml \
-            --out-srs docs/SRS.md
+            --req_yaml requirements.yaml \
+            --output_md docs/SRS.md
 
           python3 generate_vcd.py \
-            --req-yaml requirements.yaml \
-            --unity-dir stm32project/stm32/tests/unit/test \
-            --ut-json stm32project/stm32/tests/unit/build/artifacts/gcov/tests_report.json \
-            --hil-json hil_test_results.json \
-            --out-vcd docs/VCD.md
+            --req_yaml requirements.yaml \
+            --unity_dir stm32project/stm32/tests/unit/test \
+            --unit_json stm32project/stm32/tests/unit/build/artifacts/gcov/tests_report.json \
+            --hil_json hil_test_results.json \
+            --output_md docs/VCD.md
 
           python3 generate_svr.py \
-            --hil-json hil_test_results.json \
-            --ut-json stm32project/stm32/tests/unit/build/artifacts/gcov/tests_report.json \
-            --gcov-json stm32project/stm32/tests/unit/build/artifacts/gcov/gcovr/GcovCoverage.json \
-            --cppcheck-csv raport_misra.csv \
-            --output-md docs/SVR.md
+            --hil_json hil_test_results.json \
+            --gcov_json stm32project/stm32/tests/unit/build/artifacts/gcov/gcovr/GcovCoverage.json \
+            --unit_json stm32project/stm32/tests/unit/build/artifacts/gcov/tests_report.json \
+            --misra_csv raport_misra.csv \
+            --output_md docs/SVR.md
 
       - name: Write Unified CI Job Summary
         run: |
@@ -163,4 +213,4 @@ jobs:
       - name: Deploy to GitHub Pages
         if: github.ref == 'refs/heads/main'
         id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
