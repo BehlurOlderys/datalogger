@@ -1,0 +1,166 @@
+name: CI job steps
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+
+jobs:
+  build-firmware:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+
+      - name: Install ARM GCC Toolchain
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y gcc-arm-none-eabi binutils-arm-none-eabi
+
+      - name: Build STM32 Firmware
+        working-directory: stm32project/stm32/Debug
+        run: make -j4 --no-print-directory main-build
+
+      - name: Publish Flash & RAM Usage
+        working-directory: stm32project/stm32/Debug
+        run: |
+          echo "## STM32C031K4 Memory Footprint" >> $GITHUB_STEP_SUMMARY
+          arm-none-eabi-size --format=berkeley dataloggerv2.elf | awk '
+          NR==2 {
+            flash = $1 + $2
+            ram = $2 + $3
+            flash_pct = (flash / 16384) * 100
+            ram_pct = (ram / 6144) * 100
+            print "| Memory Region | Used (Bytes) | Total (Bytes) | Usage % | Breakdown |"
+            print "| :--- | :---: | :---: | :---: | :--- |"
+            printf "| **Flash** | %d B | 16,384 B | **%.1f%%** | `.text` (%d B) + `.data` (%d B) |\n", flash, flash_pct, $1, $2
+            printf "| **RAM** | %d B | 6,144 B | **%.1f%%** | `.data` (%d B) + `.bss` (%d B) |\n", ram, ram_pct, $2, $3
+          }' >> $GITHUB_STEP_SUMMARY
+
+      - name: Upload Firmware Artifact
+        uses: actions/upload-artifact@v7
+        with:
+          name: stm32-firmware
+          path: stm32project/stm32/Debug/dataloggerv2.elf
+
+  verify-and-publish:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+
+      - name: Set up Python & Docs Dependencies
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install Python packages
+        run: pip install pyyaml mkdocs-material
+
+      - name: Set up Ruby
+        uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '3.2'
+
+      - name: Install Ceedling, GCC 14, and latest gcovr
+        run: |
+           sudo apt-get update
+           sudo apt-get install -y gcc-14 pipx
+           sudo update-alternatives --install /usr/bin/gcc gcc /usr/bin/gcc-14 100
+           sudo update-alternatives --install /usr/bin/gcov gcov /usr/bin/gcov-14 100
+           pipx install gcovr
+           echo "$HOME/.local/bin" >> $GITHUB_PATH
+           gem install ceedling
+
+      - name: Install Cppcheck
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y cppcheck
+
+      - name: Run Unit Tests with Coverage
+        continue-on-error: true
+        working-directory: stm32project/stm32/tests/unit
+        run: ceedling gcov:all
+
+      - name: Run Cppcheck + MISRA
+        continue-on-error: true
+        run: ./run_cppcheck.sh
+
+      - name: Generate Report
+        run: python3 .github/scripts/summarize_misra.py raport_misra.csv
+
+      - name: Update MISRA Badge Gist
+        if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+        uses: schneegans/dynamic-badges-action@v1.9.0
+        with:
+          auth: ${{ secrets.GIST_SECRET }}
+          gistID: 49bd5e902218c4c67e64c7b27a1333bd
+          filename: misra-badge.json
+          label: MISRA C:2012
+          message: ${{ env.BADGE_MESSAGE }}
+          color: ${{ env.BADGE_COLOR }}
+
+      - name: Upload CSV & Log as Artifacts
+        uses: actions/upload-artifact@v7
+        with:
+          name: misra-reports
+          path: |
+            raport_misra.csv
+            cppcheck.log
+
+      - name: Generate SRS, VCD, and SVR
+        run: |
+          mkdir -p docs/coverage
+          cp README.md docs/index.md
+          cp -r stm32project/stm32/tests/unit/build/artifacts/gcov/gcovr/* docs/coverage/
+
+          python3 generate_srs.py \
+            --req-yaml requirements.yaml \
+            --out-srs docs/SRS.md
+
+          python3 generate_vcd.py \
+            --req-yaml requirements.yaml \
+            --unity-dir stm32project/stm32/tests/unit/test \
+            --ut-json stm32project/stm32/tests/unit/build/artifacts/gcov/tests_report.json \
+            --hil-json hil_test_results.json \
+            --out-vcd docs/VCD.md
+
+          python3 generate_svr.py \
+            --hil-json hil_test_results.json \
+            --ut-json stm32project/stm32/tests/unit/build/artifacts/gcov/tests_report.json \
+            --gcov-json stm32project/stm32/tests/unit/build/artifacts/gcov/gcovr/GcovCoverage.json \
+            --cppcheck-csv raport_misra.csv \
+            --output-md docs/SVR.md
+
+      - name: Write Unified CI Job Summary
+        run: |
+          cat docs/VCD.md >> $GITHUB_STEP_SUMMARY
+          echo "---" >> $GITHUB_STEP_SUMMARY
+          cat docs/SVR.md >> $GITHUB_STEP_SUMMARY
+
+      - name: Upload Single Verification Artifact Bundle
+        uses: actions/upload-artifact@v7
+        with:
+          name: verification-package
+          path: |
+            docs/
+            raport_misra.csv
+            cppcheck.log
+
+      - name: Build MkDocs Site
+        if: github.ref == 'refs/heads/main'
+        run: mkdocs build
+
+      - name: Upload Pages Artifact
+        if: github.ref == 'refs/heads/main'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+      - name: Deploy to GitHub Pages
+        if: github.ref == 'refs/heads/main'
+        id: deployment
+        uses: actions/deploy-pages@v4

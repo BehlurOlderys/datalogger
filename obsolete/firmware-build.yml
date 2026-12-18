@@ -6,6 +6,11 @@ on:
   pull_request:
     branches: [ main, master ]
 
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
 jobs:
   build-firmware:
     runs-on: ubuntu-latest
@@ -20,12 +25,12 @@ jobs:
           sudo apt-get install -y gcc-arm-none-eabi binutils-arm-none-eabi
 
       - name: Build STM32 Firmware
-        working-directory: dataloggerv2mx/stm32/Debug
+        working-directory: stm32project/stm32/Debug
         run: make -j4 --no-print-directory main-build
 
 
       - name: Publish Flash & RAM Usage
-        working-directory: dataloggerv2mx/stm32/Debug
+        working-directory: stm32project/stm32/Debug
         run: |
           echo "## STM32C031K4 Memory Footprint" >> $GITHUB_STEP_SUMMARY
           arm-none-eabi-size --format=berkeley dataloggerv2.elf | awk '
@@ -44,4 +49,4 @@ jobs:
         uses: actions/upload-artifact@v7
         with:
           name: stm32-firmware
-          path: dataloggerv2mx/stm32/Debug/dataloggerv2.elf
+          path: stm32project/stm32/Debug/dataloggerv2.elf

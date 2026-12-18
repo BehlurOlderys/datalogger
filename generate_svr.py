@@ -12,8 +12,8 @@ def parse_cppcheck_csv(csv_path: str) -> list[str]:
             if len(row) >= 5:
                 file_path, line, severity, rule_id, msg = row[:5]
                 # Strip workspace prefix if absolute path was passed
-                if "dataloggerv2mx/" in file_path:
-                    file_path = "dataloggerv2mx/" + file_path.split("dataloggerv2mx/", 1)[1]
+                if "stm32project/" in file_path:
+                    file_path = "stm32project/" + file_path.split("stm32project/", 1)[1]
                 # Remove repetitive rule-texts license notice
                 msg = msg.replace(" (use --rule-texts=<file> to get proper output)", "")
                 rows.append((file_path, line, severity, rule_id, msg))

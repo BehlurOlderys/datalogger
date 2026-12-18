@@ -19,17 +19,8 @@ jobs:
           sudo apt-get install -y cppcheck
 
       - name: Run Cppcheck + MISRA
-        run: |
-          cppcheck --enable=all --addon=misra --language=c --std=c99 --platform=arm32-wchar_t4 -D__GNUC__\
-            --checkers-report=${PWD}/cppcheck.log \
-            --suppress=missingIncludeSystem \
-            --template="{file},{line},{severity},{id},{message}" \
-            -i ${PWD}/dataloggerv2mx/stm32/Core/Src/sysmem.c \
-            -i ${PWD}/dataloggerv2mx/stm32/Core/Src/syscalls.c \
-            -i ${PWD}/dataloggerv2mx/stm32/Core/Src/stm32c0xx_it.c \
-            -i ${PWD}/dataloggerv2mx/stm32/Core/Src/system_stm32c0xx.c \
-            -I ${PWD}/dataloggerv2mx/stm32/Core/Inc \
-            ${PWD}/dataloggerv2mx/stm32/Core/Src 2> raport_misra.csv || true
+        continue-on-error: true
+        run: ./somescript.sh
 
       - name: Generate Job Summary
         run: python3 .github/scripts/summarize_misra.py raport_misra.csv

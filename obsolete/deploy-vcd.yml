@@ -40,7 +40,7 @@ jobs:
         run: pip install pyyaml markdown
 
       - name: Generate VCD Markdown & Convert to HTML
-        working-directory: dataloggerv2mx/stm32/
+        working-directory: stm32project/stm32/
         run: |
           python generate_vcd.py
           cat vcd_report.md >> $GITHUB_STEP_SUMMARY
@@ -68,7 +68,7 @@ jobs:
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v5
         with:
-          path: "dataloggerv2mx/stm32/_site"
+          path: "stm32project/stm32/_site"
 
       - name: Deploy to GitHub Pages
         id: deployment

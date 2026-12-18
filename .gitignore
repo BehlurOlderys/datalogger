@@ -78,10 +78,13 @@ Testing/
 *.venv/
 
 #Cannot publish that:
-misra2012rules.txt
+stm32project/stm32/misra2012rules.txt
+raport_misra.csv
 
 # misc stuff
-dataloggerv2mx/stm32/.settings/
+stm32project/stm32/.settings/
+obsolete/
+docs/
 
 # Byte-compiled / optimized / DLL files
 __pycache__/

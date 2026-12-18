@@ -36,8 +36,8 @@ with open(csv_file, "r", encoding="utf-8", errors="replace") as f:
         workspace = os.environ.get("GITHUB_WORKSPACE", "")
         if workspace and filepath.startswith(workspace):
             repo_path = os.path.relpath(filepath, workspace)
-        elif "/dataloggerv2mx/" in filepath:
-            repo_path = "dataloggerv2mx/" + filepath.split("/dataloggerv2mx/", 1)[1]
+        elif "/stm32project/" in filepath:
+            repo_path = "stm32project/" + filepath.split("/stm32project/", 1)[1]
         else:
             repo_path = filepath
 
@@ -86,7 +86,7 @@ if cppcheck_counts:
     lines.append("")
 
 if file_violations:
-    lines.append("### 📍 Detailed Line-by-Line Violations")
+    lines.append("### Detailed Line-by-Line Violations")
     for repo_path in sorted(file_violations.keys()):
         items = sorted(file_violations[repo_path], key=lambda x: x[0])
         lines.append(f"<details><summary><code>{repo_path}</code> ({len(items)} findings)</summary>\n")
