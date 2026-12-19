@@ -1,14 +1,15 @@
 [![Verification Page](https://img.shields.io/badge/VerificationPage-Live-indigo)](https://BehlurOlderys.github.io/datalogger/)
 [![Firmware](https://img.shields.io/endpoint?url=https://gist.githubusercontent.com/BehlurOlderys/49bd5e902218c4c67e64c7b27a1333bd/raw/firmware.json
 )](https://github.com/BehlurOlderys/datalogger/actions)
-[![Unit Tests](https://img.shields.io/endpoint?url=https://gist.githubusercontent.com/BehlurOlderys/49bd5e902218c4c67e64c7b27a1333bd/raw/ut.json)](https://BehlurOlderys.github.io/datalogger/SVR/)
-[![MISRA-C:2012](https://img.shields.io/endpoint?url=https://gist.githubusercontent.com/BehlurOlderys/49bd5e902218c4c67e64c7b27a1333bd/raw/misra-badge.json)](https://BehlurOlderys.github.io/datalogger/SVR/)
+[![Unit Tests](https://img.shields.io/endpoint?url=https://gist.githubusercontent.com/BehlurOlderys/49bd5e902218c4c67e64c7b27a1333bd/raw/ut.json)](https://BehlurOlderys.github.io/datalogger/SVR/#unit-test-execution)
+[![MISRA-C:2012](https://img.shields.io/endpoint?url=https://gist.githubusercontent.com/BehlurOlderys/49bd5e902218c4c67e64c7b27a1333bd/raw/misra-badge.json)](https://BehlurOlderys.github.io/datalogger/SVR/#2-static-code-analysis-cppcheck-misra-c)
 
 # Datalogger
 
 This project is a small, low-power flight logger for model rockets. The main idea is to build a compact device that can be powered by a small battery, installed in the rocket, switched on before launch, and then recovered after the flight for data analysis.
-Requirements traceability and verification processes are implemented in accordance with the principles of ECSS-E-ST-40C
 The logger is designed to record useful flight information such as acceleration and pressure/altitude, with the goal of reconstructing the rocket’s behavior during ascent and descent. In particular, the data can be used to estimate when parachutes deploy, based on changes in acceleration and barometric altitude.
+
+Requirements traceability and verification processes are implemented in accordance with the principles of ECSS-E-ST-40C.
 
 ## Current goals
 
