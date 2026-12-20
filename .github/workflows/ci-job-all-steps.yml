@@ -173,33 +173,16 @@ jobs:
             raport_misra.csv
             cppcheck.log
 
-      - name: Generate SRS, VCD, and SVR
+      - name: Generate SRS, SDD, SVR, and SVCD
         run: |
           mkdir -p docs/coverage
           cp README.md docs/index.md
           cp -r stm32project/stm32/tests/unit/build/artifacts/gcov/gcovr/* docs/coverage/
-
-          python3 generate_srs.py \
-            --req_yaml requirements.yaml \
-            --output_md docs/SRS.md
-
-          python3 generate_vcd.py \
-            --req_yaml requirements.yaml \
-            --unity_dir stm32project/stm32/tests/unit/test \
-            --unit_json stm32project/stm32/tests/unit/build/artifacts/gcov/tests_report.json \
-            --hil_json hil_test_results.json \
-            --output_md docs/VCD.md
-
-          python3 generate_svr.py \
-            --hil_json hil_test_results.json \
-            --gcov_json stm32project/stm32/tests/unit/build/artifacts/gcov/gcovr/GcovCoverage.json \
-            --unit_json stm32project/stm32/tests/unit/build/artifacts/gcov/tests_report.json \
-            --misra_csv raport_misra.csv \
-            --output_md docs/SVR.md
+          ./generate_artifacts.sh
 
       - name: Write Unified CI Job Summary
         run: |
-          cat docs/VCD.md >> $GITHUB_STEP_SUMMARY
+          cat docs/SVCD.md >> $GITHUB_STEP_SUMMARY
           echo "---" >> $GITHUB_STEP_SUMMARY
           cat docs/SVR.md >> $GITHUB_STEP_SUMMARY
 

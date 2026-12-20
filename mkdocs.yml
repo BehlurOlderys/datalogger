@@ -8,6 +8,7 @@ theme:
 nav:
   - Overview: index.md
   - Requirements (SRS): SRS.md
-  - Verification Control (VCD): VCD.md
+  - Software Design (SDD): SDD.md
+  - Software Verification Control (SVCD): SVCD.md
   - Verification Report (SVR): SVR.md
   - Code Coverage (HTML): coverage/GcovCoverageResults.html

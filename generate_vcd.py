@@ -103,7 +103,7 @@ if __name__ == "__main__":
     parser.add_argument("--unity_dir", "-c", required=True, help="Directory containing Unity test_*.c files")
     parser.add_argument("--unit_json", "-u", required=True, help="Path to Ceedling report.json")
     parser.add_argument("--hil_json", "-i", required=True, help="Path to hil_results.json")
-    parser.add_argument("--output_md", "-o", required=True, help="Output path for VCD.md")
+    parser.add_argument("--output_md", "-o", required=True, help="Output path for SVCD.md")
     args = parser.parse_args()
 
     generate_vcd(

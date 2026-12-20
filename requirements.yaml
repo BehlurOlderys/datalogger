@@ -3,8 +3,3 @@
   text: "Upon reset, the OBC software shall initialize onboard sensors and transmit \"MODE=IDLE\" via UART within 100 ms."
   verification_method: TEST
   verification_level: [IT]
-- id: REQ-SRS-002
-  level: SRS
-  text: "(to be renumbered!)When the flash page buffer reaches its maximum capacity, the OBC software shall overwrite the oldest buffered entries in a circular manner without exceeding allocated buffer boundaries."
-  verification_method: TEST
-  verification_level: [UT]
